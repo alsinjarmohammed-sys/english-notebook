@@ -37,6 +37,13 @@ Then put that address in `index.html`, at the line `const AI_URL='';`, raise `VE
 
 Anyone can still call the server from a script that fakes the allowed origin, so the spend limit in the Anthropic Console is your real cost cap.
 
+## Lesson reminders
+The bell button in the header ("مواعيد الدرس") lets the learner pick days and up to 3 times. The app saves a push subscription on the server, and a cron trigger in the Worker runs every 5 minutes and sends a notification at each chosen time, in the learner's own time zone. It works with the app closed.
+
+- On Android, use Chrome. On iPhone, install the app on the Home Screen first (iOS 16.4 or later).
+- The subscriptions live in the Workers KV namespace `SUBS` (see `worker/wrangler.toml`). Each record holds only the push address, days, times and time zone.
+- Push messages are signed with a VAPID key pair. The public key is in `wrangler.toml` and in `index.html`. The private key is the Worker secret `VAPID_PRIVATE_JWK` (a P-256 JWK, as JSON or base64 JSON). Set it with `npx wrangler secret put VAPID_PRIVATE_JWK`. If you replace the key pair, update the public key in both files; existing subscriptions then stop working and learners must save their times again.
+
 ## Not in this version yet
 Progress does not sync between devices yet.
 

@@ -19,7 +19,7 @@
    PICTURE the flashcard itself, large and centred, the word marked with highlighter
    COLOUR AND TYPE white page, cobalt cover field, highlighter yellow; IBM Plex Sans Arabic + Lexend for English
    LAYOUT one phone column (max 560px): cover band with today ring and 14-day strip, the card, a fixed bottom tab bar */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1220);--ink:light-dark(#141a2e,#eef0fa);--mute:light-dark(#596079,#a6acc4);--blue:light-dark(#2340d8,#2a3db0);--card:light-dark(#ffffff,#1a1f36);--soft:light-dark(#f2f4fc,#161b30);--line:light-dark(#e1e5f2,#2b3254);--hi:#ffe14d;--good:light-dark(#0f7a57,#4fd6a0);--bad:light-dark(#c42f38,#ff7b82)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1220);--ink:light-dark(#141a2e,#eef0fa);--mute:light-dark(#596079,#a6acc4);--blue:light-dark(#2340d8,#2a3db0);--card:light-dark(#ffffff,#1a1f36);--soft:light-dark(#f2f4fc,#161b30);--line:light-dark(#e1e5f2,#2b3254);--hi:#ffe14d;--good:light-dark(#0f7a57,#4fd6a0);--bad:light-dark(#c42f38,#ff7b82);--edge:light-dark(#868da5,#6b74a0);--focus:light-dark(#2340d8,#ffe14d);--badbg:#c42f38}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -39,12 +39,16 @@ h1{font-size:clamp(28px,7vw,38px);line-height:1.05;margin:0 0 6px;font-weight:70
 .stat b{display:block;font-size:22px;line-height:1.2}
 .stat span{font-size:13px;color:#dfe5ff}
 .strip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin-top:14px}
-.strip i{height:18px;border-radius:4px;background:rgba(255,255,255,.14)}
+.strip i{height:18px;border-radius:4px;background:rgba(255,255,255,.22)}
 .strip i.on{background:var(--hi)}
 .striplab{display:flex;justify-content:space-between;font-size:13px;color:#dfe5ff;margin-top:4px}
+body.compact .cover{padding-bottom:12px;padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+body.compact .cover .sub,body.compact .stats,body.compact .strip,body.compact .striplab,body.compact .remb{display:none}
+body.compact h1{font-size:24px;margin:0}
+body.compact .ring{width:52px;height:52px}body.compact .ring b{font-size:16px}body.compact .ring small{display:none}
 main{padding-top:18px}
 .lv{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;color:var(--mute);font-size:14px}
-.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;font:600 14px Lexend,sans-serif;min-height:36px;cursor:pointer}
+.chip{border:1.5px solid var(--edge);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;font:600 14px Lexend,sans-serif;min-height:36px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px 20px;box-shadow:0 2px 0 var(--line);text-align:center;min-height:330px;display:flex;flex-direction:column;justify-content:center;gap:12px}
 .meta{display:flex;justify-content:space-between;color:var(--mute);font-size:13px}
@@ -54,9 +58,9 @@ main{padding-top:18px}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .word span{color:#141a2e;background:var(--hi);border-radius:6px}}
 .ar{font-size:26px;font-weight:700;margin:0}
 .ex{color:var(--mute);margin:0;font-size:16px}
-.btn{font:600 16px "IBM Plex Sans Arabic",sans-serif;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;cursor:pointer}
-.btn:hover{border-color:var(--mute)}
-.btn:focus-visible,.chip:focus-visible,.nav button:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.btn{font:600 16px "IBM Plex Sans Arabic",sans-serif;min-height:48px;border-radius:14px;border:1.5px solid var(--edge);background:var(--card);color:var(--ink);padding:10px 16px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn:focus-visible,.chip:focus-visible,.nav button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn:active{transform:translateY(1px)}
 .say{display:inline-flex;align-items:center;gap:6px;align-self:center;min-height:44px;border-radius:99px;padding:6px 16px}
@@ -71,7 +75,7 @@ main{padding-top:18px}
 .opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
 .bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--blue)}
-input{font:600 20px Lexend,sans-serif;direction:ltr;text-align:center;width:100%;min-height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);padding:8px 12px}
+input{font:600 20px Lexend,sans-serif;direction:ltr;text-align:center;width:100%;min-height:54px;border-radius:14px;border:1.5px solid var(--edge);background:var(--soft);color:var(--ink);padding:8px 12px}
 .res{font-weight:600;margin:0;min-height:1.6em}
 h2{font-size:22px;margin:22px 0 8px}
 .ph{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -81,7 +85,7 @@ h2{font-size:22px;margin:22px 0 8px}
 .ph .say{padding:6px 12px}
 .nav{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
 .nav .wrap{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding-left:max(6px,env(safe-area-inset-left,0px));padding-right:max(6px,env(safe-area-inset-right,0px))}
-.nav button{background:none;border:0;color:var(--mute);font:600 11px "IBM Plex Sans Arabic",sans-serif;padding:10px 1px 12px;display:grid;justify-items:center;gap:2px;cursor:pointer;min-height:64px}
+.nav button{background:none;border:0;color:var(--mute);font:600 12px "IBM Plex Sans Arabic",sans-serif;padding:10px 1px 12px;display:grid;justify-items:center;gap:2px;cursor:pointer;min-height:64px}
 .nav button svg{width:24px;height:24px}
 .nav button[aria-current=page]{color:var(--blue)}
 :root[data-theme=dark] .nav button[aria-current=page]{color:var(--hi)}
@@ -98,7 +102,7 @@ h2{font-size:22px;margin:22px 0 8px}
 .pbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .mic{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:center;min-width:210px;border-radius:99px}
 .mic svg{width:22px;height:22px}
-.mic.on{background:var(--bad);border-color:var(--bad)}
+.mic.on{background:var(--badbg);border-color:var(--badbg);color:#fff}
 .seg{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .seg .chip{font-family:"IBM Plex Sans Arabic",sans-serif}
 .chip:disabled{opacity:.45;cursor:default}
@@ -109,14 +113,14 @@ h2{font-size:22px;margin:22px 0 8px}
 .pw{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .vs{color:var(--mute)}.gap{width:14px}
 .gl{display:grid;gap:8px}
-.gi{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;text-align:start;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);font:inherit;cursor:pointer;min-height:60px}
-.gi:hover{border-color:var(--mute)}
-.gi:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.gi{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;text-align:start;background:var(--card);border:1.5px solid var(--edge);border-radius:14px;padding:12px 14px;color:var(--ink);font:inherit;cursor:pointer;min-height:60px}
+.gi:hover{border-color:var(--ink)}
+.gi:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .gn{width:36px;height:36px;border-radius:10px;background:var(--soft);display:grid;place-content:center;font-weight:700}
 .gt b{display:block;font-size:16px;line-height:1.35}
 .gt small{color:var(--mute);font-size:13px}
 .gs{width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
-.gs.part{background:var(--hi);border-color:var(--hi)}
+.gs.part{background:var(--hi);border-color:#a37f00}
 .gs.full{background:var(--good);border-color:var(--good)}
 .back{min-height:40px;padding:6px 14px;font-size:14px}
 .gh{margin:14px 0 2px;font-size:clamp(24px,6vw,30px);line-height:1.15}
@@ -145,17 +149,17 @@ h3{font-size:18px;margin:20px 0 4px}
 .tr{color:var(--mute);font-size:15px;margin-top:6px!important}
 .wait p{color:var(--mute)}
 .bt{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.bt button{background:none;border:1px solid var(--line);border-radius:99px;color:var(--mute);font:600 13px "IBM Plex Sans Arabic",sans-serif;padding:4px 10px;min-height:32px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.bt button{background:none;border:1px solid var(--edge);border-radius:99px;color:var(--mute);font:600 13px "IBM Plex Sans Arabic",sans-serif;padding:4px 10px;min-height:32px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
 .bt svg{width:16px;height:16px}
 .tin{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:end;position:sticky;bottom:calc(66px + env(safe-area-inset-bottom,0px));background:var(--bg);padding:8px 0}
-textarea{font:16px Lexend,sans-serif;direction:ltr;width:100%;min-height:48px;max-height:140px;border-radius:14px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);padding:12px;resize:none}
-textarea:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+textarea{font:16px Lexend,sans-serif;direction:ltr;width:100%;min-height:48px;max-height:140px;border-radius:14px;border:1.5px solid var(--edge);background:var(--soft);color:var(--ink);padding:12px;resize:none}
+textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .mic2{min-width:48px;padding:0 12px;display:grid;place-items:center}
 .mic2 svg{width:22px;height:22px}
-.mic2.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+.mic2.on{background:var(--badbg);color:#fff;border-color:var(--badbg)}
 .vbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px}
 .vbtn svg{width:22px;height:22px}
-.btn.live{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.live{background:var(--badbg);border-color:var(--badbg);color:#fff}
 .rep{text-align:start;min-height:0;gap:10px;margin-top:6px}
 .rep p{margin:0}
 .sc{display:grid;gap:8px}
@@ -169,7 +173,7 @@ textarea:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 .w:hover{background:var(--soft)}
 .w.kn{text-decoration:underline dotted var(--mute);text-decoration-thickness:1.5px;text-underline-offset:5px}
 .w.sel{background:var(--hi);color:#141a2e}
-.w:focus-visible{outline:3px solid var(--hi);outline-offset:1px}
+.w:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
 .ss.cur{background:color-mix(in srgb,var(--hi) 35%,transparent);border-radius:4px}
 .stv{padding-bottom:170px}
 .sheet{position:fixed;inset-inline:0;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:6;padding:0 12px 10px}
@@ -188,12 +192,33 @@ textarea:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 .wbox{direction:ltr;text-align:left;font:16px/1.7 Lexend,sans-serif;background:var(--soft);border-radius:12px;padding:12px;white-space:pre-wrap;margin:0!important}
 .tra{display:block;direction:rtl;text-align:right;font:15px/1.6 "IBM Plex Sans Arabic",sans-serif;color:var(--mute)}
 @media(prefers-reduced-motion:no-preference){.flip{animation:f .25s ease-out}@keyframes f{from{opacity:0;transform:translateY(6px)}}}
+
+/* lesson reminders */
+.remb{margin-top:10px;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:99px;padding:6px 14px;min-height:40px;font:600 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.remb svg{width:18px;height:18px;flex:none}
+.remb.on{background:var(--hi);color:#141a2e;border-color:var(--hi)}
+.remb:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.remd{border:0;padding:0;background:transparent;color:var(--ink);width:calc(100% - 24px);max-width:536px;margin:auto auto max(12px,env(safe-area-inset-bottom,0px))}
+.remd::backdrop{background:rgba(10,14,30,.55)}
+.rin{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:14px 18px 18px;display:grid;gap:14px;max-height:88vh;overflow:auto}
+.rhd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rhd h2{margin:0}
+.rin fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+.rin legend{font-weight:700;padding:0;margin-bottom:8px}
+.rdays{display:flex;flex-wrap:wrap;gap:6px}
+.rday{font-family:"IBM Plex Sans Arabic",sans-serif}
+.rtimes{display:grid;gap:8px}
+.rt{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.rbar{display:flex;flex-wrap:wrap;gap:8px}
+.rbar .btn{flex:1 1 40%}.rbar .main{flex-basis:100%}
+.rst{margin:0;font-size:14px;min-height:1.5em;color:var(--mute)}
+.rst.ok{color:var(--good)}.rst.err{color:var(--bad)}
 </style>
 </head>
 <body>
 <header class="cover"><div class="wrap">
   <div class="top">
-    <div><h1>دفتر الإنجليزية</h1><p class="sub">كلمات وعبارات يومية مع النطق والمراجعة المتباعدة</p><p class="sub" id="sync" style="font-size:13px;margin-top:4px">التقدّم محفوظ على هذا الجهاز</p></div>
+    <div><h1>دفتر الإنجليزية</h1><p class="sub">كلمات وعبارات يومية مع النطق والمراجعة المتباعدة</p><p class="sub" id="sync" style="font-size:13px;margin-top:4px">التقدّم محفوظ على هذا الجهاز</p><button class="remb" id="remb" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span id="reml">مواعيد الدرس</span></button></div>
     <div class="ring" aria-label="هدف اليوم"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/><circle id="arc" cx="50" cy="50" r="42" fill="none" stroke="#ffe14d" stroke-width="10" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264"/></svg><b><span id="tc">0</span><small id="tg">من 20 اليوم</small></b></div>
   </div>
   <div class="stats">
@@ -218,13 +243,24 @@ textarea:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
   
   <button data-v="phr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>عبارات</button>
 </div></nav>
+<dialog class="remd" id="remd" aria-labelledby="remh">
+  <div class="rin">
+    <div class="rhd"><h2 id="remh">مواعيد الدرس</h2><button type="button" class="x" id="rclose" aria-label="إغلاق">×</button></div>
+    <p class="ex">اختر الأيام والأوقات المناسبة لدرسك، وسيصلك إشعار على هذا الجهاز في كل موعد حتى لو كان التطبيق مغلقًا.</p>
+    <fieldset><legend>الأيام</legend><div class="rdays" id="rdays"></div></fieldset>
+    <fieldset><legend>الأوقات</legend><div class="rtimes" id="rtimes"></div><button type="button" class="btn" id="radd">إضافة وقت آخر</button></fieldset>
+    <p class="rst" id="rst" role="status"></p>
+    <div class="rbar"><button type="button" class="btn main" id="rsave">حفظ وتشغيل الإشعارات</button><button type="button" class="btn" id="rtest">إشعار تجريبي</button><button type="button" class="btn" id="roff">إيقاف التذكير</button></div>
+  </div>
+</dialog>
+
 
 <script>
 /* Standalone (PWA) build: stand-ins for the features the Claude-hosted version gets from window.claude.
    Microphone uses the browser's own speech recognition (Chrome and Edge, including Chrome on Android).
    AI features (sample) use the Worker at AI_URL; leave it empty to turn them off.
    Cross-device sync (db, user) is not available yet, so it resolves to null. */
-const AI_URL='';
+const AI_URL='https://english-notebook-ai.alsinjar-mohammed.workers.dev';
 if(!window.claude){
   const makeDictation=()=>{
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -1211,7 +1247,7 @@ async function initSync(){try{const [db,u]=await Promise.all([window.claude.use(
   },e=>{waiting=false;clearTimeout(tmr);dref=null;syncMsg(LOCAL)})}catch(e){dref=null;syncMsg(LOCAL)}}
 
 const VIEWS={path,cards,story,gram,talk,quiz,pron,spell,lis,wri,phr};let view='path';
-function go(name){if(DIC&&DIC.active())DIC.stop().catch(()=>{});stStop();lcStop();view=name;if(name==='path')fromPath=false;const nv=['spell','lis','wri'].includes(name)?'quiz':name;
+function go(name){if(DIC&&DIC.active())DIC.stop().catch(()=>{});stStop();lcStop();view=name;document.body.classList.toggle('compact',name!=='path');if(name==='path')fromPath=false;const nv=['spell','lis','wri'].includes(name)?'quiz':name;
   document.querySelectorAll('.nav button').forEach(b=>b.dataset.v===nv?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   pill();VIEWS[name]();window.scrollTo(0,0)}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{fromPath=false;lsU=null;wU=null;if(tUnit!=null){if(tCtl)tCtl.abort();tCtl=null;tBusy=false;tUnit=null;TK=null}go(b.dataset.v)});
@@ -1222,6 +1258,70 @@ stats();go('path');
 try{const p=window.claude&&window.claude.use&&window.claude.use('dictation');if(p&&p.then)p.then(d=>{initDic(d);if(view==='pron')pron();if(view==='talk')drawTalk()}).catch(()=>{})}catch(e){}
 try{if(window.claude&&window.claude.use)initSync();else syncMsg(LOCAL)}catch(e){}
 try{const p2=window.claude&&window.claude.use&&window.claude.use('sample');if(p2&&p2.then)p2.then(s=>{SMP=s||null;if(view==='talk')drawTalk()}).catch(()=>{})}catch(e){}
+
+/* Lesson reminders: pick days and times; the Worker pushes a notification at each one. */
+(function(){
+const VAPID='BM8ZBVBshFR4h88w5n3ee5SSDOuRInghSqkWGMIvnnAJWpJScIdjzTfIFtdN-zYOMKBP_eAdHwnO3G9GOAuBSrM';
+const PUSH_URL=AI_URL?AI_URL.replace(/\/$/,'')+'/push/save':'';
+const DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],ORDER=[6,0,1,2,3,4,5],MAXT=3;
+const el=id=>document.getElementById(id);
+const dlg=el('remd'),btn=el('remb'),st=el('rst');
+const canPush=()=>window.isSecureContext&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!!PUSH_URL;
+const cur=()=>S.rem||{on:false,days:[6,0,1,2,3],times:['19:00']};
+function fmt(t){const p=t.split(':');const d=new Date();d.setHours(+p[0],+p[1],0,0);return d.toLocaleTimeString('ar',{hour:'numeric',minute:'2-digit'})}
+function label(){const r=S.rem;const on=!!(r&&r.on&&r.times.length);btn.classList.toggle('on',on);
+  el('reml').textContent=on?'التذكير: '+fmt([...r.times].sort()[0])+(r.times.length>1?' +'+(r.times.length-1):''):'مواعيد الدرس'}
+function msg(t,k){st.textContent=t;st.className='rst'+(k?' '+k:'')}
+function timeRow(v){const d=document.createElement('div');d.className='rt';
+  d.innerHTML='<input type="time" step="300" required aria-label="وقت الدرس"><button type="button" class="x" aria-label="حذف هذا الوقت">×</button>';
+  d.querySelector('input').value=v;d.querySelector('button').onclick=()=>{if(el('rtimes').children.length>1){d.remove();addState()}};return d}
+function addState(){el('radd').hidden=el('rtimes').children.length>=MAXT}
+function draw(){const r=cur();
+  el('rdays').innerHTML=ORDER.map(d=>'<button type="button" class="chip rday" data-d="'+d+'" aria-pressed="'+r.days.includes(d)+'">'+DN[d]+'</button>').join('');
+  el('rdays').querySelectorAll('button').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
+  const tb=el('rtimes');tb.innerHTML='';(r.times.length?r.times:['19:00']).forEach(t=>tb.append(timeRow(t)));addState();
+  el('roff').hidden=!(S.rem&&S.rem.on);
+  if(!canPush())msg(PUSH_URL?'الإشعارات غير مدعومة في هذا المتصفح. على أندرويد استخدم Chrome، وعلى iPhone ثبّت التطبيق على الشاشة الرئيسية أولًا.':'الإشعارات تحتاج خادم التطبيق، وهو غير مضبوط في هذه النسخة.','err');
+  else if(Notification.permission==='denied')msg('الإشعارات محظورة لهذا الموقع. فعّلها من إعدادات الموقع في المتصفح (رمز القفل بجانب العنوان) ثم أعد المحاولة.','err');
+  else msg(S.rem&&S.rem.on?'التذكير يعمل على هذا الجهاز.':'','ok')}
+function read(){const days=[...el('rdays').querySelectorAll('[aria-pressed=true]')].map(b=>+b.dataset.d);
+  const times=[...new Set([...el('rtimes').querySelectorAll('input')].map(i=>i.value).filter(v=>/^\d\d:\d\d$/.test(v)))].sort();return{days,times}}
+const b64=s=>{const p='='.repeat((4-s.length%4)%4);const r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+const ready=()=>Promise.race([navigator.serviceWorker.ready,new Promise((_,j)=>setTimeout(()=>j(new Error('sw')),10000))]);
+async function subscription(){const reg=await ready();return await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VAPID)})}
+async function post(sub,r,on){const res=await fetch(PUSH_URL,{method:'POST',headers:{'content-type':'application/json'},
+  body:JSON.stringify({sub:sub.toJSON(),days:r.days,times:r.times,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',on})});
+  if(!res.ok)throw new Error('server '+res.status)}
+async function permit(){if(Notification.permission==='granted')return true;return (await Notification.requestPermission())==='granted'}
+async function saveRem(){const r=read();
+  if(!r.days.length){msg('اختر يومًا واحدًا على الأقل.','err');return}
+  if(!r.times.length){msg('اختر وقتًا واحدًا على الأقل.','err');return}
+  if(!canPush()){draw();return}
+  const b=el('rsave');b.disabled=true;msg('أفعّل التذكير…');
+  try{if(!await permit()){msg('لم يُسمح بالإشعارات. اسمح بها عندما يسألك المتصفح، أو من إعدادات الموقع.','err');return}
+    await post(await subscription(),r,true);
+    S.rem={on:true,days:r.days,times:r.times,sv:today()};save();label();
+    msg('تم. سيصلك تذكير '+r.times.map(fmt).join(' و')+' في الأيام المختارة.','ok');el('roff').hidden=false}
+  catch(e){msg('تعذّر تفعيل التذكير الآن. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.','err')}
+  finally{b.disabled=false}}
+async function offRem(){const b=el('roff');b.disabled=true;
+  try{if(canPush()){const reg=await ready();const sub=await reg.pushManager.getSubscription();if(sub){await post(sub,cur(),false).catch(()=>{});await sub.unsubscribe().catch(()=>{})}}}catch(e){}
+  if(S.rem){S.rem.on=false;save()}label();b.disabled=false;b.hidden=true;msg('أُوقف التذكير على هذا الجهاز.')}
+async function testRem(){if(!canPush()){draw();return}
+  try{if(!await permit()){msg('لم يُسمح بالإشعارات بعد.','err');return}
+    const reg=await ready();await reg.showNotification('دفتر الإنجليزية',{body:'هكذا يبدو تذكير الدرس.',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'lesson-test',lang:'ar',dir:'rtl'});
+    msg('أُرسل إشعار تجريبي. إن لم يظهر، تحقّق من إعدادات الإشعارات في الجهاز.','ok')}
+  catch(e){msg('تعذّر إظهار الإشعار على هذا الجهاز.','err')}}
+btn.onclick=()=>{draw();dlg.showModal()};
+el('rclose').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+el('radd').onclick=()=>{const tb=el('rtimes');if(tb.children.length<MAXT){tb.append(timeRow('08:00'));addState();tb.lastChild.querySelector('input').focus()}};
+el('rsave').onclick=saveRem;el('roff').onclick=offRem;el('rtest').onclick=testRem;
+label();
+/* Re-send the subscription once a day so the server copy stays fresh. */
+if(S.rem&&S.rem.on&&S.rem.sv!==today()&&canPush()&&Notification.permission==='granted')
+  subscription().then(sub=>post(sub,S.rem,true)).then(()=>{S.rem.sv=today();save()}).catch(()=>{});
+})();
 }
 </script>
 </body>

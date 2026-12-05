@@ -2,6 +2,7 @@
 // The web app sends {messages, tier}; this Worker adds the Anthropic API key (a Worker secret),
 // fixes the model and limits, and returns {text}. The key never reaches the browser.
 import Anthropic from "@anthropic-ai/sdk";
+import { saveReminder, runReminders } from "./push.js";
 
 const MAX_MESSAGES = 40;
 const MAX_CHARS = 24000;
@@ -60,6 +61,12 @@ export default {
 
     let body;
     try { body = await request.json(); } catch { return reply(400, { code: "bad_request" }, c.headers); }
+
+    if (new URL(request.url).pathname === "/push/save") {
+      if (!env.SUBS) return reply(503, { code: "push_unavailable" }, c.headers);
+      return (await saveReminder(env, body)) ? reply(200, { ok: true }, c.headers) : reply(400, { code: "bad_request" }, c.headers);
+    }
+
     const messages = cleanMessages(body && body.messages);
     if (!messages) return reply(400, { code: "bad_request" }, c.headers);
     const quick = body.tier === "quick";
@@ -86,5 +93,11 @@ export default {
       if (err instanceof Anthropic.APIError) return reply(502, { code: "upstream_error", status: err.status }, c.headers);
       return reply(502, { code: "upstream_unreachable" }, c.headers);
     }
+  },
+
+  // Cron trigger (see wrangler.toml): send lesson reminders that are due now.
+  async scheduled(event, env, ctx) {
+    if (!env.SUBS || !env.VAPID_PRIVATE_JWK) { console.log("reminders off: missing SUBS or VAPID_PRIVATE_JWK"); return; }
+    ctx.waitUntil(runReminders(env, new Date(event.scheduledTime)).then(r => console.log("reminders", JSON.stringify(r))));
   },
 };

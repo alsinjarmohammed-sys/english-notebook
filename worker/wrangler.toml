@@ -7,6 +7,9 @@ compatibility_flags = ["nodejs_compat"]
 # Only these pages may call the Worker (comma-separated, no trailing slash).
 ALLOWED_ORIGINS = "https://alsinjarmohammed-sys.github.io,http://localhost:8080"
 MODEL = "claude-opus-5-5"
+# Public half of the web push (VAPID) key; the app uses the same value in index.html.
+VAPID_PUBLIC_KEY = "BM8ZBVBshFR4h88w5n3ee5SSDOuRInghSqkWGMIvnnAJWpJScIdjzTfIFtdN-zYOMKBP_eAdHwnO3G9GOAuBSrM"
+VAPID_SUBJECT = "https://alsinjarmohammed-sys.github.io/english-notebook/"
 
 # At most 20 AI requests per minute from one IP address.
 [[ratelimits]]
@@ -17,4 +20,14 @@ namespace_id = "1001"
   limit = 20
   period = 60
 
-# The API key is a secret, set once with:  npx wrangler secret put ANTHROPIC_API_KEY
+# Lesson reminders: subscriptions are kept here, and the cron below sends the due ones every 5 minutes.
+[[kv_namespaces]]
+binding = "SUBS"
+id = "6d97236708254c098a060fe2dcefa8ed"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+# Secrets, set once each (never stored in this repository):
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put VAPID_PRIVATE_JWK   (the private half of the push key; its public half is VAPID_PUBLIC_KEY)

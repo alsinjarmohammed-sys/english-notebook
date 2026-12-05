@@ -1,6 +1,6 @@
 // Offline support: the app shell is cached on install; Google Fonts are cached the first time they load.
 // Bump VERSION whenever index.html changes so installed copies pick up the new version.
-const VERSION = 'v2';
+const VERSION = 'v5';
 const SHELL = `shell-${VERSION}`;
 const FONTS = 'fonts';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'];
@@ -47,4 +47,26 @@ self.addEventListener('fetch', e => {
 
   // Other files: cache first.
   e.respondWith(caches.match(req).then(hit => hit || fetch(req)));
+});
+
+// Lesson reminders: the Worker sends an empty push at the learner's chosen times.
+const REMIND = [
+  'حان وقت درس الإنجليزية. ١٠ دقائق تكفي اليوم.',
+  'كلماتك بانتظار المراجعة. افتح الدفتر وأكمل المسار.',
+  'درس قصير الآن يحفظ سلسلة أيامك المتتالية.'
+];
+self.addEventListener('push', e => {
+  let text = REMIND[Math.floor(Math.random() * REMIND.length)];
+  try { const d = e.data && e.data.json(); if (d && d.body) text = d.body; } catch (err) {}
+  e.waitUntil(self.registration.showNotification('دفتر الإنجليزية', {
+    body: text, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png',
+    tag: 'lesson', renotify: true, lang: 'ar', dir: 'rtl', data: { url: './' }
+  }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    const open = list.find(c => c.url.startsWith(self.registration.scope));
+    return open ? open.focus() : self.clients.openWindow('./');
+  }));
 });
