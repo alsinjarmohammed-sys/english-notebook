@@ -1,0 +1,20 @@
+name = "english-notebook-ai"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Only these pages may call the Worker (comma-separated, no trailing slash).
+ALLOWED_ORIGINS = "https://alsinjarmohammed-sys.github.io,http://localhost:8080"
+MODEL = "claude-opus-5-5"
+
+# At most 20 AI requests per minute from one IP address.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 20
+  period = 60
+
+# The API key is a secret, set once with:  npx wrangler secret put ANTHROPIC_API_KEY

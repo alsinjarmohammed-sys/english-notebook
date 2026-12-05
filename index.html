@@ -222,7 +222,9 @@ textarea:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 <script>
 /* Standalone (PWA) build: stand-ins for the features the Claude-hosted version gets from window.claude.
    Microphone uses the browser's own speech recognition (Chrome and Edge, including Chrome on Android).
-   AI features (sample) and cross-device sync (db, user) are not available yet, so they resolve to null. */
+   AI features (sample) use the Worker at AI_URL; leave it empty to turn them off.
+   Cross-device sync (db, user) is not available yet, so it resolves to null. */
+const AI_URL='';
 if(!window.claude){
   const makeDictation=()=>{
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -250,7 +252,21 @@ if(!window.claude){
       stop(){try{if(rec)rec.stop()}catch(e){}return Promise.resolve()}
     };
   };
-  window.claude={use:async name=>name==='dictation'?makeDictation():null};
+  // AI features go through our own Worker (see worker/), which holds the Anthropic key.
+  const makeSample=()=>!AI_URL?null:{
+    async json(messages,o){
+      o=o||{};let res;
+      try{res=await fetch(AI_URL,{method:'POST',headers:{'content-type':'application/json'},
+        body:JSON.stringify({messages,tier:o.modelTier==='quick'?'quick':'default'}),signal:o.signal})}
+      catch(e){throw{code:e&&e.name==='AbortError'?'cancelled':'unavailable'}}
+      let d=null;try{d=await res.json()}catch(e){}
+      if(!res.ok)throw{code:res.status===429?'rate_limited':(d&&d.code)||'unavailable'};
+      const t=String(d&&d.text||'').replace(/^\s*```(?:json)?\s*|\s*```\s*$/g,'');
+      const a=t.indexOf('{'),b=t.lastIndexOf('}');
+      try{return JSON.parse(a>=0&&b>a?t.slice(a,b+1):t)}catch(e){throw{code:'invalid_json'}}
+    }
+  };
+  window.claude={use:async name=>name==='dictation'?makeDictation():name==='sample'?makeSample():null};
 }
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
   window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

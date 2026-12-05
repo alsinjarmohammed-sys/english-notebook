@@ -9,14 +9,36 @@ An English-learning app with an Arabic interface, covering A1 to C2. It runs as 
 - Pronunciation practice with the microphone (Chrome or Edge, including Chrome on Android).
 - Progress is saved on the device.
 
-## Not in this version yet
-The AI features need a small server that holds an Anthropic API key:
+## AI features
+These features need the small server in `worker/`, which holds your Anthropic API key:
 - the conversation partner and the spoken level test
 - writing correction
 - generated listening dialogues
 - translating words that are not in a story's glossary
 
-Progress also does not sync between devices yet.
+They stay off until `AI_URL` in `index.html` points at the deployed server.
+
+### Set up the AI server (Cloudflare Workers, free plan)
+You need a Cloudflare account and an Anthropic API key from https://console.anthropic.com (Settings, then API keys). In the Anthropic Console, also set a monthly spend limit, so a mistake or misuse can't cost more than you choose.
+
+Run these in PowerShell from the `worker` folder:
+1. `npm install`
+2. `npx wrangler login` (opens the browser to sign in to Cloudflare)
+3. `npx wrangler secret put ANTHROPIC_API_KEY` (paste the key when asked; it is stored by Cloudflare, never in this repository)
+4. `npx wrangler deploy` (prints the address, like `https://english-notebook-ai.<your-subdomain>.workers.dev`)
+
+Then put that address in `index.html`, at the line `const AI_URL='';`, raise `VERSION` in `sw.js`, and push.
+
+### What the server does
+- Accepts requests only from the addresses in `ALLOWED_ORIGINS` in `worker/wrangler.toml`.
+- Allows at most 20 requests a minute from one IP address.
+- Fixes the model (`MODEL`, default `claude-opus-5-5`) and the response size, so the page cannot change them.
+- Uses lower effort for chat turns so replies come faster.
+
+Anyone can still call the server from a script that fakes the allowed origin, so the spend limit in the Anthropic Console is your real cost cap.
+
+## Not in this version yet
+Progress does not sync between devices yet.
 
 ## Install on Android
 1. Open the site in Chrome.
