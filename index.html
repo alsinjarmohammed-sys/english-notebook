@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دفتر الإنجليزية</title>
+<meta name="theme-color" content="#2340d8">
+<meta name="description" content="تطبيق لتعلّم الإنجليزية بواجهة عربية من A1 إلى C2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm study companion
+   IDEA a pocket vocabulary notebook: cobalt cover, white pages, yellow highlighter on the word you are learning
+   PICTURE the flashcard itself, large and centred, the word marked with highlighter
+   COLOUR AND TYPE white page, cobalt cover field, highlighter yellow; IBM Plex Sans Arabic + Lexend for English
+   LAYOUT one phone column (max 560px): cover band with today ring and 14-day strip, the card, a fixed bottom tab bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1220);--ink:light-dark(#141a2e,#eef0fa);--mute:light-dark(#596079,#a6acc4);--blue:light-dark(#2340d8,#2a3db0);--card:light-dark(#ffffff,#1a1f36);--soft:light-dark(#f2f4fc,#161b30);--line:light-dark(#e1e5f2,#2b3254);--hi:#ffe14d;--good:light-dark(#0f7a57,#4fd6a0);--bad:light-dark(#c42f38,#ff7b82)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.en{font-family:Lexend,system-ui,sans-serif;direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.cover{background:var(--blue);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px);padding-bottom:22px}
+.top{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+h1{font-size:clamp(28px,7vw,38px);line-height:1.05;margin:0 0 6px;font-weight:700;text-wrap:balance}
+.sub{margin:0;color:#dfe5ff;font-size:15px}
+.ring{width:96px;height:96px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:22px;line-height:1.1}
+.ring small{display:block;font-size:13px;font-weight:400;color:#dfe5ff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.stat{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:22px;line-height:1.2}
+.stat span{font-size:13px;color:#dfe5ff}
+.strip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin-top:14px}
+.strip i{height:18px;border-radius:4px;background:rgba(255,255,255,.14)}
+.strip i.on{background:var(--hi)}
+.striplab{display:flex;justify-content:space-between;font-size:13px;color:#dfe5ff;margin-top:4px}
+main{padding-top:18px}
+.lv{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;color:var(--mute);font-size:14px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;font:600 14px Lexend,sans-serif;min-height:36px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px 20px;box-shadow:0 2px 0 var(--line);text-align:center;min-height:330px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:13px}
+.word{font:700 clamp(36px,10vw,52px)/1.1 Lexend,sans-serif;margin:0;direction:ltr}
+.word span{background:linear-gradient(transparent 58%,var(--hi) 58%,var(--hi) 92%,transparent 92%);padding:0 6px;color:var(--ink)}
+:root[data-theme=dark] .word span{color:#141a2e;background:var(--hi);border-radius:6px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .word span{color:#141a2e;background:var(--hi);border-radius:6px}}
+.ar{font-size:26px;font-weight:700;margin:0}
+.ex{color:var(--mute);margin:0;font-size:16px}
+.btn{font:600 16px "IBM Plex Sans Arabic",sans-serif;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;cursor:pointer}
+.btn:hover{border-color:var(--mute)}
+.btn:focus-visible,.chip:focus-visible,.nav button:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:active{transform:translateY(1px)}
+.say{display:inline-flex;align-items:center;gap:6px;align-self:center;min-height:44px;border-radius:99px;padding:6px 16px}
+.say svg{width:20px;height:20px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.row .btn{padding:8px 6px;font-size:15px}
+.g0{color:var(--bad)}.g2{color:var(--good)}
+.hint{color:var(--mute);font-size:13px;text-align:center;margin:10px 0 0}
+.opts{display:grid;gap:8px;margin-top:6px}
+.opt{text-align:start;width:100%}
+.opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--card))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue)}
+input{font:600 20px Lexend,sans-serif;direction:ltr;text-align:center;width:100%;min-height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);padding:8px 12px}
+.res{font-weight:600;margin:0;min-height:1.6em}
+h2{font-size:22px;margin:22px 0 8px}
+.ph{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ph p{margin:0}
+.ph .en{font-weight:600}
+.ph .t{color:var(--mute);font-size:15px}
+.ph .say{padding:6px 12px}
+.nav{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.nav .wrap{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding-left:max(6px,env(safe-area-inset-left,0px));padding-right:max(6px,env(safe-area-inset-right,0px))}
+.nav button{background:none;border:0;color:var(--mute);font:600 11px "IBM Plex Sans Arabic",sans-serif;padding:10px 1px 12px;display:grid;justify-items:center;gap:2px;cursor:pointer;min-height:64px}
+.nav button svg{width:24px;height:24px}
+.nav button[aria-current=page]{color:var(--blue)}
+:root[data-theme=dark] .nav button[aria-current=page]{color:var(--hi)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .nav button[aria-current=page]{color:var(--hi)}}
+.toast{position:fixed;inset-inline:16px;bottom:calc(90px + env(safe-area-inset-bottom,0px));margin:auto;max-width:420px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;text-align:center;font-size:14px}
+.done{gap:14px}
+.wrong{list-style:none;padding:0;margin:0;text-align:start}
+.wrong li{padding:6px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.foot{color:var(--mute);font-size:13px;margin:18px 0}
+.tps{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-bottom:4px;scrollbar-width:thin}
+.tps .chip{flex:none;font-family:"IBM Plex Sans Arabic",sans-serif}
+.cnt{margin:0 0 12px;text-align:start}
+.sent{font-size:22px;font-weight:600;margin:0;line-height:1.4}
+.pbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.mic{display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:center;min-width:210px;border-radius:99px}
+.mic svg{width:22px;height:22px}
+.mic.on{background:var(--bad);border-color:var(--bad)}
+.seg{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.seg .chip{font-family:"IBM Plex Sans Arabic",sans-serif}
+.chip:disabled{opacity:.45;cursor:default}
+.res b{font-weight:700;margin:0 2px}
+.pr-part{color:var(--mute);font-weight:400}
+.pair{padding:12px 0;border-bottom:1px solid var(--line)}
+.pair p{margin:2px 0 8px}
+.pw{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.vs{color:var(--mute)}.gap{width:14px}
+.gl{display:grid;gap:8px}
+.gi{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;text-align:start;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);font:inherit;cursor:pointer;min-height:60px}
+.gi:hover{border-color:var(--mute)}
+.gi:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.gn{width:36px;height:36px;border-radius:10px;background:var(--soft);display:grid;place-content:center;font-weight:700}
+.gt b{display:block;font-size:16px;line-height:1.35}
+.gt small{color:var(--mute);font-size:13px}
+.gs{width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
+.gs.part{background:var(--hi);border-color:var(--hi)}
+.gs.full{background:var(--good);border-color:var(--good)}
+.back{min-height:40px;padding:6px 14px;font-size:14px}
+.gh{margin:14px 0 2px;font-size:clamp(24px,6vw,30px);line-height:1.15}
+.gcard{text-align:start;min-height:0;gap:8px}
+.gcard p{margin:0}
+.pat{background:var(--hi);color:#141a2e;border-radius:10px;padding:10px 12px;font-weight:600;text-align:center}
+h3{font-size:18px;margin:20px 0 4px}
+.mist{border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px}
+.mist p{margin:0}
+.mist .t{color:var(--mute);font-size:15px}
+.gq{padding:12px 0;border-bottom:1px solid var(--line)}
+.gqs{margin:0 0 8px;font-size:17px}
+.gqs u{text-decoration-thickness:2px;text-underline-offset:4px;font-weight:700}
+.gf{margin:8px 0 0;font-size:14px}
+.gq .chip:disabled{opacity:1;cursor:default}
+.chip.cok{border-color:var(--good);background:color-mix(in srgb,var(--good) 16%,var(--card))}
+.chip.cno{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--card))}
+.chat{display:grid;gap:10px;margin-bottom:8px}
+.b{max-width:86%;padding:10px 14px;border-radius:16px}
+.b p{margin:0}
+.b.a{justify-self:end;background:var(--soft);border:1.5px solid var(--line)}
+.b.u{justify-self:start;background:var(--blue);color:#fff}
+.b .en{font-size:16px}
+.fx{background:var(--card);color:var(--ink);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14px;display:grid;gap:4px}
+.okm{color:#d9ffe9;font-size:13px;margin-top:4px!important}
+.tr{color:var(--mute);font-size:15px;margin-top:6px!important}
+.wait p{color:var(--mute)}
+.bt{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.bt button{background:none;border:1px solid var(--line);border-radius:99px;color:var(--mute);font:600 13px "IBM Plex Sans Arabic",sans-serif;padding:4px 10px;min-height:32px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.bt svg{width:16px;height:16px}
+.tin{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:end;position:sticky;bottom:calc(66px + env(safe-area-inset-bottom,0px));background:var(--bg);padding:8px 0}
+textarea{font:16px Lexend,sans-serif;direction:ltr;width:100%;min-height:48px;max-height:140px;border-radius:14px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);padding:12px;resize:none}
+textarea:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.mic2{min-width:48px;padding:0 12px;display:grid;place-items:center}
+.mic2 svg{width:22px;height:22px}
+.mic2.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+.vbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px}
+.vbtn svg{width:22px;height:22px}
+.btn.live{background:var(--bad);border-color:var(--bad);color:#fff}
+.rep{text-align:start;min-height:0;gap:10px;margin-top:6px}
+.rep p{margin:0}
+.sc{display:grid;gap:8px}
+.scr{display:grid;grid-template-columns:5.5em 1fr 2.5em;gap:10px;align-items:center;font-size:14px}
+.rl{margin:0;padding-inline-start:20px}
+.rl li{margin:4px 0}
+.mist+.mist{margin-top:8px}
+.story{display:block;text-align:left;direction:ltr;min-height:0;font:18px/1.9 Lexend,sans-serif}
+.story p{margin:0 0 14px}.story p:last-child{margin:0}
+.w{background:none;border:0;padding:0 1px;margin:0;font:inherit;color:inherit;cursor:pointer;border-radius:4px;line-height:inherit}
+.w:hover{background:var(--soft)}
+.w.kn{text-decoration:underline dotted var(--mute);text-decoration-thickness:1.5px;text-underline-offset:5px}
+.w.sel{background:var(--hi);color:#141a2e}
+.w:focus-visible{outline:3px solid var(--hi);outline-offset:1px}
+.ss.cur{background:color-mix(in srgb,var(--hi) 35%,transparent);border-radius:4px}
+.stv{padding-bottom:170px}
+.sheet{position:fixed;inset-inline:0;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:6;padding:0 12px 10px}
+.sheet .in{max-width:536px;margin:0 auto;background:var(--card);border:1.5px solid var(--line);border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:12px 16px 14px;display:grid;gap:6px}
+.sheet .sw{font:700 26px Lexend,sans-serif;direction:ltr;margin:0;display:flex;justify-content:space-between;align-items:center}
+.sheet .sa{font-size:20px;font-weight:700;margin:0}
+.sheet .ex{margin:0}
+.x{background:none;border:0;color:var(--mute);font-size:26px;line-height:1;min-width:44px;min-height:44px;cursor:pointer;border-radius:10px}
+.sbar{display:flex;gap:8px;flex-wrap:wrap}
+.sbar .btn{min-height:44px}
+.topath{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);inset-inline-end:12px;z-index:7;background:var(--hi);color:#141a2e;border:0;border-radius:99px;font:600 14px "IBM Plex Sans Arabic",sans-serif;padding:8px 14px;min-height:40px;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer}
+.topath:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.gi.lock{opacity:.55}
+.pcard{min-height:0;gap:10px;text-align:start}
+.pcard p{margin:0}
+.wbox{direction:ltr;text-align:left;font:16px/1.7 Lexend,sans-serif;background:var(--soft);border-radius:12px;padding:12px;white-space:pre-wrap;margin:0!important}
+.tra{display:block;direction:rtl;text-align:right;font:15px/1.6 "IBM Plex Sans Arabic",sans-serif;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.flip{animation:f .25s ease-out}@keyframes f{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header class="cover"><div class="wrap">
+  <div class="top">
+    <div><h1>دفتر الإنجليزية</h1><p class="sub">كلمات وعبارات يومية مع النطق والمراجعة المتباعدة</p><p class="sub" id="sync" style="font-size:13px;margin-top:4px">التقدّم محفوظ على هذا الجهاز</p></div>
+    <div class="ring" aria-label="هدف اليوم"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/><circle id="arc" cx="50" cy="50" r="42" fill="none" stroke="#ffe14d" stroke-width="10" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264"/></svg><b><span id="tc">0</span><small id="tg">من 20 اليوم</small></b></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="st1">0</b><span>أيام متتالية</span></div>
+    <div class="stat"><b id="st2">0</b><span>كلمة محفوظة</span></div>
+    <div class="stat"><b id="st3">0</b><span>للمراجعة الآن</span></div>
+  </div>
+  <div class="strip" id="strip"></div>
+  <div class="striplab"><span>قبل 14 يومًا</span><span>اليوم</span></div>
+</div></header>
+
+<main class="wrap" id="view" aria-live="polite"></main>
+
+<nav class="nav" aria-label="الأقسام"><div class="wrap">
+  <button data-v="path"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>المسار</button>
+  <button data-v="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>بطاقات</button>
+  <button data-v="story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h4"/></svg>قصص</button>
+  <button data-v="gram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>قواعد</button>
+  <button data-v="talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>محادثة</button>
+  <button data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>تمارين</button>
+  <button data-v="pron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>نطق</button>
+  
+  <button data-v="phr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>عبارات</button>
+</div></nav>
+
+<script>
+/* Standalone (PWA) build: stand-ins for the features the Claude-hosted version gets from window.claude.
+   Microphone uses the browser's own speech recognition (Chrome and Edge, including Chrome on Android).
+   AI features (sample) and cross-device sync (db, user) are not available yet, so they resolve to null. */
+if(!window.claude){
+  const makeDictation=()=>{
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR)return null;
+    let rec=null,on=false;
+    const H={s:[],p:[],f:[]};
+    const emit=(k,x)=>H[k].forEach(fn=>{try{fn(x)}catch(e){}});
+    return{
+      onState:fn=>{H.s.push(fn)},onPartial:fn=>{H.p.push(fn)},onFinal:fn=>{H.f.push(fn)},
+      active:()=>on,
+      start(o){return new Promise((resolve,reject)=>{
+        if(on){resolve();return}
+        let started=false;
+        rec=new SR();rec.lang=(o&&o.language)||'en-US';rec.interimResults=true;rec.continuous=true;
+        rec.onstart=()=>{started=true;on=true;emit('s',{state:'listening'});resolve()};
+        rec.onresult=e=>{let interim='';
+          for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];
+            if(r.isFinal)emit('f',{text:r[0].transcript.trim()+' '});else interim+=r[0].transcript}
+          emit('p',{text:interim})};
+        rec.onerror=e=>{const c=e.error==='not-allowed'||e.error==='service-not-allowed'?'not_granted':e.error==='no-speech'||e.error==='aborted'?'stopped':'unavailable';
+          if(!started)reject({code:c})};
+        rec.onend=()=>{on=false;emit('s',{state:'idle'})};
+        try{rec.start()}catch(err){reject({code:'unavailable'})}
+      })},
+      stop(){try{if(rec)rec.stop()}catch(e){}return Promise.resolve()}
+    };
+  };
+  window.claude={use:async name=>name==='dictation'?makeDictation():null};
+}
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+<script>
+{
+const RAW=`hello|مرحبًا|Hello, how are you today?|A1
+family|عائلة|My family lives in Amman.|A1
+water|ماء|Can I have some water, please?|A1
+house|منزل|Our house has three rooms.|A1
+friend|صديق|She is my best friend.|A1
+eat|يأكل|We eat dinner at eight.|A1
+drink|يشرب|I drink tea every morning.|A1
+book|كتاب|This book is very interesting.|A1
+school|مدرسة|The children go to school by bus.|A1
+work|يعمل / عمل|I work in an office.|A1
+city|مدينة|Cairo is a big city.|A1
+morning|صباح|Good morning, everyone.|A1
+night|ليل|I sleep at eleven at night.|A1
+big|كبير|They have a big garden.|A1
+small|صغير|The room is small but clean.|A1
+happy|سعيد|I am happy to see you.|A1
+tired|متعب|I am tired after work.|A1
+hungry|جائع|Are you hungry?|A1
+buy|يشتري|I want to buy a new phone.|A1
+go|يذهب|Let's go to the market.|A1
+come|يأتي|Come here, please.|A1
+open|يفتح|Please open the window.|A1
+close|يغلق|Close the door, please.|A1
+help|يساعد / مساعدة|Can you help me?|A1
+learn|يتعلّم|I learn ten new words a day.|A1
+teacher|معلّم|Our teacher is very kind.|A1
+street|شارع|The shop is on this street.|A1
+money|نقود / مال|I don't have much money.|A1
+time|وقت|What time is it?|A1
+food|طعام|The food here is delicious.|A1
+cheap|رخيص|This shirt is cheap.|A1
+expensive|غالٍ|That hotel is expensive.|A1
+weather|طقس|The weather is nice today.|A1
+appointment|موعد|I have a doctor's appointment at ten.|A2
+borrow|يستعير|Can I borrow your pen?|A2
+lend|يُعير / يُقرض|Could you lend me some money?|A2
+decide|يقرّر|I can't decide what to order.|A2
+improve|يحسّن|I want to improve my English.|A2
+remember|يتذكّر|Do you remember her name?|A2
+forget|ينسى|Don't forget your keys.|A2
+journey|رحلة|The journey took five hours.|A2
+neighbour|جار|Our neighbour is very friendly.|A2
+healthy|صحّي|Fruit is healthy.|A2
+dangerous|خطير|This road is dangerous at night.|A2
+explain|يشرح|Can you explain this word?|A2
+invite|يدعو|They invited us to dinner.|A2
+arrive|يصل|The train arrives at six.|A2
+prepare|يحضّر / يستعدّ|I need to prepare for the meeting.|A2
+receipt|إيصال|Can I have a receipt, please?|A2
+quiet|هادئ|The library is very quiet.|A2
+busy|مشغول / مزدحم|I'm busy this afternoon.|A2
+mistake|خطأ|Everyone makes mistakes.|A2
+advice|نصيحة|Thanks for your advice.|A2
+choose|يختار|Choose one answer.|A2
+wait|ينتظر|Please wait a moment.|A2
+safe|آمن|Is it safe to swim here?|A2
+share|يشارك|Let's share the cake.|A2
+achieve|يحقّق|She achieved her goal.|B1
+although|بالرغم من أنّ|Although it was raining, we went out.|B1
+available|متاح / متوفّر|Is the manager available?|B1
+confident|واثق|I feel more confident now.|B1
+deadline|موعد نهائي|The deadline is Friday.|B1
+efficient|فعّال / كفء|This is an efficient way to learn.|B1
+encourage|يشجّع|My parents encourage me to study.|B1
+experience|خبرة / تجربة|Do you have work experience?|B1
+opportunity|فرصة|This job is a great opportunity.|B1
+recommend|يوصي بـ|Can you recommend a good book?|B1
+responsible|مسؤول|Who is responsible for this project?|B1
+solution|حلّ|We need a solution quickly.|B1
+suggest|يقترح|I suggest we start early.|B1
+support|يدعم / دعم|Thank you for your support.|B1
+however|ومع ذلك|It's cheap. However, it isn't good.|B1
+reliable|موثوق|He is a reliable colleague.|B1
+increase|يزيد / زيادة|Prices increase every year.|B1
+reduce|يقلّل|We must reduce waste.|B1
+behaviour|سلوك|Good behaviour is important.|B1
+community|مجتمع|She works with the local community.|B1
+communicate|يتواصل|We communicate by email.|B1
+manage|يدير / يتمكّن من|She manages a small team.|B1
+attend|يحضر|I attended the training yesterday.|B1
+measure|يقيس|How do you measure success?|B1`;
+const TMAP={"يومي":"hello morning night time go come open close wait weather big small","ناس":"family friend neighbour community behaviour communicate share invite help support","طعام":"water eat drink food hungry","بيت":"house street city quiet","تعليم":"book school learn teacher improve remember forget explain mistake advice choose measure","عمل":"work appointment busy prepare deadline efficient experience opportunity responsible solution manage attend achieve reliable available decide suggest recommend","تسوّق":"buy money cheap expensive receipt borrow lend increase reduce","سفر":"journey arrive dangerous safe","مشاعر":"happy tired confident encourage","صحة":"healthy","روابط":"although however"};
+const T2={};for(const k in TMAP)for(const w of TMAP[k].split(' '))T2[w]=k;
+const RAW2=`breakfast|فطور|I have breakfast at seven.|A1|طعام
+lunch|غداء|Let's have lunch together.|A1|طعام
+dinner|عشاء|Dinner is ready.|A1|طعام
+bread|خبز|We buy fresh bread every day.|A1|طعام
+rice|أرز|I like rice with chicken.|A1|طعام
+vegetables|خضروات|Eat more vegetables.|A1|طعام
+fruit|فاكهة|Would you like some fruit?|A1|طعام
+delicious|لذيذ|This soup is delicious.|A2|طعام
+menu|قائمة الطعام|Can I see the menu, please?|A2|طعام
+order|يطلب / طلب|Are you ready to order?|A2|طعام
+bill|الحساب / فاتورة|Can we have the bill, please?|A2|طعام
+spicy|حارّ (متبّل)|Is this dish spicy?|A2|طعام
+recipe|وصفة|My mother gave me this recipe.|B1|طعام
+ingredient|مكوِّن|What are the main ingredients?|B1|طعام
+ticket|تذكرة|I need a ticket to Beirut.|A1|سفر
+airport|مطار|We arrived at the airport early.|A1|سفر
+hotel|فندق|The hotel is near the beach.|A1|سفر
+passport|جواز سفر|Don't forget your passport.|A1|سفر
+map|خريطة|Can you show me on the map?|A1|سفر
+luggage|أمتعة|My luggage is very heavy.|A2|سفر
+flight|رحلة جوية|The flight was delayed.|A2|سفر
+delay|تأخير / يؤخّر|Sorry for the delay.|A2|سفر
+abroad|في الخارج|She studied abroad for a year.|B1|سفر
+destination|وجهة|Our final destination is Istanbul.|B1|سفر
+reservation|حجز|I have a reservation for two nights.|B1|سفر
+departure|مغادرة|Check the departure time.|B1|سفر
+office|مكتب|The office opens at nine.|A1|عمل
+job|وظيفة|I'm looking for a job.|A1|عمل
+meeting|اجتماع|The meeting starts at ten.|A1|عمل
+salary|راتب|The salary is paid monthly.|A2|عمل
+colleague|زميل|My colleague helped me today.|A2|عمل
+email|بريد إلكتروني|I'll send you an email.|A2|عمل
+report|تقرير|Please read the report.|A2|عمل
+task|مهمّة|I finished my first task.|A2|عمل
+schedule|جدول / يجدول|What's your schedule this week?|B1|عمل
+skill|مهارة|Communication is an important skill.|B1|عمل
+negotiate|يفاوض|We need to negotiate the price.|B1|عمل
+apply|يتقدّم بطلب|I applied for a new job.|B1|عمل
+interview|مقابلة|I have a job interview tomorrow.|B1|عمل
+doctor|طبيب|I need to see a doctor.|A1|صحة
+sick|مريض|I feel sick today.|A1|صحة
+headache|صداع|I have a headache.|A1|صحة
+hospital|مستشفى|He was taken to hospital.|A1|صحة
+medicine|دواء|Take this medicine twice a day.|A2|صحة
+pharmacy|صيدلية|Is there a pharmacy near here?|A2|صحة
+pain|ألم|Where is the pain?|A2|صحة
+exercise|تمرين / يمارس الرياضة|I exercise three times a week.|A2|صحة
+symptom|عَرَض (مرضي)|What are your symptoms?|B1|صحة
+recover|يتعافى|I hope you recover soon.|B1|صحة
+stress|توتّر / ضغط نفسي|Too much stress is bad for you.|B1|صحة
+kitchen|مطبخ|The kitchen is very clean.|A1|بيت
+bedroom|غرفة نوم|My bedroom is upstairs.|A1|بيت
+door|باب|Someone is at the door.|A1|بيت
+window|نافذة|Close the window, it's cold.|A1|بيت
+clean|نظيف / ينظّف|I clean the house on Fridays.|A1|بيت
+rent|إيجار / يستأجر|The rent is too high.|A2|بيت
+furniture|أثاث|We bought new furniture.|A2|بيت
+repair|يصلح|Can you repair the washing machine?|B1|بيت
+electricity|كهرباء|The electricity went off last night.|B1|بيت
+sad|حزين|Why are you sad?|A1|مشاعر
+angry|غاضب|Don't be angry with me.|A1|مشاعر
+afraid|خائف|She is afraid of dogs.|A2|مشاعر
+worried|قلق|I'm worried about the exam.|A2|مشاعر
+excited|متحمّس|The kids are excited about the trip.|A2|مشاعر
+bored|يشعر بالملل|I'm bored. Let's go out.|A2|مشاعر
+calm|هادئ الأعصاب|Stay calm and listen.|A2|مشاعر
+proud|فخور|I'm proud of you.|B1|مشاعر
+grateful|ممتنّ|I'm grateful for your help.|B1|مشاعر
+disappointed|خائب الأمل|He was disappointed with the result.|B1|مشاعر
+price|سعر|What's the price of this bag?|A1|تسوّق
+shop|متجر / يتسوّق|The shop closes at ten.|A1|تسوّق
+pay|يدفع|Can I pay by card?|A1|تسوّق
+size|مقاس / حجم|What size do you wear?|A2|تسوّق
+discount|خصم|Is there a discount today?|A2|تسوّق
+change|الباقي / يغيّر|Here is your change.|A2|تسوّق
+refund|استرداد المبلغ|I'd like a refund, please.|B1|تسوّق
+afford|يقدر على تحمّل ثمن|I can't afford a new car.|B1|تسوّق
+student|طالب|He is a university student.|A1|تعليم
+homework|واجب منزلي|Did you finish your homework?|A1|تعليم
+exam|امتحان|The exam is next week.|A1|تعليم
+question|سؤال|Can I ask a question?|A1|تعليم
+answer|إجابة / يجيب|That's the right answer.|A1|تعليم
+understand|يفهم|I don't understand this word.|A1|تعليم
+practise|يتمرّن|Practise speaking every day.|A2|تعليم
+knowledge|معرفة|Reading increases your knowledge.|B1|تعليم
+degree|شهادة جامعية|She has a degree in law.|B1|تعليم
+pronounce|ينطق|How do you pronounce this word?|B1|تعليم
+today|اليوم|What are you doing today?|A1|يومي
+tomorrow|غدًا|See you tomorrow.|A1|يومي
+yesterday|أمس|I called you yesterday.|A1|يومي
+week|أسبوع|I work five days a week.|A1|يومي
+early|مبكّرًا|I wake up early.|A1|يومي
+late|متأخّر|Sorry I'm late.|A1|يومي
+usually|عادةً|I usually walk to work.|A2|يومي
+sometimes|أحيانًا|Sometimes I cook dinner.|A2|يومي
+already|بالفعل|I have already eaten.|A2|يومي
+yet|بعدُ (في النفي والسؤال)|I haven't finished yet.|B1|يومي
+child|طفل|The child is sleeping.|A1|ناس
+parents|الوالدان|My parents live in Irbid.|A1|ناس
+brother|أخ|My brother is older than me.|A1|ناس
+sister|أخت|My sister is a nurse.|A1|ناس
+guest|ضيف|We have guests tonight.|A2|ناس
+stranger|غريب|Don't talk to strangers.|A2|ناس
+relationship|علاقة|They have a good relationship.|B1|ناس
+respect|احترام / يحترم|We should respect each other.|B1|ناس
+volunteer|متطوّع / يتطوّع|She volunteers at a local school.|B1|ناس
+and|و|I like tea and coffee.|A1|روابط
+but|لكن|It's small but nice.|A1|روابط
+because|لأنّ|I'm tired because I worked late.|A1|روابط
+so|لذلك|It was raining, so we stayed home.|A2|روابط
+then|ثم|First read, then answer.|A2|روابط
+unless|إلا إذا / ما لم|We'll go unless it rains.|B1|روابط
+therefore|لذلك (رسمي)|He was ill; therefore, he stayed home.|B1|روابط
+instead|بدلًا من ذلك|Let's walk instead.|B1|روابط
+while|بينما|I listen to music while I cook.|B1|روابط
+reluctant|متردّد / غير راغب|She was reluctant to accept the offer.|B2|مشاعر
+significant|مهمّ / كبير|There has been a significant increase in prices.|B2|عمل
+assume|يفترض|I assume you've already heard the news.|B2|تعليم
+obvious|واضح|The answer seems obvious now.|B2|يومي
+considerable|كبير / ملحوظ|It took a considerable amount of time.|B2|عمل
+anxious|قلِق|He's anxious about the results.|B2|مشاعر
+convince|يُقنع|She convinced me to join the course.|B2|ناس
+evidence|دليل|There is no evidence for that claim.|B2|تعليم
+approach|نهج / يقترب|We need a different approach.|B2|عمل
+benefit|فائدة / يستفيد|Regular exercise has many benefits.|B2|صحة
+budget|ميزانية|We have a tight budget this month.|B2|تسوّق
+commute|التنقّل اليومي للعمل|My daily commute takes an hour.|B2|سفر
+contribute|يساهم|Everyone contributed to the project.|B2|ناس
+consequence|عاقبة / نتيجة|Every decision has consequences.|B2|تعليم
+furthermore|علاوة على ذلك|The plan is cheap. Furthermore, it is fast.|B2|روابط
+nevertheless|ومع ذلك|It was difficult; nevertheless, we finished.|B2|روابط
+maintain|يحافظ على|It's hard to maintain a healthy diet.|B2|صحة
+temporary|مؤقّت|This is only a temporary solution.|B2|عمل
+appliance|جهاز منزلي|The kitchen has modern appliances.|B2|بيت
+overwhelmed|مُثقَل / مغمور|I felt overwhelmed by all the work.|B2|مشاعر
+ambiguous|غامض / ملتبس|The instructions were rather ambiguous.|C1|تعليم
+comprehensive|شامل|We need a comprehensive review.|C1|عمل
+compelling|مقنع جدًا|She made a compelling argument.|C1|تعليم
+undermine|يقوّض|Rumours can undermine trust.|C1|ناس
+inevitable|حتمي|Change is inevitable.|C1|يومي
+scrutiny|تدقيق / فحص دقيق|The plan came under close scrutiny.|C1|عمل
+resilient|قادر على التعافي|Children can be remarkably resilient.|C1|صحة
+substantial|كبير / جوهري|They made a substantial profit.|C1|تسوّق
+alleviate|يخفّف|This medicine will alleviate the pain.|C1|صحة
+reconcile|يوفّق بين / يصالح|It's hard to reconcile work and family.|C1|ناس
+whereas|في حين أنّ|He likes tea, whereas she prefers coffee.|C1|روابط
+notwithstanding|على الرغم من|Notwithstanding the cost, we went ahead.|C1|روابط
+diligent|مجتهد / دؤوب|She is a diligent student.|C1|تعليم
+frugal|مقتصد|They live a frugal life.|C1|تسوّق
+apprehensive|متوجّس|I was apprehensive about the interview.|C1|مشاعر
+itinerary|برنامج الرحلة|Let me check our itinerary.|C1|سفر
+dwelling|مسكن|The village has about fifty dwellings.|C1|بيت
+endeavour|مسعى / يسعى|We will endeavour to help.|C1|عمل
+pivotal|محوري|She played a pivotal role.|C1|عمل
+cuisine|مطبخ (أسلوب طهي)|I love Lebanese cuisine.|C1|طعام
+ubiquitous|منتشر في كل مكان|Smartphones are now ubiquitous.|C2|يومي
+meticulous|دقيق جدًا|He keeps meticulous records.|C2|عمل
+ephemeral|زائل / قصير الأمد|Fame can be ephemeral.|C2|يومي
+juxtapose|يضع جنبًا إلى جنب للمقارنة|The exhibition juxtaposes old and new.|C2|تعليم
+cogent|مقنع ومنطقي|He gave a cogent explanation.|C2|تعليم
+exacerbate|يفاقم|Stress can exacerbate the symptoms.|C2|صحة
+idiosyncratic|خاص بشخص / غريب الطابع|She has an idiosyncratic style.|C2|ناس
+magnanimous|كريم النفس / متسامح|He was magnanimous in victory.|C2|ناس
+nonchalant|غير مكترث بهدوء|She seemed nonchalant about the news.|C2|مشاعر
+pragmatic|عملي / براغماتي|We need a pragmatic solution.|C2|عمل
+quintessential|النموذج الأمثل لـ|It's the quintessential English breakfast.|C2|طعام
+sanguine|متفائل|He remains sanguine about the future.|C2|مشاعر
+tenuous|ضعيف / واهٍ|The link between the two is tenuous.|C2|تعليم
+unprecedented|غير مسبوق|Prices rose at an unprecedented rate.|C2|تسوّق
+vicarious|بالنيابة / من خلال الآخرين|I get vicarious pleasure from their travels.|C2|سفر
+wanderlust|شغف السفر|Her wanderlust took her around the world.|C2|سفر
+albeit|وإن كان|It worked, albeit slowly.|C2|روابط
+hence|ومن ثمّ / لذلك|The road was closed, hence the delay.|C2|روابط
+squalid|قذر ومهمل|They lived in squalid conditions.|C2|بيت
+convivial|ودود ومبهج|It was a convivial dinner.|C2|طعام`;
+const W=(RAW+'\n'+RAW2).split('\n').map(l=>{const[e,a,x,lv,tp]=l.split('|');return{e,a,x,lv,tp:tp||T2[e]||'يومي'}});
+const TOPICS=['يومي','ناس','طعام','بيت','تسوّق','سفر','عمل','صحة','تعليم','مشاعر','روابط'];
+const PH=[["في المتجر",[["How much is this?","بكم هذا؟"],["Do you have a smaller size?","هل لديك مقاس أصغر؟"],["I'm just looking, thanks.","أتفرّج فقط، شكرًا."],["Can I pay by card?","هل يمكنني الدفع بالبطاقة؟"]]],
+["في العمل",[["Could you send me the file?","هل يمكنك أن ترسل لي الملف؟"],["Let's schedule a meeting.","لنحدّد موعدًا لاجتماع."],["I'll get back to you.","سأعود إليك بالرد."],["Sorry, I'm running late.","آسف، سأتأخّر قليلًا."]]],
+["في السفر",[["Where is the nearest bus stop?","أين أقرب موقف للحافلات؟"],["I'd like to book a room.","أودّ حجز غرفة."],["What time does it leave?","متى يغادر؟"],["Could you help me, please?","هل يمكنك مساعدتي من فضلك؟"]]],
+["في المحادثة",[["Nice to meet you.","سعدتُ بلقائك."],["Could you repeat that, please?","هل يمكنك أن تعيد ذلك من فضلك؟"],["Could you speak more slowly?","هل يمكنك التحدث ببطء أكثر؟"],["What does this word mean?","ماذا تعني هذه الكلمة؟"],["I don't understand.","لا أفهم."]]],
+["إبداء الرأي",[["I think so.","أظن ذلك."],["I agree with you.","أتفق معك."],["I'm not sure.","لست متأكدًا."],["That's a good idea.","هذه فكرة جيدة."]]],
+["في المطعم",[["A table for two, please.","طاولة لشخصين من فضلك."],["What do you recommend?","بماذا تنصحني؟"],["I'm vegetarian.","أنا نباتي."],["Could we have the bill, please?","هل يمكن أن نحصل على الحساب؟"]]],
+["عند الطبيب",[["I don't feel well.","لا أشعر أنني بخير."],["It hurts here.","يؤلمني هنا."],["How often should I take it?","كم مرة يجب أن آخذه؟"],["I'm allergic to penicillin.","عندي حساسية من البنسلين."]]],
+["على الهاتف",[["Who's calling, please?","من المتصل من فضلك؟"],["Can I leave a message?","هل يمكنني ترك رسالة؟"],["Sorry, the line is bad.","آسف، الخط غير واضح."],["I'll call you back later.","سأعاود الاتصال بك لاحقًا."]]],
+["في الطوارئ",[["Help!","النجدة!"],["Please call an ambulance.","من فضلك اتصل بالإسعاف."],["I need a doctor.","أحتاج إلى طبيب."],["I've lost my phone.","أضعت هاتفي."],["Where is the police station?","أين مركز الشرطة؟"]]]];
+const IV=[0,1,2,4,7,15],K='eng-notebook-v1',NEW=10;
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let S={tp:'all',w:{},lv:['A1','A2'],hist:{},streak:0,last:null,goal:20,nd:null,nc:0};
+try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.w)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}schedPush()};
+let MYK=null,MYL=[];
+function myW(){const k=JSON.stringify(S.my||{});if(k!==MYK){MYK=k;const m=S.my||{};MYL=Object.keys(m).filter(e=>m[e]&&!m[e].x).sort((a,b)=>(m[b].t||0)-(m[a].t||0)).map(e=>({e,a:m[e].ar,x:m[e].s||e,lv:'★',tp:'كلماتي'}))}return MYL}
+const pool=()=>S.tp==='كلماتي'?myW():W.filter(w=>S.lv.includes(w.lv)&&(S.tp==='all'||w.tp===S.tp));
+let tt;
+function toast(m){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
+function say(text,rate){
+  if(!('speechSynthesis' in window)){toast('النطق غير متاح على هذا المتصفح');return}
+  try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.onstart=()=>{spk=true};u.onend=u.onerror=()=>{spk=false;spkEnd=Date.now()};u.rate=rate||.88;const vs=s.getVoices();const v=vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;s.speak(u)}catch(e){toast('تعذّر تشغيل النطق')}
+}
+function bump(){const t=today();S.hist[t]=(S.hist[t]||0)+1;if(S.last!==t){S.streak=S.last===t-1?S.streak+1:1;S.last=t}save();stats()}
+function setWord(e,g){const t=today();let r=S.w[e];if(!r){r={b:0,due:t};if(S.nd!==t){S.nd=t;S.nc=0}S.nc++}
+  if(g===0){r.b=1;r.due=t}else if(g===1){r.b=Math.max(1,r.b);r.due=t+1}else{r.b=Math.min(5,r.b+1);r.due=t+IV[r.b]}r.t=Date.now();S.w[e]=r}
+function dueList(){const t=today();return pool().filter(w=>S.w[w.e]&&S.w[w.e].due<=t).sort((a,b)=>S.w[a.e].b-S.w[b.e].b)}
+function stats(){
+  const t=today(),n=S.hist[t]||0;$('#tc').textContent=n;$('#tg').textContent='من '+S.goal+' اليوم';
+  $('#arc').setAttribute('stroke-dashoffset',264-264*Math.min(1,n/S.goal));
+  $('#st1').textContent=S.last!==null&&S.last>=t-1?S.streak:0;
+  $('#st2').textContent=Object.values(S.w).filter(r=>r.b>=3).length;
+  $('#st3').textContent=dueList().length;
+  let h='';for(let d=t-13;d<=t;d++){const c=S.hist[d]||0;h+=`<i class="${c?'on':''}" style="opacity:${c?Math.max(.35,Math.min(1,c/S.goal)):1}" title="${c}"></i>`}$('#strip').innerHTML=h;
+}
+const EXV=[['quiz','اختيار'],['spell','إملاء كلمات'],['lis','استماع'],['wri','كتابة']];
+const exSeg=()=>EXV.some(x=>x[0]===view)?`<div class="seg">${EXV.map(([k,n])=>`<button class="chip" data-ex="${k}" aria-pressed="${view===k}">${n}</button>`).join('')}</div>`:'';
+function bindEx(){document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{if(b.dataset.ex!==view)go(b.dataset.ex)})}
+const lvBar=()=>exSeg()+`<div class="lv">المستويات:${['A1','A2','B1','B2','C1','C2'].map(l=>`<button class="chip" data-lv="${l}" aria-pressed="${S.lv.includes(l)}">${l}</button>`).join('')}</div><div class="lv tps">${['all',...TOPICS,'كلماتي'].map(t=>`<button class="chip" data-tp="${t}" aria-pressed="${S.tp===t}">${t==='all'?'كل المواضيع':t==='كلماتي'?'كلماتي من القصص ('+myW().length+')':t}</button>`).join('')}</div><p class="hint cnt">${pool().length} كلمة في هذا الاختيار</p>`;
+function bindLv(after){document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{if(b.dataset.ex!==view)go(b.dataset.ex)});document.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{const l=b.dataset.lv;if(S.lv.includes(l)){if(S.lv.length===1){toast('اختر مستوى واحدًا على الأقل');return}S.lv=S.lv.filter(x=>x!==l)}else S.lv.push(l);S.at=Date.now();save();stats();after()});document.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{S.tp=b.dataset.tp;S.at=Date.now();save();stats();after()})}
+
+/* ---------- flashcards ---------- */
+let Q=[],cur=null,flipped=false;
+function buildQueue(extra){const t=today();if(S.nd!==t){S.nd=t;S.nc=0}
+  if(extra){Q=shuf(pool()).slice(0,10);return}
+  const fresh=pool().filter(w=>!S.w[w.e]).slice(0,Math.max(0,NEW-S.nc));Q=dueList().concat(fresh)}
+function cards(re){if(re||!Q.length&&!cur)buildQueue();cur=Q[0]||null;flipped=false;drawCard()}
+function drawCard(){
+  const v=$('#view');
+  if(!cur){v.innerHTML=lvBar()+`<div class="card done flip"><p class="ar">${fromPath?'أنهيت كلمات الوحدة':pool().length?'أنهيت مراجعة اليوم':'لا توجد كلمات بهذا الاختيار'}</p><p class="ex">عُد غدًا لتظهر لك الكلمات المستحقّة، أو تدرّب على مجموعة إضافية الآن.</p><button class="btn main" id="more">10 بطاقات إضافية</button><button class="btn" id="goQ">انتقل إلى الاختبار</button></div>`;
+    bindLv(()=>cards(true));$('#more').onclick=()=>{buildQueue(true);cards()};$('#goQ').onclick=()=>go('quiz');return}
+  const r=S.w[cur.e],tag=r?'مراجعة · صندوق '+r.b+' من 5':'كلمة جديدة';
+  v.innerHTML=lvBar()+`<div class="card flip"><div class="meta"><span>${tag}</span><span class="en">${cur.lv} · ${Q.length} left</span></div>
+  <p class="word"><span>${esc(cur.e)}</span></p>
+  <button class="btn say" id="sp">${SPK}استمع</button>
+  ${flipped?`<p class="ar">${esc(cur.a)}</p><p class="ex en">${esc(cur.x)}</p><button class="btn say" id="sx">${SPK}استمع للجملة</button>`:`<p class="ex">هل تعرف معناها؟ فكّر ثم اقلب البطاقة</p>`}
+  </div>${flipped?`<div class="row"><button class="btn g0" data-g="0">لم أعرفها</button><button class="btn" data-g="1">صعبة</button><button class="btn g2" data-g="2">عرفتها</button></div>`:`<div class="row" style="grid-template-columns:1fr"><button class="btn main" id="fl">اقلب البطاقة</button></div>`}
+  <p class="hint">لوحة المفاتيح: المسافة للقلب، و 1 / 2 / 3 للتقييم</p>`;
+  bindLv(()=>cards(true));
+  $('#sp').onclick=()=>say(cur.e);
+  if(flipped){$('#sx').onclick=()=>say(cur.x);document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>grade(+b.dataset.g))}
+  else $('#fl').onclick=flip;
+}
+function flip(){flipped=true;drawCard();say(cur.e)}
+function grade(g){setWord(cur.e,g);bump();const w=Q.shift();if(g===0&&!Q.includes(w))Q.push(w);save();stats();cur=Q[0]||null;flipped=false;drawCard()}
+
+/* ---------- quiz ---------- */
+let QZ=null;
+function newQuiz(){const p=pool(),seen=p.filter(w=>S.w[w.e]);const base=seen.length>=10?shuf(seen):shuf(seen).concat(shuf(p.filter(w=>!S.w[w.e])));
+  QZ={i:0,ok:0,wrong:[],items:base.slice(0,10).map(w=>({w,t:Math.floor(Math.random()*3),o:shuf([w].concat(shuf(p.filter(x=>x!==w)).slice(0,3)))})),ans:false}}
+function quiz(){if(!QZ)newQuiz();drawQuiz()}
+function drawQuiz(){
+  const v=$('#view'),n=QZ.items.length;
+  if(pool().length<4){v.innerHTML=lvBar()+'<div class="card"><p class="ex">اختر مستوى أو موضوعًا فيه 4 كلمات على الأقل.</p></div>';bindLv(()=>{newQuiz();drawQuiz()});return}
+  if(QZ.i>=n){v.innerHTML=`<div class="card done flip"><p class="word"><span>${QZ.ok} / ${n}</span></p><p class="ar">${QZ.ok>=8?'ممتاز!':QZ.ok>=5?'جيد، استمر':'تحتاج مراجعة أكثر'}</p>
+    ${QZ.wrong.length?`<ul class="wrong">${QZ.wrong.map(w=>`<li><span class="en">${esc(w.e)}</span><span>${esc(w.a)}</span></li>`).join('')}</ul><p class="ex">أُعيدت هذه الكلمات إلى بطاقات المراجعة.</p>`:''}
+    <button class="btn main" id="again">اختبار جديد</button></div>`;$('#again').onclick=()=>{newQuiz();drawQuiz()};return}
+  const it=QZ.items[QZ.i],w=it.w;
+  const prompt=it.t===0?`<p class="ex">ما معنى هذه الكلمة؟</p><p class="word"><span>${esc(w.e)}</span></p>`:it.t===1?`<p class="ex">اختر الكلمة الإنجليزية المناسبة</p><p class="ar">${esc(w.a)}</p>`:`<p class="ex">استمع واختر المعنى الصحيح</p><button class="btn say main" id="ql">${SPK}استمع مرة أخرى</button>`;
+  v.innerHTML=lvBar()+`<div class="bar"><i style="width:${QZ.i/n*100}%"></i></div><p class="hint" style="margin:6px 0 12px">السؤال ${QZ.i+1} من ${n} · الصحيح ${QZ.ok}</p>
+  <div class="card flip" style="min-height:0">${prompt}</div>
+  <div class="opts">${it.o.map((o,k)=>`<button class="btn opt ${it.t===1?'en':''}" data-k="${k}">${esc(it.t===1?o.e:o.a)}</button>`).join('')}</div>
+  <div id="nx"></div>`;
+  bindLv(()=>{newQuiz();drawQuiz()});
+  if(it.t===2){$('#ql').onclick=()=>say(w.e);say(w.e)}
+  QZ.ans=false;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(QZ.ans)return;QZ.ans=true;const pick=it.o[+b.dataset.k],good=pick===w;
+    document.querySelectorAll('.opt').forEach(x=>{if(it.o[+x.dataset.k]===w)x.classList.add('ok')});if(!good)b.classList.add('no');
+    if(good){QZ.ok++;if(S.w[w.e])setWord(w.e,2)}else{QZ.wrong.push(w);setWord(w.e,0)}bump();
+    $('#nx').innerHTML=`<div class="row" style="grid-template-columns:1fr"><button class="btn main" id="qn">${QZ.i+1<n?'التالي':'النتيجة'}</button></div>`;
+    $('#qn').onclick=()=>{QZ.i++;drawQuiz()};$('#qn').focus()})
+}
+
+/* ---------- spelling ---------- */
+let SP=null,spRun=0;
+function nextSpell(){const p=pool(),seen=p.filter(w=>S.w[w.e]);const src=seen.length>=5?seen:p;SP=src[Math.floor(Math.random()*src.length)]}
+function spell(){if(!SP||!pool().includes(SP))nextSpell();const v=$('#view');
+  if(!SP){v.innerHTML=lvBar()+'<div class="card"><p class="ex">لا توجد كلمات بهذا الاختيار.</p></div>';bindLv(()=>spell());return}
+  v.innerHTML=lvBar()+`<div class="card flip"><div class="meta"><span>إملاء</span><span>إجابات صحيحة متتالية: ${spRun}</span></div>
+  <p class="ex">استمع واكتب الكلمة بالإنجليزية</p><button class="btn say main" id="ss">${SPK}استمع</button>
+  <p class="ar">${esc(SP.a)}</p>
+  <form id="sf"><input id="si" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="اكتب الكلمة"></form>
+  <p class="res" id="sr"></p></div>
+  <div class="row"><button class="btn" id="sh">أظهر الإجابة</button><button class="btn" id="sn">كلمة أخرى</button><button class="btn main" id="sc">تحقّق</button></div>`;
+  bindLv(()=>{nextSpell();spell()});
+  $('#ss').onclick=()=>say(SP.e);
+  const check=()=>{const a=$('#si').value.trim().toLowerCase();if(!a)return;const r=$('#sr');
+    if(a===SP.e){r.innerHTML=`<span class="g2">صحيح!</span> <span class="en">${esc(SP.e)}</span>`;spRun++;bump();setTimeout(()=>{nextSpell();spell()},1100)}
+    else{r.innerHTML=`<span class="g0">ليست صحيحة، حاول مرة أخرى</span>`;spRun=0}};
+  $('#sf').onsubmit=e=>{e.preventDefault();check()};$('#sc').onclick=check;
+  $('#sh').onclick=()=>{$('#sr').innerHTML=`الإجابة: <span class="en">${esc(SP.e)}</span> — <span class="en">${esc(SP.x)}</span>`;spRun=0;setWord(SP.e,0);save();stats()};
+  $('#sn').onclick=()=>{spRun=0;nextSpell();spell()};
+}
+
+/* ---------- phrases ---------- */
+function phr(){$('#view').innerHTML=`<div class="lv tps">${PH.map(([t],gi)=>`<button class="chip" data-j="${gi}">${t}</button>`).join('')}</div>`+PH.map(([t,l],gi)=>`<h2 id="g${gi}">${t}</h2>${l.map(([e,a],i)=>`<div class="ph"><div><p class="en">${esc(e)}</p><p class="t">${esc(a)}</p></div><button class="btn say" data-p="${gi}-${i}" aria-label="استمع">${SPK}</button></div>`).join('')}`).join('')+`<p class="foot">التقدّم محفوظ على هذا الجهاز. النطق يستخدم صوت الجهاز الإنجليزي.</p>`;
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const[g,i]=b.dataset.p.split('-');say(PH[g][1][i][0])});
+  document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>document.getElementById('g'+b.dataset.j).scrollIntoView({behavior:'smooth',block:'start'}))}
+
+/* ---------- pronunciation ---------- */
+const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const PAIRS=[["p / b","لا توجد p في العربية فتخرج غالبًا b. أخرج دفعة هواء بلا صوت مع p.",[["pin","bin"],["pat","bat"],["pull","bull"]]],
+["v / f","ضع أسنانك العليا على شفتك السفلى، وv تخرج مع اهتزاز الصوت.",[["van","fan"],["very","ferry"],["vine","fine"]]],
+["i / ee","القصيرة سريعة ومرتخية، والطويلة ممدودة مع ابتسامة.",[["ship","sheep"],["live","leave"],["fill","feel"]]],
+["th / s","th بلا صوت مثل «ث»: طرف اللسان بين الأسنان.",[["think","sink"],["thank","sank"],["path","pass"]]],
+["th / d","th بصوت مثل «ذ» وليست «د» أو «ز».",[["they","day"],["then","den"],["those","doze"]]],
+["ch / sh","ch تبدأ بـ«ت» مثل «تش»، وsh مثل «ش».",[["chair","share"],["watch","wash"],["cheap","sheep"]]],
+["حروف صامتة","حروف تُكتب ولا تُنطق: k في knife، w في write، t في listen، s في island.",[["knife","know"],["write","wrong"],["listen","island"]]]];
+let PR=null,prMode='w',DIC=null,prText='',prDone=false;
+const norm=s=>s.toLowerCase().replace(/’/g,"'").replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);
+function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+const sim=(a,b)=>1-lev(a,b)/Math.max(a.length,b.length,1);
+function nextPr(){const p=pool();PR=p.length?p[Math.floor(Math.random()*p.length)]:null;prDone=false;prText=''}
+const prTarget=()=>prMode==='w'?PR.e:PR.x;
+function evalPr(heard){const tw=norm(prTarget()),hw=norm(heard);if(!tw.length||!$('#pr'))return;
+  const mk=tw.map(t=>hw.some(h=>h===t||(t.length>3&&sim(h,t)>=.75)));const ok=mk.filter(Boolean).length,pct=Math.round(ok/tw.length*100);
+  const msg=pct===100?'ممتاز! نطق واضح.':pct>=70?'جيد جدًا، أعد الكلمات الحمراء.':'استمع ببطء ثم حاول مرة أخرى.';
+  $('#pr').innerHTML=`<span class="en">${tw.map((t,i)=>`<b class="${mk[i]?'g2':'g0'}">${esc(t)}</b>`).join(' ')}</span><br><span class="pr-part">سمعتُ: <span class="en">${esc(heard.trim())}</span></span><br>${pct}% · ${msg}`;
+  if(pct>=70&&!prDone){prDone=true;bump()}
+  if(pct===100&&DIC&&DIC.active())DIC.stop().catch(()=>{})}
+function initDic(d){DIC=d||null;if(!d)return;
+  d.onState(({state})=>{const on=state!=='idle';if(!on&&tLive){tLive=false;clearTimeout(liveT);if(view==='talk')drawTalk()}const tm=$('#tm');if(tm)tm.classList.toggle('on',on);const b=$('#pm');if(!b)return;b.classList.toggle('on',on);$('#pml').textContent=on?'أستمع… اضغط للإيقاف':'اضغط وانطق'});
+  d.onPartial(({text})=>{if(view==='talk'){if(tLive&&(spk||Date.now()-spkEnd<700))return;if(tLive)clearTimeout(liveT);const x=$('#tx');if(x&&text)x.value=(tDraft+text).replace(/^\s+/,'');return}const r=$('#pr');if(r&&text)r.innerHTML=`<span class="pr-part en">${esc(prText+text)}</span>`});
+  d.onFinal(({text})=>{if(view==='talk'){if(tLive&&(spk||Date.now()-spkEnd<700))return;tDraft=(tDraft+text).replace(/^\s+/,'');const x=$('#tx');if(x)x.value=tDraft;if(tLive){clearTimeout(liveT);liveT=setTimeout(()=>{if(tLive&&!tBusy&&tDraft.trim())tSend()},1300)}return}prText+=text;evalPr(prText);if(prMode==='w'&&d.active())d.stop().catch(()=>{})})}
+function pron(){if(!PR||(!PR.free&&!pool().includes(PR)))nextPr();const v=$('#view');
+  if(!PR){v.innerHTML=lvBar()+'<div class="card"><p class="ex">لا توجد كلمات بهذا الاختيار.</p></div>';bindLv(()=>{nextPr();pron()});return}
+  const t=prTarget();
+  v.innerHTML=lvBar()+`<div class="seg"><button class="chip" data-m="w" aria-pressed="${prMode==='w'}">كلمة</button><button class="chip" data-m="s" aria-pressed="${prMode==='s'}" ${PR.free?'disabled':''}>جملة</button></div>
+  <div class="card flip"><div class="meta"><span>تدريب النطق</span><span>${esc(PR.a)}</span></div>
+  ${prMode==='w'?`<p class="word"><span>${esc(t)}</span></p>`:`<p class="sent en">${esc(t)}</p>`}
+  <div class="pbtns"><button class="btn say" id="p1">${SPK}استمع</button><button class="btn say" id="p2">${SPK}ببطء</button></div>
+  ${DIC?`<button class="btn main mic" id="pm">${MIC}<span id="pml">اضغط وانطق</span></button>`:`<p class="ex">الميكروفون غير متاح هنا (يعمل في Chrome أو Edge على الكمبيوتر أو أندرويد). استمع، كرّر بصوت عالٍ، ثم قيّم نفسك:</p><div class="pbtns"><button class="btn g2" id="pg">نطقتها جيدًا</button><button class="btn" id="pa">سأعيدها</button></div>`}
+  <p class="res" id="pr"></p></div>
+  <div class="row" style="grid-template-columns:1fr"><button class="btn" id="pn">${PR.free?'العودة إلى كلماتي':'كلمة أخرى'}</button></div>
+  <h2>أصوات صعبة على المتحدثين بالعربية</h2><p class="ex">اضغط أي كلمة لتسمعها وتتدرّب عليها.</p>
+  ${PAIRS.map(([h,d,l])=>`<div class="pair"><b>${h}</b><p class="t">${d}</p><div class="pw">${l.map(p=>p.map(w=>`<button class="chip" data-s="${w}">${w}</button>`).join('<span class="vs">/</span>')).join('<span class="gap"></span>')}</div></div>`).join('')}`;
+  bindLv(()=>{nextPr();pron()});
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{prMode=b.dataset.m;prDone=false;prText='';pron()});
+  $('#p1').onclick=()=>say(t);$('#p2').onclick=()=>say(t,.55);
+  $('#pn').onclick=()=>{nextPr();pron()};
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const w=b.dataset.s;say(w);PR={e:w,a:'تدريب الأصوات',x:w,free:true};prMode='w';prDone=false;prText='';pron();window.scrollTo(0,0)});
+  if(DIC){$('#pm').onclick=()=>{if(DIC.active()){DIC.stop().catch(()=>{});return}prText='';$('#pr').textContent='';
+    DIC.start({language:'en-US'}).catch(e=>{const c=e&&e.code,m={not_granted:'لم يُسمح باستخدام الميكروفون. فعّله من قائمة أذونات هذه الصفحة.',dismissed:'اضغط مرة أخرى للسماح بالميكروفون.',unavailable:'التعرّف على الكلام بالإنجليزية غير متاح هنا.',rate_limited:'الميكروفون مشغول، حاول بعد لحظات.',stopped:''};
+      const s=c in m?m[c]:'تعذّر تشغيل الميكروفون';if(s)toast(s);if(c==='unavailable'){DIC=null;pron()}})};
+    if(DIC.active())$('#pm').classList.add('on')}
+  else{$('#pg').onclick=()=>{if(!prDone){prDone=true;bump()}nextPr();pron()};$('#pa').onclick=()=>say(t,.55)}
+}
+
+/* ---------- grammar ---------- */
+const GR=[
+{t:"فعل الكَون am / is / are",lv:"A1",ex:["في العربية نقول «أنا طالب» بلا فعل، أما الإنجليزية فتحتاج دائمًا إلى فعل be.","I مع am، وhe / she / it مع is، وyou / we / they مع are.","النفي بإضافة not: I am not، he isn't، they aren't."],f:"I am · he/she/it is · you/we/they are",eg:[["I am a teacher.","أنا معلّم."],["She is tired.","هي متعبة."],["They are at home.","هم في البيت."]],m:["He doctor.","He is a doctor.","لا تحذف is، ولا تنسَ a قبل المهنة."],q:[["My brother ___ an engineer.",["am","is","are"],1,"brother يعني he، إذن is."],["We ___ from Jordan.",["is","am","are"],2,"مع we نستخدم are."],["I ___ hungry.",["am","is","are"],0,"مع I دائمًا am."],["The shops ___ open today.",["isn't","aren't","am not"],1,"shops جمع، إذن aren't."]]},
+{t:"المضارع البسيط",lv:"A1",ex:["نستخدمه للعادات والحقائق: I work every day.","مع he / she / it نضيف s للفعل: she works، he goes، it watches.","النفي والسؤال بـ do / does، والفعل يعود بلا s: She doesn't work. Does she work?"],f:"I/you/we/they work · he/she/it works",eg:[["I drink coffee every morning.","أشرب القهوة كل صباح."],["He lives in Amman.","يسكن في عمّان."],["She doesn't eat meat.","هي لا تأكل اللحم."]],m:["She work in a bank.","She works in a bank.","مع she / he / it أضف s."],q:[["My father ___ the newspaper every day.",["read","reads","reading"],1,"father يعني he، إذن reads."],["They ___ English at school.",["study","studies","studys"],0,"مع they لا نضيف s."],["She ___ like coffee.",["don't","doesn't","isn't"],1,"مع she نستخدم doesn't."],["___ he speak French?",["Do","Does","Is"],1,"السؤال مع he يبدأ بـ Does."]]},
+{t:"الأدوات a / an / the",lv:"A1",ex:["a / an تعني «واحد» غير محدّد، وتأتي قبل الاسم المفرد المعدود.","an قبل صوت حرف علّة: an apple، an hour. وa قبل صوت ساكن: a book، a university.","the للشيء المعروف أو المذكور سابقًا: I bought a car. The car is red."],f:"a + consonant sound · an + vowel sound · the + known thing",eg:[["I have a sister.","لديّ أخت."],["She is an engineer.","هي مهندسة."],["Close the door, please.","أغلق الباب من فضلك."]],m:["I am engineer.","I am an engineer.","المهنة بالمفرد تحتاج a أو an."],q:[["He eats ___ apple every day.",["a","an","the"],1,"apple تبدأ بصوت علّة."],["She works at ___ university.",["a","an","the"],0,"university تُنطق «يو»، وهو صوت ساكن."],["Can you open ___ window? It's hot.",["a","an","the"],2,"نافذة معروفة في الغرفة."],["I waited for ___ hour.",["a","an","the"],1,"حرف h في hour صامت."]]},
+{t:"المضارع المستمر",lv:"A1",ex:["لشيء يحدث الآن أو في هذه الفترة: I am reading now.","التركيب: am / is / are ثم الفعل مع ing.","أفعال مثل like وknow وwant لا تأتي عادةً مع ing: نقول I want وليس I am wanting."],f:"am/is/are + verb-ing",eg:[["I'm watching TV now.","أشاهد التلفاز الآن."],["They are working from home this week.","يعملون من البيت هذا الأسبوع."],["Is it raining?","هل تمطر؟"]],m:["I studying now.","I am studying now.","لا تحذف am / is / are."],q:[["Listen! The baby ___.",["cries","is crying","cry"],1,"يحدث الآن، إذن is crying."],["We ___ dinner at the moment.",["are having","have","is having"],0,"مع we نستخدم are ثم ing."],["I ___ the answer.",["am knowing","know","knowing"],1,"know لا تأتي مع ing."],["What ___ you doing?",["is","do","are"],2,"مع you نستخدم are."]]},
+{t:"الماضي البسيط",lv:"A2",ex:["لحدث انتهى في الماضي: yesterday، last week، in 2020.","الأفعال المنتظمة نضيف لها ed: worked، visited. والأفعال الشاذّة تُحفظ: go ← went، eat ← ate، see ← saw، buy ← bought.","النفي والسؤال بـ did، والفعل يعود لأصله: I didn't go. Did you go?"],f:"verb-ed / irregular · didn't + verb · Did ... + verb?",eg:[["I visited my aunt yesterday.","زرت خالتي أمس."],["We went to Aqaba last summer.","ذهبنا إلى العقبة الصيف الماضي."],["Did you see the news?","هل رأيت الأخبار؟"]],m:["I didn't went.","I didn't go.","بعد didn't يعود الفعل لأصله."],q:[["She ___ a new phone last week.",["buy","buyed","bought"],2,"buy شاذّ، وماضيه bought."],["We ___ football yesterday.",["played","play","plaied"],0,"فعل منتظم: played."],["They didn't ___ the film.",["liked","like","likes"],1,"بعد didn't نستخدم الأصل."],["___ you call him last night?",["Do","Did","Were"],1,"سؤال في الماضي يبدأ بـ Did."]]},
+{t:"صياغة الأسئلة",lv:"A2",ex:["في العربية يكفي تغيير النبرة، أما في الإنجليزية فيتغيّر ترتيب الجملة.","مع be نقدّم الفعل: She is ready ← Is she ready?","مع باقي الأفعال نضيف do / does / did قبل الفاعل، وكلمة السؤال في البداية: Where do you live?"],f:"(Wh-) + do/does/did/be + subject + verb?",eg:[["Where do you work?","أين تعمل؟"],["What time does the bus leave?","متى تغادر الحافلة؟"],["Are you tired?","هل أنت متعب؟"]],m:["Where you live?","Where do you live?","لا تنسَ do."],q:[["Where ___ she work?",["do","does","is"],1,"مع she نستخدم does."],["___ they at home now?",["Do","Are","Does"],1,"الجملة مع be، إذن Are."],["What ___ you eat for lunch yesterday?",["did","do","were"],0,"yesterday تعني الماضي، إذن did."],["How old ___ your son?",["does","is","do"],1,"العمر يُسأل عنه مع be."]]},
+{t:"المستقبل will و going to",lv:"A2",ex:["will لقرار لحظي أو توقّع أو وعد: I'll help you.","going to لخطة مقرّرة مسبقًا: I'm going to visit Cairo next month.","بعد will يأتي الفعل بأصله دائمًا: she will go، وليس she will goes."],f:"will + verb · am/is/are going to + verb",eg:[["I'll call you tonight.","سأتصل بك الليلة."],["We're going to move house in June.","سننتقل إلى بيت جديد في يونيو."],["It will be hot tomorrow.","سيكون الجو حارًّا غدًا."]],m:["I will to go.","I will go.","لا تضع to بعد will."],q:[["The phone is ringing. I ___ answer it.",["will","am going to","going"],0,"قرار لحظي، إذن will."],["We bought tickets. We ___ travel on Friday.",["will","are going to","go to"],1,"خطة مقرّرة، إذن going to."],["She will ___ you tomorrow.",["calls","to call","call"],2,"بعد will نستخدم الأصل."],["Look at the clouds! It ___ rain.",["is going to","will to","goes to"],0,"دليل واضح أمامك، إذن going to."]]},
+{t:"المقارنة والتفضيل",lv:"A2",ex:["الصفة القصيرة نضيف لها er للمقارنة وest للتفضيل: cheap، cheaper، the cheapest.","الصفة الطويلة نستخدم معها more وthe most: more expensive، the most expensive.","شواذّ مهمّة: good، better، the best وbad، worse، the worst. وبعد المقارنة نستخدم than."],f:"adj-er than · more adj than · the adj-est / the most adj",eg:[["This bag is cheaper than that one.","هذه الحقيبة أرخص من تلك."],["Amman is bigger than Irbid.","عمّان أكبر من إربد."],["It's the best day of my life.","إنه أفضل يوم في حياتي."]],m:["more cheaper","cheaper","لا تجمع more مع er."],q:[["My car is ___ than yours.",["older","more old","oldest"],0,"صفة قصيرة، إذن er."],["This is the ___ hotel in the city.",["more expensive","most expensive","expensivest"],1,"تفضيل لصفة طويلة، إذن the most."],["Her English is ___ than mine.",["gooder","better","more good"],1,"good شاذّة: better."],["Today is hotter ___ yesterday.",["then","from","than"],2,"بعد المقارنة نستخدم than."]]},
+{t:"حروف الجرّ للوقت in / on / at",lv:"A2",ex:["at للساعة واللحظة: at 7 o'clock، at night، at the weekend.","on للأيام والتواريخ: on Monday، on 5 May.","in للشهور والسنوات والفصول وأجزاء اليوم: in June، in 2025، in the morning."],f:"at + time · on + day/date · in + month/year/season",eg:[["The meeting is at ten.","الاجتماع في العاشرة."],["I was born in 1995.","وُلدت عام 1995."],["See you on Sunday.","أراك يوم الأحد."]],m:["in Monday","on Monday","الأيام دائمًا مع on."],q:[["The shop opens ___ 9 o'clock.",["in","on","at"],2,"مع الساعة نستخدم at."],["My birthday is ___ March.",["in","on","at"],0,"مع الشهر نستخدم in."],["We have a test ___ Thursday.",["at","on","in"],1,"مع اليوم نستخدم on."],["I study better ___ the morning.",["in","on","at"],0,"نقول in the morning."]]},
+{t:"المضارع التام",lv:"B1",ex:["يربط الماضي بالحاضر: خبرة في الحياة، أو حدث قريب له أثر الآن.","التركيب: have / has ثم التصريف الثالث للفعل: I have finished، she has gone.","لا نستخدمه مع وقت محدّد في الماضي مثل yesterday. ويأتي كثيرًا مع ever وnever وalready وyet وsince وfor."],f:"have/has + past participle",eg:[["I have never been to London.","لم أذهب إلى لندن أبدًا."],["She has already eaten.","لقد أكلت بالفعل."],["We have lived here for five years.","نسكن هنا منذ خمس سنوات."]],m:["I have seen him yesterday.","I saw him yesterday.","مع وقت محدّد استخدم الماضي البسيط."],q:[["___ you ever visited Petra?",["Did","Have","Has"],1,"سؤال عن خبرة: Have ... ever."],["He ___ lost his keys. He can't open the door.",["has","have","is"],0,"مع he نستخدم has، والأثر ما زال الآن."],["I ___ her last week.",["have met","met","has met"],1,"last week وقت محدّد، إذن الماضي البسيط."],["They have worked here ___ 2019.",["for","since","from"],1,"مع نقطة البداية نستخدم since."]]},
+{t:"can / should / must",lv:"B1",ex:["can للقدرة أو الإذن، وshould للنصيحة، وmust للضرورة أو القانون.","بعدها يأتي الفعل بأصله بلا to: you should rest، وليس you should to rest.","mustn't تعني «ممنوع»، أما don't have to فتعني «غير ضروري»."],f:"can / should / must + verb",eg:[["Can I sit here?","هل يمكنني الجلوس هنا؟"],["You should drink more water.","ينبغي أن تشرب ماءً أكثر."],["You mustn't smoke here.","ممنوع التدخين هنا."]],m:["You should to go.","You should go.","لا تضع to بعد should."],q:[["You look tired. You ___ rest.",["should","must to","can to"],0,"نصيحة، إذن should."],["Drivers ___ stop at a red light.",["should","must","can"],1,"قانون وإلزام، إذن must."],["___ you swim?",["Should","Can","Must"],1,"سؤال عن القدرة، إذن Can."],["It's a holiday. You ___ go to work today.",["mustn't","don't have to","can't to"],1,"غير ضروري، إذن don't have to."]]},
+{t:"الشرط الأول if",lv:"B1",ex:["لشرط محتمل في المستقبل ونتيجته.","التركيب: If ثم مضارع بسيط، ثم will والفعل. لا نضع will بعد if.","يمكن عكس الترتيب بلا فاصلة: I will stay home if it rains. وunless تعني «إلا إذا»."],f:"If + present simple, will + verb",eg:[["If it rains, we will stay home.","إذا أمطرت سنبقى في البيت."],["If you study, you'll pass.","إذا درست ستنجح."],["I'll call you if I have time.","سأتصل بك إذا وجدت وقتًا."]],m:["If it will rain, ...","If it rains, ...","بعد if نستخدم المضارع وليس will."],q:[["If you ___ hard, you will improve.",["will practise","practise","practised"],1,"بعد if نستخدم المضارع."],["If she comes, I ___ tell her.",["will","would","am"],0,"النتيجة مع will."],["We'll miss the bus if we ___ now.",["won't leave","don't leave","not leave"],1,"بعد if مضارع منفي: don't leave."],["___ you hurry, you'll be late.",["If","Unless","When"],1,"المعنى «إلا إذا أسرعت»، إذن Unless."]]},
+{t:"الشرط الثاني والثالث",lv:"B2",ex:["الشرط الثاني لموقف خيالي أو غير مرجّح الآن: If ثم ماضٍ بسيط، ثم would والفعل: If I had more time, I would travel.","الشرط الثالث لماضٍ لم يحدث: If ثم had والتصريف الثالث، ثم would have والتصريف الثالث: If I had studied, I would have passed.","مع be في الشرط الثاني يُفضَّل were لكل الضمائر: If I were you, I'd accept."],f:"If + past, would + verb · If + had done, would have done",eg:[["If I won the lottery, I would buy a house.","لو ربحت اليانصيب لاشتريت بيتًا."],["If I were you, I'd call her.","لو كنت مكانك لاتصلت بها."],["If we had left earlier, we wouldn't have missed the train.","لو غادرنا أبكر لما فاتنا القطار."]],m:["If I would have known, I would have come.","If I had known, I would have come.","لا تضع would بعد if."],q:[["If I ___ rich, I would travel the world.",["am","were","will be"],1,"موقف خيالي: were."],["If she had studied, she ___ the exam.",["would pass","would have passed","passed"],1,"ماضٍ لم يحدث: would have passed."],["What would you do if you ___ your job?",["lost","lose","had lost"],0,"الشرط الثاني: if ثم ماضٍ بسيط."],["If they ___ the map, they wouldn't have got lost.",["had checked","checked","would check"],0,"الشرط الثالث: had ثم التصريف الثالث."]]},
+{t:"المبني للمجهول",lv:"B2",ex:["نستخدمه حين يكون الحدث أهمّ من فاعله، أو حين يكون الفاعل مجهولًا.","التركيب: be بالزمن المناسب ثم التصريف الثالث: The bridge was built in 1990.","لذكر الفاعل نستخدم by: The book was written by Naguib Mahfouz."],f:"be + past participle (+ by ...)",eg:[["English is spoken all over the world.","تُتحدَّث الإنجليزية في كل العالم."],["My car was stolen last night.","سُرقت سيارتي الليلة الماضية."],["The results will be announced tomorrow.","ستُعلَن النتائج غدًا."]],m:["The letter was send yesterday.","The letter was sent yesterday.","بعد be استخدم التصريف الثالث."],q:[["This house ___ in 1950.",["built","was built","was build"],1,"ماضٍ مجهول: was built."],["The emails ___ every morning.",["are checked","is checked","checks"],0,"emails جمع والزمن مضارع: are checked."],["The project will ___ next week.",["finish","be finished","finished"],1,"مستقبل مجهول: will be ثم التصريف الثالث."],["The film was directed ___ a young woman.",["from","by","with"],1,"الفاعل في المجهول يأتي بعد by."]]},
+{t:"التمنّي wish / if only",lv:"C1",ex:["أمنية في الحاضر: wish ثم ماضٍ بسيط: I wish I spoke French.","الندم على الماضي: wish ثم had والتصريف الثالث: I wish I had listened.","التذمّر من سلوك الآخرين: wish ثم would: I wish you would stop interrupting. وif only أقوى في المعنى."],f:"wish + past · wish + had done · wish + would",eg:[["I wish I had more free time.","ليت عندي وقت فراغ أكثر."],["She wishes she hadn't said that.","تتمنّى لو لم تقل ذلك."],["If only it would stop raining!","ليت المطر يتوقف!"]],m:["I wish I can drive.","I wish I could drive.","بعد wish يرجع الفعل زمنًا للوراء: can تصبح could."],q:[["I wish I ___ taller.",["am","were","will be"],1,"أمنية في الحاضر: were."],["He wishes he ___ that car. It was a mistake.",["didn't buy","hadn't bought","wouldn't buy"],1,"ندم على الماضي: hadn't bought."],["I wish my neighbours ___ so much noise.",["wouldn't make","didn't made","won't make"],0,"تذمّر من سلوك متكرّر: wouldn't."],["If only I ___ the answer yesterday!",["knew","had known","know"],1,"ندم على الماضي: had known."]]},
+{t:"القلب للتأكيد (Inversion)",lv:"C1",ex:["في الأسلوب الرسمي أو للتأكيد نبدأ الجملة بتعبير نفي أو تقييد، ثم نقدّم الفعل المساعد على الفاعل كأنها سؤال.","أشهر التعبيرات: Never، Rarely، Seldom، Not only، Hardly ... when، No sooner ... than، Under no circumstances.","مثال: I have never seen such a view تصبح Never have I seen such a view."],f:"Negative adverbial + auxiliary + subject + verb",eg:[["Never have I felt so tired.","لم أشعر قطّ بمثل هذا التعب."],["Not only did he lie, but he also blamed me.","لم يكذب فحسب، بل لامني أيضًا."],["Under no circumstances should you open this door.","لا تفتح هذا الباب تحت أي ظرف."]],m:["Rarely I have seen this.","Rarely have I seen this.","بعد Rarely قدّم الفعل المساعد على الفاعل."],q:[["Never ___ such a beautiful place.",["I have seen","have I seen","I saw"],1,"قلب: have I seen."],["Not only ___ late, but she also forgot the tickets.",["she was","was she","she is"],1,"بعد Not only نقلب: was she."],["Hardly had we arrived ___ it started to rain.",["than","when","then"],1,"التركيب Hardly ... when."],["No sooner had he left ___ the phone rang.",["than","when","that"],0,"التركيب No sooner ... than."]]},
+{t:"الجمل المشطورة للتركيز (Cleft)",lv:"C2",ex:["تركّز الانتباه على جزء معيّن من الجملة.","It-cleft: It ثم be ثم الجزء المهم ثم that أو who: It was Sara who called, not Ahmad.","What-cleft: What ثم جملة ثم be ثم الجزء المهم: What I need is a long holiday. ومثلها All I want is some sleep."],f:"It is/was X that/who ... · What ... is/was X",eg:[["It was in Petra that we first met.","في البتراء التقينا أول مرة."],["What surprised me was his honesty.","ما أدهشني هو صدقه."],["All I need is a cup of coffee.","كل ما أحتاجه فنجان قهوة."]],m:["What I need it is rest.","What I need is rest.","لا تكرّر الفاعل بـ it."],q:[["It was my brother ___ fixed the car.",["which","who","what"],1,"للشخص نستخدم who."],["___ I don't understand is why he left.",["That","What","Which"],1,"What-cleft."],["It was only yesterday ___ I heard the news.",["when","that","which"],1,"It-cleft مع ظرف الزمان: that."],["All she wanted ___ to be left alone.",["were","was","is being"],1,"All ... was."]]},
+{t:"التراكيب الرسمية والـ Subjunctive",lv:"C2",ex:["بعد suggest وrecommend وinsist وdemand، وبعد It is essential/vital that، يأتي الفعل بأصله لكل الضمائر: I suggest that he see a doctor.","النفي فيها بلا do: that he not be late.","It's (high) time ثم ماضٍ بسيط لأمر تأخّر: It's high time we left. وwould rather ثم ماضٍ لتفضيل يخص شخصًا آخر: I'd rather you stayed."],f:"suggest/insist that + base verb · It's time + past",eg:[["The doctor recommended that she rest for a week.","أوصى الطبيب بأن ترتاح أسبوعًا."],["It is vital that everyone be informed.","من الضروري أن يُبلَّغ الجميع."],["It's high time you started revising.","حان الوقت منذ مدة لتبدأ المراجعة."]],m:["I insist that he comes.","I insist that he come.","بعد insist that يأتي الفعل بأصله بلا s."],q:[["The manager insisted that he ___ on time.",["is","be","was"],1,"Subjunctive: be."],["I suggest that she ___ a lawyer.",["consults","consult","consulted"],1,"الفعل بأصله: consult."],["It's high time we ___ home.",["go","went","will go"],1,"It's time ثم ماضٍ: went."],["I'd rather you ___ smoke in here.",["don't","didn't","won't"],1,"would rather ثم ماضٍ: didn't."]]}];
+let gOpen=null,gAns={};
+function gram(){const v=$('#view');if(!S.gd)S.gd={};
+  if(gOpen===null){const done=GR.filter((g,i)=>S.gd[i]===4).length;
+    v.innerHTML=`<p class="ex" style="margin-bottom:12px">${GR.length} درسًا قصيرًا مرتّبة من A1 إلى C2. في كل درس شرح بالعربية وأمثلة وخطأ شائع وأربعة أسئلة. أتقنت ${done} من ${GR.length}.</p><div class="gl">${GR.map((g,i)=>{const d=S.gd[i];return`<button class="gi" data-gi="${i}"><span class="gn en">${i+1}</span><span class="gt"><b>${g.t}</b><small><span class="en">${g.lv}</span> · ${d!=null?`أفضل نتيجة ${d} / 4`:'لم يبدأ بعد'}</small></span><span class="gs ${d===4?'full':d!=null?'part':''}"></span></button>`}).join('')}</div>`;
+    document.querySelectorAll('[data-gi]').forEach(b=>b.onclick=()=>{gOpen=+b.dataset.gi;gAns={};gram();window.scrollTo(0,0)});return}
+  const g=GR[gOpen],n=Object.keys(gAns).length,sc=g.q.filter((q,j)=>gAns[j]===q[2]).length;
+  v.innerHTML=`<button class="btn back" id="gb">→ كل الدروس</button>
+  <h2 class="gh">${g.t}</h2><p class="hint cnt"><span class="en">${g.lv}</span> · الدرس ${gOpen+1} من ${GR.length}</p>
+  <div class="card gcard">${g.ex.map(p=>`<p>${p}</p>`).join('')}<p class="pat en">${g.f}</p></div>
+  <h3>أمثلة</h3>${g.eg.map(([e,a],i)=>`<div class="ph"><div><p class="en">${e}</p><p class="t">${a}</p></div><button class="btn say" data-ge="${i}" aria-label="استمع">${SPK}</button></div>`).join('')}
+  <h3>خطأ شائع</h3><div class="mist"><p class="en g0"><s>${g.m[0]}</s></p><p class="en g2"><b>${g.m[1]}</b></p><p class="t">${g.m[2]}</p></div>
+  <h3>تمرين</h3>${g.q.map((q,i)=>{const a=gAns[i];return`<div class="gq"><p class="en gqs">${i+1}. ${q[0].replace('___','<u>'+(a!=null?q[1][a]:'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;')+'</u>')}</p><div class="pw">${q[1].map((o,k)=>`<button class="chip en ${a!=null?(k===q[2]?'cok':k===a?'cno':''):''}" data-q="${i}-${k}" ${a!=null?'disabled':''}>${o}</button>`).join('')}</div>${a!=null?`<p class="gf ${a===q[2]?'g2':'g0'}">${a===q[2]?'صحيح.':'الإجابة: '+q[1][q[2]]+'.'} ${q[3]}</p>`:''}</div>`}).join('')}
+  ${n===g.q.length?`<p class="res" style="text-align:center;margin-top:14px">النتيجة: ${sc} / ${g.q.length}${sc===g.q.length?' · ممتاز!':''}</p>`:''}
+  <div class="row" style="grid-template-columns:1fr 1fr"><button class="btn" id="gr">أعد التمرين</button><button class="btn main" id="gn">${gOpen+1<GR.length?'الدرس التالي':'كل الدروس'}</button></div>`;
+  $('#gb').onclick=()=>{gOpen=null;gram();window.scrollTo(0,0)};
+  document.querySelectorAll('[data-ge]').forEach(b=>b.onclick=()=>say(g.eg[+b.dataset.ge][0]));
+  document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const[i,k]=b.dataset.q.split('-').map(Number);if(gAns[i]!=null)return;gAns[i]=k;if(k===g.q[i][2])bump();
+    if(Object.keys(gAns).length===g.q.length){const s2=g.q.filter((q,j)=>gAns[j]===q[2]).length;S.gd[gOpen]=Math.max(S.gd[gOpen]||0,s2);save()}
+    const y=window.scrollY;gram();window.scrollTo(0,y)});
+  $('#gr').onclick=()=>{gAns={};gram()};
+  $('#gn').onclick=()=>{gOpen=gOpen+1<GR.length?gOpen+1:null;gAns={};gram();window.scrollTo(0,0)};
+}
+
+/* ---------- conversation ---------- */
+const SC=[{n:"حرّة",en:"a relaxed everyday chat about the learner's day, family, work and interests.",o:"Hi! I'm your English partner. How was your day?",oa:"مرحبًا! أنا شريكك في الإنجليزية. كيف كان يومك؟"},
+{n:"مقهى",en:"you are a barista in a cafe and the learner is a customer ordering drinks and food.",o:"Good morning! What can I get for you today?",oa:"صباح الخير! ماذا أحضر لك اليوم؟"},
+{n:"مقابلة عمل",en:"you are an interviewer at a job interview and the learner is the candidate.",o:"Thank you for coming. Can you tell me a little about yourself?",oa:"شكرًا لحضورك. هل يمكنك أن تحدّثني قليلًا عن نفسك؟"},
+{n:"عند الطبيب",en:"you are a doctor and the learner is a patient describing a common, non-serious health problem.",o:"Hello, please sit down. What seems to be the problem?",oa:"مرحبًا، تفضّل بالجلوس. ما المشكلة؟"},
+{n:"فندق",en:"you are a hotel receptionist and the learner is a guest checking in.",o:"Good evening, welcome to our hotel. Do you have a reservation?",oa:"مساء الخير، أهلًا بك في فندقنا. هل لديك حجز؟"},
+{n:"متجر ملابس",en:"you are a shop assistant in a clothes shop and the learner is a customer.",o:"Hello! Are you looking for anything special today?",oa:"مرحبًا! هل تبحث عن شيء معيّن اليوم؟"},
+{n:"تعارف",en:"you are Sam, meeting the learner for the first time at a community event.",o:"Hi, nice to meet you! I'm Sam. Where are you from?",oa:"مرحبًا، سعدت بلقائك! أنا سام. من أين أنت؟"}];
+let SMP=null,TK=null,tSc=0,tBusy=false,tCtl=null,tVoice=true,tDraft='';
+const LV=['A1','A2','B1','B2','C1','C2'];
+const lvl=()=>(tUnit!=null?UN[tUnit].lv:null)||(LV.includes(S.tl)?S.tl:null)||[...LV].reverse().find(l=>S.lv.includes(l))||'A1';
+const TQ=6,TO="Hello! I'll ask you six questions to check your English level. There are no wrong answers, just speak naturally. First, can you tell me a little about yourself?",TOA="مرحبًا! سأطرح عليك ستة أسئلة لأعرف مستواك في الإنجليزية. لا توجد إجابات خاطئة، تحدّث بشكل طبيعي. أولًا، هل يمكنك أن تحدّثني قليلًا عن نفسك؟";
+let tMode='chat',tRep=null,tLive=false,liveT=null,spk=false,spkEnd=0;
+function tReset(){tRep=null;if(tMode==='test'){TK=[{r:'a',t:TO,ar:TOA}];return}if(tUnit!=null){TK=[{r:'a',t:UO[tUnit][0],ar:UO[tUnit][1]}];return}const s=SC[tSc];TK=[{r:'a',t:s.o,ar:s.oa}]}
+const rules=()=>{if(tMode==='test')return testRules();const s=tUnit!=null?{en:'a friendly conversation partner chatting with the learner about their own life, opinions and experiences.'}:SC[tSc],l=lvl();return `You are a friendly English conversation partner for an Arabic-speaking adult learner at CEFR level ${l}. Role-play: ${s.en}${tUnit!=null?` This is lesson practice: steer the conversation so the learner naturally needs ${GEN[tUnit]}, use it yourself in your replies, and when the learner gets it wrong, correct it in fix and explain it in tip.`:''}
+Rules: stay in the role; reply in 1 to 3 short sentences using words and grammar suitable for level ${l}; usually end with a question so the learner keeps talking; every four or five turns, instead give a quick spoken quiz question on a word, phrase or mistake from earlier in this conversation and react to the answer; at C1 and C2 use natural idiomatic language and challenge the learner to justify opinions; if the learner writes Arabic or asks how to say something, help briefly in English and continue.
+Also check the learner's LAST message for grammar, word choice or spelling mistakes.
+Reply with only a JSON object with four string fields: reply (your English reply), ar (Arabic translation of your reply), fix (the learner's last message rewritten as correct, natural English, or an empty string if it was already correct), tip (one short explanation in Arabic of the main mistake, or an empty string).`};
+async function tSend(){const x=$('#tx'),m=(x?x.value:tDraft).trim();if(!m||tBusy)return;
+  if(!SMP){toast('المحادثة غير متاحة هنا. ميزات الذكاء الاصطناعي غير مفعّلة في هذه النسخة بعد.');return}
+  if(DIC&&DIC.active()&&!tLive)DIC.stop().catch(()=>{});
+  TK.push({r:'u',t:m});tDraft='';tBusy=true;drawTalk();
+  if(tMode==='test'&&TK.filter(k=>k.r==='u').length>=TQ){await tEval();return}
+  const turns=[{role:'user',content:rules()}].concat(TK.slice(-16).map(k=>({role:k.r==='a'?'assistant':'user',content:k.t})));
+  const ctl=new AbortController();tCtl=ctl;
+  try{const r=await SMP.json(turns,{modelTier:'quick',cache:false,signal:ctl.signal});
+    const u=TK[TK.length-1],fix=String(r&&r.fix||'').trim();
+    if(u&&u.r==='u'&&tMode!=='test'){if(fix&&norm(fix).join(' ')!==norm(u.t).join(' ')){u.fix=fix;u.tip=String(r.tip||'').trim()}else u.ok=true}
+    const rep=String(r&&r.reply||'').trim()||'Sorry, could you say that again?';
+    TK.push({r:'a',t:rep,ar:String(r&&r.ar||'')});bump();
+    if(tUnit!=null&&tMode==='chat'){const p=pu(tUnit);p.tk=(p.tk||0)+1;save();if(p.tk===UTK)toast('أكملت مهمة المحادثة في هذه الوحدة')}if(tVoice||tLive)say(rep)}
+  catch(e){const c=e&&e.code;
+    if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)){SMP=null;toast('المحادثة غير متاحة: لم يُسمح للصفحة باستخدام Claude.')}
+    else if(c==='rate_limited')toast('طلبات كثيرة، انتظر قليلًا ثم أعد الإرسال.');
+    else if(c!=='cancelled')toast('تعذّر الحصول على رد. أعد الإرسال.');
+    if(c!=='cancelled'){const u=TK[TK.length-1];if(u&&u.r==='u'){TK.pop();tDraft=u.t}}}
+  if(tCtl===ctl){tBusy=false;tCtl=null}drawTalk()}
+function drawTalk(){if(view!=='talk')return;const v=$('#view');if(!TK)tReset();
+  v.innerHTML=talkHead()+(tMode==='chat'?`<div class="lv tps">${SC.map((s,i)=>`<button class="chip" data-sc="${i}" aria-pressed="${i===tSc&&tUnit==null}">${s.n}</button>`).join('')}</div>`:'')+`
+  <p class="hint cnt">${tMode==='test'?`اختبار مستوى شفهي من ${TQ} أسئلة تزداد صعوبتها مع إجاباتك، ثم تقرير مفصّل. السؤال ${Math.min(TK.filter(k=>k.r==='u').length+1,TQ)} من ${TQ}.`:`${tUnit!=null?`<b>مهمة الوحدة ${tUnit+1}:</b> استخدم «${GR[tUnit].t}» في حديثك. أرسل ${UTK} رسائل لإكمال المهمة (${Math.min(pu(tUnit).tk||0,UTK)} / ${UTK}). `:''}محادثة بمستوى <span class="en">${lvl()}</span> مع تصحيح لأخطائك وأسئلة اختبار قصيرة أثناء الحديث.`} ${SMP?'':'ميزات الذكاء الاصطناعي غير مفعّلة في هذه النسخة بعد.'}</p>
+  <div class="chat" id="chat">${TK.map((k,i)=>k.r==='a'?`<div class="b a"><p class="en">${esc(k.t)}</p><div class="bt"><button data-sp="${i}">${SPK}استمع</button>${k.ar?`<button data-tr="${i}">${k.show?'إخفاء الترجمة':'الترجمة'}</button>`:''}</div>${k.show&&k.ar?`<p class="tr">${esc(k.ar)}</p>`:''}</div>`:`<div class="b u"><p class="en">${esc(k.t)}</p>${k.fix?`<div class="fx"><p>صياغة أفضل: <span class="en">${esc(k.fix)}</span></p>${k.tip?`<p>${esc(k.tip)}</p>`:''}</div>`:k.ok?'<p class="okm">جملة صحيحة</p>':''}</div>`).join('')}${tBusy?`<div class="b a wait"><p>يكتب…</p><div class="bt"><button id="tstop">إيقاف</button></div></div>`:''}</div>${tRep?repHTML():''}
+  ${DIC&&!tRep?`<button class="btn ${tLive?'live':'main'} vbtn" id="tlive">${MIC}${tLive?'أوقف المحادثة الصوتية':'محادثة صوتية بدون لمس'}</button>${tLive?'<p class="hint">تكلّم بعد أن ينهي المحاور كلامه، وتُرسَل رسالتك تلقائيًا عندما تتوقف.</p>':''}`:''}
+  <form id="tf" class="tin"${tRep?' hidden':''}><textarea id="tx" rows="1" placeholder="Type your reply in English" aria-label="رسالتك"></textarea>${DIC?`<button type="button" class="btn mic2" id="tm" aria-label="تحدّث">${MIC}</button>`:''}<button class="btn main" id="ts" ${tBusy?'disabled':''}>أرسل</button></form>
+  <div class="row" style="grid-template-columns:1fr 1fr"><button class="btn" id="tnew">محادثة جديدة</button><button class="btn" id="tv" aria-pressed="${tVoice}">${tVoice?'قراءة الردود: تعمل':'قراءة الردود: متوقفة'}</button></div>`;
+  const x=$('#tx');x.value=tDraft;x.oninput=()=>{tDraft=x.value};
+  x.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();tSend()}};
+  $('#tf').onsubmit=e=>{e.preventDefault();tSend()};
+  document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{if(tCtl)tCtl.abort();tCtl=null;tBusy=false;tUnit=null;tSc=+b.dataset.sc;tReset();drawTalk()});
+  document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>say(TK[+b.dataset.sp].t));
+  document.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{const k=TK[+b.dataset.tr];k.show=!k.show;drawTalk()});
+  const st=$('#tstop');if(st)st.onclick=()=>{if(tCtl)tCtl.abort()};
+  $('#tnew').onclick=()=>{if(tCtl)tCtl.abort();tCtl=null;tBusy=false;tReset();drawTalk()};
+  $('#tv').onclick=()=>{tVoice=!tVoice;drawTalk()};
+  if(DIC){const mb=$('#tm');if(DIC.active())mb.classList.add('on');mb.onclick=()=>{if(DIC.active()){DIC.stop().catch(()=>{});return}
+    DIC.start({language:'en-US'}).catch(e=>{const c=e&&e.code;if(c==='not_granted')toast('لم يُسمح باستخدام الميكروفون.');else if(c==='unavailable'){DIC=null;drawTalk()}else if(c!=='stopped'&&c!=='dismissed')toast('تعذّر تشغيل الميكروفون')})}}
+  bindTalkExtra();const last=$('#chat').lastElementChild;if(last&&TK.length>1)last.scrollIntoView({block:'nearest'});
+}
+const testRules=()=>`You are a professional, friendly CEFR speaking examiner testing an Arabic-speaking adult learner. You ask ${TQ} questions in total, one at a time; the opening question has already been asked. Adapt the difficulty: if the learner answers easily, move to more abstract or complex topics (opinions, hypotheticals, explaining and defending ideas, as in B2 to C2 exams); if they struggle, simplify to everyday A1 and A2 topics. Do not correct or teach during the test: give a short neutral acknowledgement, then the next question. Reply with only a JSON object with four string fields: reply (your acknowledgement and next question), ar (Arabic translation of reply), fix (empty string), tip (empty string).`;
+async function tEval(){const ctl=new AbortController();tCtl=ctl;
+  const tr=TK.map(k=>(k.r==='a'?'Examiner: ':'Learner: ')+k.t).join('\n');
+  const p=`You are an experienced CEFR examiner. Below is the transcript of a short spoken-English placement test with an Arabic-speaking adult learner. The learner's turns were transcribed from speech or typed, so ignore punctuation and capitalisation. Assess the learner only.\n\nTRANSCRIPT\n${tr}\n\nReply with only a JSON object with these fields: level (one of A1, A2, B1, B2, C1, C2), scores (object with grammar, vocabulary, fluency and coherence, each a number from 0 to 100), summary (two or three sentences in Arabic explaining the level), strengths (array of up to 3 short points in Arabic), mistakes (array of up to 5 objects with wrong = the learner's exact words from the transcript, right = corrected English, why = short Arabic explanation), next (array of up to 3 concrete next steps in Arabic).`;
+  try{const r=await SMP.json([{role:'user',content:p}],{cache:false,signal:ctl.signal});
+    const lv=r&&LV.includes(r.level)?r.level:null;if(!lv)throw{code:'invalid_json'};
+    const arr=x=>Array.isArray(x)?x:[];
+    tRep={level:lv,scores:r.scores&&typeof r.scores==='object'?r.scores:{},summary:String(r.summary||''),strengths:arr(r.strengths).slice(0,3).map(String),mistakes:arr(r.mistakes).slice(0,5).map(x=>({w:String(x&&x.wrong||''),r:String(x&&x.right||''),y:String(x&&x.why||'')})),next:arr(r.next).slice(0,3).map(String)};
+    const d=new Date();S.lt={level:lv,at:Date.now(),d:d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()};save();bump();
+    TK.push({r:'a',t:"Thank you, that's the end of the test. Here is your result.",ar:'شكرًا، انتهى الاختبار. هذه نتيجتك.'});
+    if(tVoice||tLive)say("Thank you, that's the end of the test.");
+    if(tLive){tLive=false;clearTimeout(liveT);if(DIC&&DIC.active())DIC.stop().catch(()=>{})}}
+  catch(e){const c=e&&e.code;if(c!=='cancelled'){toast('تعذّر إعداد التقرير. اضغط أرسل لإعادة المحاولة.');const u=TK[TK.length-1];if(u&&u.r==='u'){TK.pop();tDraft=u.t}}}
+  if(tCtl===ctl){tBusy=false;tCtl=null}drawTalk()}
+function talkHead(){return `<div class="seg"><button class="chip" data-tmode="chat" aria-pressed="${tMode==='chat'}">محادثة وتصحيح</button><button class="chip" data-tmode="test" aria-pressed="${tMode==='test'}">اختبار مستوى</button></div>`+(tMode==='chat'&&tUnit==null?`<div class="lv">مستوى المحادثة:${LV.map(l=>`<button class="chip" data-tl="${l}" aria-pressed="${lvl()===l}">${l}</button>`).join('')}</div>`:'')+(S.lt&&S.lt.level?`<p class="hint cnt">آخر اختبار مستوى: <span class="en">${esc(S.lt.level)}</span> بتاريخ <span class="en">${esc(S.lt.d||'')}</span></p>`:'')}
+function repHTML(){const r=tRep,sc=r.scores,lab={grammar:'القواعد',vocabulary:'المفردات',fluency:'الطلاقة',coherence:'الترابط'};
+  return `<div class="card rep flip"><p class="hint" style="margin:0;text-align:center">مستواك التقديري</p><p class="word" style="text-align:center"><span>${esc(r.level)}</span></p><p>${esc(r.summary)}</p>
+  <div class="sc">${Object.keys(lab).map(k=>{const n=Math.max(0,Math.min(100,Math.round(+sc[k]||0)));return `<div class="scr"><span>${lab[k]}</span><div class="bar"><i style="width:${n}%"></i></div><b class="en">${n}</b></div>`}).join('')}</div>
+  ${r.strengths.length?`<h3>نقاط قوتك</h3><ul class="rl">${r.strengths.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}
+  ${r.mistakes.length?`<h3>أخطاء من إجاباتك</h3>${r.mistakes.map(m=>`<div class="mist"><p class="en g0"><s>${esc(m.w)}</s></p><p class="en g2"><b>${esc(m.r)}</b></p><p class="t">${esc(m.y)}</p></div>`).join('')}`:''}
+  ${r.next.length?`<h3>خطوتك التالية</h3><ul class="rl">${r.next.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}
+  <p class="hint">التقدير مبني على نص إجاباتك ولا يقيس النطق. تدرّب على النطق في تبويب «نطق».</p>
+  <div class="row" style="grid-template-columns:1fr 1fr"><button class="btn main" id="tapply">اعتمد ${esc(r.level)} للمحادثة</button><button class="btn" id="tagain">أعد الاختبار</button></div></div>`}
+function bindTalkExtra(){
+  document.querySelectorAll('[data-tmode]').forEach(b=>b.onclick=()=>{if(tMode===b.dataset.tmode)return;if(tCtl)tCtl.abort();tCtl=null;tBusy=false;tMode=b.dataset.tmode;tUnit=null;tReset();drawTalk()});
+  document.querySelectorAll('[data-tl]').forEach(b=>b.onclick=()=>{S.tl=b.dataset.tl;S.at=Date.now();save();drawTalk()});
+  const lb=$('#tlive');if(lb)lb.onclick=()=>{if(tLive){tLive=false;clearTimeout(liveT);if(DIC&&DIC.active())DIC.stop().catch(()=>{});drawTalk();return}
+    if(!SMP){toast('المحادثة غير متاحة هنا. ميزات الذكاء الاصطناعي غير مفعّلة في هذه النسخة بعد.');return}
+    tLive=true;DIC.start({language:'en-US'}).then(()=>drawTalk()).catch(e=>{tLive=false;const c=e&&e.code;if(c==='not_granted')toast('لم يُسمح باستخدام الميكروفون.');else if(c==='unavailable')DIC=null;else if(c!=='stopped'&&c!=='dismissed')toast('تعذّر تشغيل الميكروفون');drawTalk()});
+    drawTalk()};
+  const ap=$('#tapply');if(ap)ap.onclick=()=>{S.tl=tRep.level;S.at=Date.now();save();tMode='chat';tReset();drawTalk();toast('اعتُمد المستوى '+S.tl+' للمحادثة')};
+  const ag=$('#tagain');if(ag)ag.onclick=()=>{tReset();drawTalk()};
+}
+function talk(){drawTalk()}
+
+/* ---------- stories ---------- */
+const STO=[
+{id:'a1a',lv:'A1',t:"Sami's Day",ta:'يوم سامي',p:`Sami lives in a small flat in Amman. He gets up at six every morning. He drinks a cup of tea and eats bread with cheese.
+Sami is a nurse. He works at a big hospital near his home. He walks to work because the hospital is not far.
+In the evening, Sami cooks dinner. He likes rice and chicken. After dinner, he calls his mother. Then he reads a book and goes to bed at ten.`,
+g:{lives:'يسكن',flat:'شقّة',gets:'get up = يستيقظ',up:'get up = يستيقظ',cup:'فنجان',cheese:'جبنة',nurse:'ممرّض',near:'قريب من',walks:'يمشي',far:'بعيد',evening:'المساء',cooks:'يطبخ',chicken:'دجاج',calls:'يتصل بـ',reads:'يقرأ',bed:'سرير · go to bed = يذهب للنوم'},
+q:[["What is Sami's job?",['A teacher','A nurse','A driver'],1],['How does he go to work?',['By bus','He walks','By car'],1],['Who does he call after dinner?',['His friend','His brother','His mother'],2]]},
+{id:'a1b',lv:'A1',t:'A New Friend',ta:'صديقة جديدة',p:`Lina is eight years old. On Saturday, she goes to the park with her father. The weather is sunny and warm.
+In the park, Lina sees a girl with a red ball. The girl is alone. Lina says, "Hello! What's your name?" The girl smiles. "My name is Maya."
+The two girls play with the ball for an hour. They laugh and run. When it is time to go home, Maya says, "See you next Saturday!" Lina is very happy. She has a new friend.`,
+g:{years:'سنوات · eight years old = عمرها ثماني سنوات',old:'عمر / قديم',saturday:'السبت',park:'حديقة عامة',father:'أب',sunny:'مشمس',warm:'دافئ',sees:'ترى',girl:'بنت',girls:'بنات',red:'أحمر',ball:'كرة',alone:'وحدها',smiles:'تبتسم',play:'يلعبان',hour:'ساعة',laugh:'يضحكان',run:'يركضان',next:'القادم',new:'جديد'},
+q:[['Where does Lina go on Saturday?',['To school','To the park','To the market'],1],['What colour is the ball?',['Red','Blue','Green'],0],['Who is Maya?',["Lina's sister",'A new friend','A teacher'],1]]},
+{id:'a2a',lv:'A2',t:'The Wrong Bus',ta:'الحافلة الخطأ',p:`Last Monday, Omar had an important job interview in the city centre. He left home early because he didn't want to be late.
+At the bus stop, he got on the first bus that arrived. He was nervous, so he didn't check the number. After twenty minutes, he looked out of the window and didn't recognise the streets. He was on the wrong bus!
+Omar asked the driver for help. The driver was kind. He told Omar to get off at the next stop and take a taxi. Omar arrived at the interview just in time. He was tired, but the interview went well. A week later, the company called him. He got the job.`,
+g:{important:'مهمّ',interview:'مقابلة',centre:'وسط · city centre = وسط المدينة',left:'غادر (ماضي leave)',stop:'موقف · bus stop = موقف الحافلات',got:'got on = صعد · got the job = حصل على الوظيفة',nervous:'متوتّر',check:'يتحقّق من',number:'رقم',recognise:'يتعرّف على',wrong:'خاطئ',driver:'سائق',kind:'لطيف',told:'قال لـ (ماضي tell)',off:'get off = ينزل من',taxi:'سيارة أجرة',just:'just in time = في الوقت تمامًا',went:'went well = سارت جيدًا',company:'شركة',later:'لاحقًا · a week later = بعد أسبوع'},
+q:[['Why did Omar take the wrong bus?',["He was nervous and didn't check the number",'The driver gave him wrong information','He fell asleep'],0],['What did the driver tell him to do?',['Walk home','Take a taxi','Wait for an hour'],1],['What happened in the end?',['He got the job','He missed the interview','He lost his phone'],0]]},
+{id:'a2b',lv:'A2',t:"Grandmother's Recipe",ta:'وصفة جدّتي',p:`Every Friday, my family visits my grandmother. She lives in a village outside Irbid. Her house has a garden with olive trees and a lot of flowers.
+My grandmother is a wonderful cook. Her most famous dish is maqluba. Last week, I asked her to teach me the recipe. She laughed and said, "It isn't written anywhere. It's in my hands." We cooked together all morning. She showed me how to fry the vegetables and how to wash the rice carefully.
+When we turned the pot over, the maqluba came out perfectly. Everyone clapped. My grandmother said, "Now the recipe is in your hands too."`,
+g:{grandmother:'جدّة',visits:'تزور',village:'قرية',outside:'خارج',garden:'حديقة',olive:'زيتون',trees:'أشجار',flowers:'زهور',wonderful:'رائعة',cook:'طبّاخة / يطبخ',famous:'مشهور',dish:'طبق',teach:'تعلّم (غيرها)',written:'مكتوبة',anywhere:'في أي مكان',hands:'يدان',together:'معًا',showed:'أرَت',fry:'تقلي',wash:'تغسل',carefully:'بعناية',turned:'turned over = قلبنا',over:'turn over = يقلب',pot:'القِدر',came:'came out = خرجت',perfectly:'بشكل مثالي',clapped:'صفّقوا',too:'أيضًا'},
+q:[['Where does the grandmother live?',['In the city centre','In a village','In another country'],1],["Why isn't the recipe written?",['She forgot it','It is in her hands','It is a secret'],1],['What did everyone do at the end?',['They clapped','They left','They cried'],0]]},
+{id:'b1a',lv:'B1',t:'The Phone Detox',ta:'استراحة من الهاتف',p:`Rana used to check her phone more than a hundred times a day. She looked at it as soon as she woke up and kept scrolling until late at night. She often felt tired and found it hard to concentrate at work.
+One evening, her brother challenged her to spend a whole week without social media. At first, she thought it would be easy. However, on the second day she noticed that her hand kept reaching for her phone without thinking. She felt anxious, as if she were missing something important.
+By the end of the week, though, things had changed. She had finished two books, cooked proper meals and slept much better. Rana didn't delete her accounts, but she decided to turn off notifications and to keep her phone out of the bedroom. "I'm in control now," she said, "not my phone."`,
+g:{used:'used to = اعتادت أن',hundred:'مئة',soon:'as soon as = بمجرد أن',woke:'woke up = استيقظت',kept:'kept doing = استمرّت في',scrolling:'تمرير الشاشة',often:'غالبًا',found:'وجدت',hard:'صعب',concentrate:'تركّز',challenged:'تحدّى',spend:'تقضي',whole:'كامل',social:'social media = وسائل التواصل الاجتماعي',media:'وسائل الإعلام',easy:'سهل',noticed:'لاحظت',reaching:'تمتدّ نحو',anxious:'قلقة',missing:'يفوتها',though:'مع ذلك',changed:'تغيّرت',proper:'حقيقية / لائقة',meals:'وجبات',slept:'نامت',delete:'تحذف',accounts:'حسابات',turn:'turn off = تُطفئ',notifications:'الإشعارات',control:'سيطرة · in control = مسيطرة'},
+q:[["What was Rana's problem?",['She used her phone too much','She lost her job',"She couldn't sleep at all"],0],['How did she feel on the second day?',['Relaxed','Anxious','Bored'],1],['What did she decide in the end?',['To delete all her accounts','To turn off notifications','To buy a new phone'],1]]},
+{id:'b1b',lv:'B1',t:'The Volunteer',ta:'المتطوّع',p:`When Karim finished university, he couldn't find a job in his field. Instead of staying at home, he decided to volunteer at a community centre that helped children with their homework.
+At first, he only went twice a week. The children were noisy and some of them didn't want to study. Karim realised that he needed to make the lessons more fun, so he started using games and short stories. Slowly, the children began to look forward to his classes.
+Six months later, the director of the centre offered him a paid position as a coordinator. Karim was surprised. "I came here to help others," he said, "but in the end, they helped me find my way."`,
+g:{university:'جامعة',field:'مجال',instead:'instead of = بدلًا من',staying:'البقاء',centre:'مركز',twice:'مرّتين',noisy:'مزعجين',realised:'أدرك',lessons:'دروس',fun:'ممتعة',games:'ألعاب',slowly:'ببطء',began:'بدأ (ماضي begin)',forward:'look forward to = يتطلّع إلى',director:'مدير',offered:'عرض عليه',paid:'مدفوعة الأجر',position:'وظيفة / منصب',coordinator:'منسّق',surprised:'متفاجئ',others:'الآخرين',way:'طريق'},
+q:[['Why did Karim volunteer?',["He couldn't find a job in his field",'His father asked him to','He needed money quickly'],0],['What did he change in his lessons?',['He gave more homework','He used games and stories','He made the classes longer'],1],['What did the director offer him?',['A paid position','A free trip','A new computer'],0]]},
+{id:'b2a',lv:'B2',t:'Lost in Idioms',ta:'تائهة بين التعابير',p:`When Hiba moved to London for her master's degree, she was confident about her English. She had studied it for years and had passed every exam with excellent grades. Nevertheless, during her first week, she discovered that textbook English and real English are not exactly the same.
+On her first day, a classmate told her that the lecture would be "a piece of cake". Hiba spent several minutes wondering whether there would be food. Later, her landlord said he would "pop round" to fix the heating, and she had no idea when to expect him.
+Rather than feeling embarrassed, Hiba started a notebook of idioms. Whenever she heard an unfamiliar expression, she wrote it down, asked a friend to explain it and tried to use it in conversation that same day. Within a few months, her classmates were surprised by how natural she sounded. "Learning the language was the easy part," she later wrote to her sister. "Learning how people actually speak it was the real challenge."`,
+g:{master:"master's degree = ماجستير",degree:'شهادة جامعية',confident:'واثقة',excellent:'ممتازة',grades:'درجات',nevertheless:'ومع ذلك',discovered:'اكتشفت',textbook:'الكتاب المدرسي',exactly:'تمامًا',classmate:'زميل دراسة',classmates:'زملاء الدراسة',lecture:'محاضرة',piece:'قطعة · a piece of cake = أمر سهل جدًا',cake:'كعكة · a piece of cake = أمر سهل جدًا',several:'عدّة',wondering:'تتساءل',whether:'إذا ما / هل',landlord:'مالك البيت المؤجَّر',pop:'pop round = يمرّ لزيارة قصيرة',round:'pop round = يمرّ لزيارة قصيرة',fix:'يصلح',heating:'التدفئة',idea:'فكرة · no idea = لا تعرف إطلاقًا',expect:'تتوقّع',rather:'rather than = بدلًا من',embarrassed:'محرَجة',idioms:'تعابير اصطلاحية',whenever:'كلّما',unfamiliar:'غير مألوف',expression:'تعبير',wrote:'كتبت · wrote it down = دوّنته',within:'خلال',natural:'طبيعية',sounded:'بدت (في كلامها)',actually:'فعلًا / في الواقع',challenge:'تحدٍّ'},
+q:[['What surprised Hiba in London?',['The weather','Everyday idioms','The food'],1],['What does "a piece of cake" mean?',['Something very easy','A type of dessert','Something boring'],0],['What did Hiba do about the problem?',['She stopped speaking in class','She kept a notebook of idioms','She changed university'],1]]},
+{id:'b2b',lv:'B2',t:'The Shop on the Corner',ta:'دكّان الزاوية',p:`For forty years, Abu Fadi's small grocery shop was the heart of the neighbourhood. People didn't just buy bread and milk there; they exchanged news, left keys with the owner for their relatives and borrowed money until the end of the month.
+When a large supermarket opened nearby, many people assumed the little shop would close. The supermarket was cheaper and offered a far wider range of products. For a few months, Abu Fadi's sales dropped significantly, and he seriously considered retiring.
+It was his granddaughter, Dana, who came up with an idea. She set up a simple ordering system so that elderly customers could order by phone and have their shopping delivered. She also persuaded her grandfather to stock fresh bread from a local bakery every morning. Within a year, the shop was busier than ever. "The supermarket sells products," Abu Fadi likes to say, "but we sell trust."`,
+g:{grocery:'بقالة',heart:'قلب',neighbourhood:'الحيّ',milk:'حليب',exchanged:'تبادلوا',news:'الأخبار',keys:'مفاتيح',owner:'صاحب المحل',relatives:'الأقارب',borrowed:'استدانوا',supermarket:'سوبرماركت',nearby:'في الجوار',assumed:'افترضوا',wider:'أوسع',range:'تشكيلة',products:'منتجات',sales:'المبيعات',dropped:'انخفضت',significantly:'بشكل كبير',seriously:'بجدّية',considered:'فكّر في',retiring:'التقاعد',granddaughter:'حفيدة',came:'came up with = خطرت لها (فكرة)',set:'set up = أنشأت',ordering:'الطلب',system:'نظام',elderly:'كبار السن',customers:'الزبائن',delivered:'تُوصَل',persuaded:'أقنعت',stock:'يوفّر في المحل',fresh:'طازج',local:'محلّي',bakery:'مخبز',busier:'أكثر انشغالًا',trust:'الثقة'},
+q:[["Why did the shop's sales drop?",['A supermarket opened nearby','The owner was ill','The prices went up'],0],["What was Dana's idea?",['Selling the shop','An ordering and delivery system','Opening at night'],1],['According to Abu Fadi, what does his shop sell?',['Cheap products','Trust','Only bread'],1]]},
+{id:'c1a',lv:'C1',t:'The Unsent Letter',ta:'الرسالة التي لم تُرسَل',p:`Going through her late father's desk, Nadia came across an envelope addressed to her, sealed but never posted. The handwriting was unmistakably his: small, careful, slightly slanted to the right. For a long moment she simply held it, reluctant to break the seal, as if doing so might somehow make his absence final.
+They had not parted on good terms. Years earlier, she had turned down a secure position in the family business to pursue a career in journalism, a decision he had dismissed as reckless. Their conversations after that had been polite but strained, both of them avoiding the subject that lay between them.
+When she finally opened the letter, she found not the reproach she had braced herself for, but an apology. He had followed every article she wrote, he confessed, and had kept them in a folder in the bottom drawer. He had simply never found the words to tell her he was proud. Nadia sat at the desk until the light faded, reading the letter over and over, grieving not only for her father but for the conversation they had never had.`,
+g:{late:'الراحل / المتوفّى',desk:'مكتب',came:'came across = عثرت على',across:'came across = عثرت على',envelope:'ظرف',addressed:'موجَّه إلى',sealed:'مختوم',posted:'أُرسل بالبريد',handwriting:'خطّ اليد',unmistakably:'بلا أدنى شك',slightly:'قليلًا',slanted:'مائل',reluctant:'متردّدة',seal:'الختم',somehow:'بطريقة ما',absence:'غياب',final:'نهائي',parted:'افترقا',terms:'on good terms = على وفاق',turned:'turned down = رفضت',secure:'مضمونة / مستقرة',pursue:'تسعى وراء',career:'مسيرة مهنية',journalism:'الصحافة',dismissed:'استخفّ به',reckless:'متهوّر',polite:'مهذّبة',strained:'متوترة',avoiding:'متجنّبَين',lay:'كان يقع (ماضي lie)',reproach:'اللوم',braced:'braced herself = استعدّت نفسيًا',apology:'اعتذار',article:'مقال',confessed:'اعترف',folder:'ملف',drawer:'درج',proud:'فخور',faded:'خبا',grieving:'حزينة على'},
+q:[['What did Nadia find in the desk?',['A letter to her that was never sent','A large amount of money','An old photograph'],0],['Why was their relationship strained?',['She chose journalism over the family business','She moved abroad','He sold the family house'],0],['What did the letter contain?',['Criticism of her choices','An apology and his pride in her','Instructions about money'],1]]},
+{id:'c1b',lv:'C1',t:'The Algorithm',ta:'الخوارزمية',p:`When the hospital introduced an algorithm to help prioritise emergency patients, most of the staff welcomed it. The system could analyse hundreds of variables in seconds, far more than any exhausted doctor at three in the morning. Dr Laila Haddad, however, remained sceptical.
+Her doubts were not about the technology itself, which she conceded was impressive, but about how readily her colleagues deferred to it. Within weeks, she noticed that junior doctors rarely questioned its recommendations, even when their own instincts suggested otherwise.
+Matters came to a head one night when the algorithm assigned a low priority to an elderly man complaining of mild indigestion. Something about his pallor bothered Laila, and she insisted on further tests. He was, it turned out, having a heart attack.
+The incident prompted a review, not of the software, which had functioned exactly as designed, but of the hospital's training. The conclusion was simple yet uncomfortable: a tool is only as reliable as the judgement of the people who use it.`,
+g:{introduced:'أدخل',algorithm:'خوارزمية',prioritise:'يرتّب حسب الأولوية',emergency:'الطوارئ',patients:'المرضى',staff:'الطاقم',welcomed:'رحّبوا بـ',analyse:'يحلّل',variables:'متغيّرات',exhausted:'مُنهَك',remained:'ظلّت',sceptical:'متشكّكة',doubts:'شكوك',technology:'التقنية',conceded:'أقرّت',impressive:'مُبهِرة',readily:'بسهولة / بلا تردّد',deferred:'deferred to = أذعنوا لـ',junior:'المبتدئون',rarely:'نادرًا',questioned:'شكّكوا في',recommendations:'توصيات',instincts:'حدسهم',otherwise:'خلاف ذلك',matters:'الأمور',came:'came to a head = بلغت ذروتها',head:'came to a head = بلغت ذروتها',assigned:'أعطى / خصّص',priority:'أولوية',complaining:'يشكو',mild:'خفيف',indigestion:'عسر الهضم',pallor:'شحوب',bothered:'أقلق',insisted:'أصرّت',further:'إضافية',turned:'it turned out = تبيّن أنّ',attack:'heart attack = نوبة قلبية',incident:'الحادثة',prompted:'دفعت إلى',review:'مراجعة',software:'البرنامج',functioned:'عمل',designed:'صُمِّم',training:'التدريب',conclusion:'الخلاصة',uncomfortable:'غير مريحة',tool:'أداة',reliable:'موثوقة',judgement:'حُكم / تقدير'},
+q:[['What worried Dr Haddad?',['The algorithm was too slow','Doctors trusted it without questioning it','Patients refused to use it'],1],['What was really wrong with the elderly man?',['Indigestion','A heart attack','A broken leg'],1],['What did the review focus on?',['The software','The hospital\'s training',"The man's family"],1]]},
+{id:'c2a',lv:'C2',t:'The Translator',ta:'المترجم',p:`For three decades, Samir had made his living rendering other people's words into another language, and he had long since made peace with his own invisibility. A good translator, he liked to say, is like a pane of glass: the reader should notice the view, never the window.
+It was therefore with some bewilderment that he found himself, at sixty-two, shortlisted for a prestigious literary prize, his name printed alongside that of the novelist whose work he had translated. Journalists who had never given translation a moment's thought now wanted to know about his 'process', as though it were some arcane ritual rather than years of painstaking, often tedious, deliberation over commas.
+What he could not quite articulate in interviews was the peculiar intimacy of the work. To translate a novel was to inhabit another mind so thoroughly that its rhythms became indistinguishable from one's own. He had spent two years with that particular book, arguing with it, being humbled by it, occasionally improving on it, an admission he kept strictly to himself.
+He did not win. Yet, standing at the back of the ceremony hall, he felt an unexpected and quietly subversive satisfaction: for one evening, at least, the window had been seen.`,
+g:{decades:'عقود',living:'made his living = كسب رزقه',rendering:'ينقل / يترجم',since:'long since = منذ زمن بعيد',peace:'made peace with = تصالح مع',invisibility:'الخفاء / عدم الظهور',translator:'مترجم',pane:'لوح (زجاج)',glass:'زجاج',therefore:'لذلك',bewilderment:'حيرة',shortlisted:'أُدرج في القائمة القصيرة',prestigious:'مرموقة',literary:'أدبية',prize:'جائزة',alongside:'بجانب',novelist:'روائي',translated:'ترجم',journalists:'صحفيون',translation:'الترجمة',process:'طريقة العمل',arcane:'غامض لا يعرفه إلا القليل',ritual:'طقس',painstaking:'شاقّ ودقيق',tedious:'مُملّ',deliberation:'تفكير متأنٍّ',commas:'الفواصل',articulate:'يعبّر بوضوح',peculiar:'غريبة / خاصة',intimacy:'ألفة حميمة',inhabit:'يسكن',thoroughly:'تمامًا',rhythms:'إيقاعات',indistinguishable:'لا يمكن تمييزه',particular:'بعينه',arguing:'يجادل',humbled:'يشعر بالتواضع أمامه',occasionally:'أحيانًا',improving:'يحسّن',admission:'اعتراف',strictly:'تمامًا / بصرامة',ceremony:'الحفل',hall:'قاعة',unexpected:'غير متوقّع',quietly:'بهدوء',subversive:'متمرّد على المألوف',satisfaction:'رضا'},
+q:[['What did Samir compare a good translator to?',['A mirror','A pane of glass','A bridge'],1],['What did he keep to himself?',['That he sometimes improved on the novel','That he disliked the novelist','That he planned to retire'],0],['How did he feel at the ceremony?',['Bitter and angry','A quiet satisfaction','Completely indifferent'],1]]},
+{id:'c2b',lv:'C2',t:'The Last Speaker',ta:'آخر المتحدّثين',p:`Linguists had travelled from three continents to record Mariam, who was, by most estimates, the last fluent speaker of a language once spoken throughout the valley. She received them with courteous scepticism, offering tea before agreeing to anything.
+The researchers were meticulous: they catalogued verbs, transcribed folk songs and painstakingly mapped the intricate system of suffixes that conveyed not only tense but the speaker's certainty about what they were saying. In her language, Mariam explained, one could not simply state that it had rained; one had to specify whether one had seen it, heard about it, or merely inferred it from the wet ground.
+On their final evening, one of the younger researchers asked what she would miss most if the language disappeared entirely. Mariam considered the question for so long that he feared he had offended her. At last she said that there was a word for the particular silence that falls over the valley just before a storm, and that no other language she knew had ever needed it. "When I am gone," she said, "the silence will still come. There will simply be nobody to name it."`,
+g:{linguists:'علماء اللغة',travelled:'سافروا',continents:'قارّات',record:'يسجّل',estimates:'التقديرات',fluent:'طليق',speaker:'متحدّث',throughout:'في أنحاء',valley:'الوادي',received:'استقبلت',courteous:'مهذّب',scepticism:'تشكّك',researchers:'الباحثون',meticulous:'دقيقون جدًا',catalogued:'صنّفوا',verbs:'أفعال',transcribed:'دوّنوا',folk:'شعبية',songs:'أغانٍ',painstakingly:'بدقّة وجهد',mapped:'رسموا خريطة لـ',intricate:'معقّد',suffixes:'لواحق',conveyed:'عبّرت عن',tense:'الزمن (في القواعد)',certainty:'يقين',state:'يذكر / يقرّر',rained:'أمطرت',specify:'يحدّد',merely:'مجرّد / فقط',inferred:'استنتج',wet:'مبلّلة',ground:'الأرض',disappeared:'اختفت',entirely:'تمامًا',considered:'تأمّلت',feared:'خشي',offended:'أساء إليها',particular:'بعينه',silence:'الصمت',storm:'عاصفة',gone:'When I am gone = بعد رحيلي',nobody:'لا أحد',name:'يسمّي / اسم'},
+q:[['Why did the linguists visit Mariam?',['To record the last speaker of a language','To buy land in the valley','To film a documentary about tea'],0],['What was special about verbs in her language?',["They showed the speaker's certainty",'They had no tenses','They were all very short'],0],['Which word would she miss most?',['The word for rain','The word for the silence before a storm','The word for the valley'],1]]}];
+const WMAP={};for(const w of W)WMAP[w.e.toLowerCase()]=w;
+let stOpen=null,stAns={},stSel=null,rdOn=false,rdTok=0,stRate=.9,SENTS=[],TRC={};
+try{TRC=JSON.parse(localStorage.getItem(K+'-tr'))||{}}catch(e){}
+function lemmas(w){w=w.toLowerCase().replace(/’/g,"'");const o=[w],add=x=>{if(x&&x.length>1&&!o.includes(x))o.push(x)};
+  const b=w.replace(/'s$/,'');add(b);w=b;
+  if(/ies$/.test(w))add(w.slice(0,-3)+'y');if(/es$/.test(w))add(w.slice(0,-2));if(/s$/.test(w)&&!/ss$/.test(w))add(w.slice(0,-1));
+  if(/ied$/.test(w))add(w.slice(0,-3)+'y');if(/ed$/.test(w)){add(w.slice(0,-1));add(w.slice(0,-2));if(/(.)\1ed$/.test(w))add(w.slice(0,-3))}
+  if(/ing$/.test(w)){add(w.slice(0,-3));add(w.slice(0,-3)+'e');if(/(.)\1ing$/.test(w))add(w.slice(0,-4))}
+  if(/ly$/.test(w))add(w.slice(0,-2));return o}
+function look(w,st){const L=lemmas(w);for(const l of L)if(st.g[l])return{ar:st.g[l],base:l};for(const l of L)if(WMAP[l])return{ar:WMAP[l].a,base:l};return TRC[st.id+'|'+L[0]]||null}
+function stBody(st){SENTS=[];return st.p.split('\n').map(par=>'<p>'+par.split(/(?<=[.!?]["']?)\s+/).map(sen=>{const si=SENTS.push(sen)-1;
+  return `<span class="ss" data-si="${si}">`+sen.split(/([A-Za-z]+(?:'[A-Za-z]+)?)/).map((t,j)=>j%2?`<button class="w${lemmas(t).some(l=>st.g[l])?' kn':''}" data-w="${esc(t)}" data-si="${si}">${esc(t)}</button>`:esc(t)).join('')+'</span>'}).join(' ')+'</p>').join('')}
+function enVoice(){try{const vs=speechSynthesis.getVoices();return vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){return null}}
+function hl(i){document.querySelectorAll('.ss.cur').forEach(x=>x.classList.remove('cur'));if(i>=0){const e=document.querySelector(`.ss[data-si="${i}"]`);if(e)e.classList.add('cur')}}
+function stBtn(){const b=$('#sra');if(b)b.innerHTML=SPK+(rdOn?'أوقف القراءة':'استمع للقصة')}
+function readAll(){if(!('speechSynthesis' in window)){toast('النطق غير متاح على هذا المتصفح');return}const s=speechSynthesis;
+  if(rdOn){rdOn=false;rdTok++;s.cancel();hl(-1);stBtn();return}
+  s.cancel();rdOn=true;const tok=++rdTok,v=enVoice(),n=SENTS.length;stBtn();
+  SENTS.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=stRate;if(v)u.voice=v;
+    u.onstart=()=>{spk=true;if(tok===rdTok)hl(i)};
+    u.onend=u.onerror=()=>{spk=false;spkEnd=Date.now();if(tok===rdTok&&i===n-1){rdOn=false;hl(-1);stBtn()}};s.speak(u)})}
+function stStop(){if(rdOn){rdOn=false;rdTok++;try{speechSynthesis.cancel()}catch(e){}}stSel=null;const sh=$('#sheet');if(sh)sh.remove()}
+function stClose(){stSel=null;document.querySelectorAll('.w.sel').forEach(x=>x.classList.remove('sel'));stSheet()}
+function stSheet(){let sh=$('#sheet');if(!stSel){if(sh)sh.remove();return}
+  if(!sh){sh=document.createElement('div');sh.id='sheet';sh.className='sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','معنى الكلمة');document.body.append(sh)}
+  const {w,r,busy}=stSel,key=r&&r.base,mine=key&&S.my&&S.my[key]&&!S.my[key].x;
+  sh.innerHTML=`<div class="in"><p class="sw"><span>${esc(w)}</span><button class="x" id="shx" aria-label="إغلاق">×</button></p>${r?`<p class="sa">${esc(r.ar)}</p>${key&&key!==w.toLowerCase()?`<p class="hint cnt" style="margin:0">أصل الكلمة: <span class="en">${esc(key)}</span></p>`:''}`:`<p class="ex">${busy?'أترجم…':SMP?'تعذّرت الترجمة الآن، حاول مرة أخرى.':'ترجمة هذه الكلمة غير متاحة في هذه النسخة بعد. يمكنك سماع نطقها.'}</p>`}
+  <div class="sbar"><button class="btn say" id="sh1">${SPK}استمع</button><button class="btn say" id="sh2">${SPK}ببطء</button>${r?`<button class="btn say ${mine?'':'main'}" id="sh3">${mine?'محفوظة ✓':'احفظها للمراجعة'}</button>`:''}</div></div>`;
+  $('#shx').onclick=stClose;$('#sh1').onclick=()=>say(w);$('#sh2').onclick=()=>say(w,.55);
+  const b3=$('#sh3');if(b3)b3.onclick=()=>{S.my=S.my||{};if(mine)S.my[key]=Object.assign({},S.my[key],{x:true,t:Date.now()});else{S.my[key]={ar:r.ar,s:SENTS[stSel.si]||key,t:Date.now()};toast('أُضيفت إلى «كلماتي» في البطاقات')}save();stSheet()}}
+function stTap(b){const w=b.dataset.w,si=+b.dataset.si,st=STO[stOpen];if(!st)return;
+  if(rdOn){rdOn=false;rdTok++;hl(-1);stBtn()}
+  document.querySelectorAll('.w.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');say(w);
+  const r=look(w,st),id={};stSel={w,si,r,busy:!r&&!!SMP,id};stSheet();
+  if(!r&&SMP){const sent=SENTS[si]||w;
+    SMP.json([{role:'user',content:`Translate the English word "${w}" into Arabic as it is used in this sentence: "${sent}". Reply with only a JSON object with two string fields: ar (a short Arabic translation of this meaning, 1 to 5 words; if the word is part of a phrasal verb or idiom here, write the whole expression and its meaning, for example "turned down = رفض"), base (the dictionary form of the English word, lowercase).`}],{modelTier:'quick'})
+    .then(x=>{const ar=String(x&&x.ar||'').trim();if(!ar)throw 0;const base=String(x.base||'').trim().toLowerCase().replace(/[^a-z' -]/g,'')||lemmas(w)[0];
+      const v={ar,base};TRC[st.id+'|'+lemmas(w)[0]]=v;try{localStorage.setItem(K+'-tr',JSON.stringify(TRC))}catch(e){}
+      if(stSel&&stSel.id===id){stSel.r=v;stSel.busy=false;stSheet()}})
+    .catch(e=>{const c=e&&e.code;if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c))SMP=null;if(stSel&&stSel.id===id){stSel.busy=false;stSheet()}})}}
+function story(){const v=$('#view');if(!S.rd)S.rd={};
+  if(stOpen===null||!STO[stOpen]){stOpen=null;stStop();const my=myW();
+    v.innerHTML=`<p class="ex" style="margin-bottom:12px">${STO.length} قصة قصيرة من A1 إلى C2. اضغط أي كلمة لترى ترجمتها وتسمع نطقها، واحفظ الكلمات الجديدة لتراجعها في البطاقات.</p><div class="gl">${STO.map((s,i)=>{const d=S.rd[s.id];return`<button class="gi" data-st="${i}"><span class="gn en" style="font-size:13px">${s.lv}</span><span class="gt"><b class="en">${esc(s.t)}</b><small>${s.ta} · ${d!=null?`الفهم ${d} / ${s.q.length}`:'لم تُقرأ بعد'}</small></span><span class="gs ${d===s.q.length?'full':d!=null?'part':''}"></span></button>`}).join('')}</div>
+    <h2>كلماتي من القصص</h2>${my.length?`<p class="hint cnt">راجعها في «بطاقات» و«اختبار» و«نطق» باختيار موضوع «كلماتي من القصص».</p>${my.map(w=>`<div class="ph"><div><p class="en">${esc(w.e)}</p><p class="t">${esc(w.a)}</p></div><div class="pbtns"><button class="btn say" data-mp="${esc(w.e)}" aria-label="استمع">${SPK}</button><button class="btn say" data-md="${esc(w.e)}" aria-label="احذف">×</button></div></div>`).join('')}`:'<p class="ex">لم تحفظ كلمات بعد. افتح قصة واضغط كلمة جديدة ثم «احفظها للمراجعة».</p>'}`;
+    document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{stOpen=+b.dataset.st;stAns={};story();window.scrollTo(0,0)});
+    document.querySelectorAll('[data-mp]').forEach(b=>b.onclick=()=>say(b.dataset.mp));
+    document.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{const e=b.dataset.md;S.my[e]=Object.assign({},S.my[e],{x:true,t:Date.now()});save();story()});
+    return}
+  const st=STO[stOpen],n=Object.keys(stAns).length,sc=st.q.filter((q,j)=>stAns[j]===q[2]).length;
+  v.innerHTML=`<div class="stv"><button class="btn back" id="sb">→ كل القصص</button>
+  <h2 class="gh en">${esc(st.t)}</h2><p class="hint cnt">${st.ta} · <span class="en">${st.lv}</span> · ${st.p.split(/\s+/).length} كلمة</p>
+  <div class="pbtns" style="justify-content:flex-start;margin-bottom:12px"><button class="btn say main" id="sra"></button><button class="chip" id="srt" aria-pressed="${stRate<.8}">قراءة بطيئة</button></div>
+  <div class="card story" id="stx">${stBody(st)}</div>
+  <p class="hint">اضغط أي كلمة لترى معناها وتسمع نطقها. الكلمات ذات الخطّ المنقّط كلمات مفتاحية في القصة.</p>
+  <h3>أسئلة الفهم</h3>${st.q.map((q,i)=>{const a=stAns[i];return`<div class="gq"><p class="en gqs">${i+1}. ${esc(q[0])}</p><div class="opts">${q[1].map((o,k)=>`<button class="btn opt en ${a!=null?(k===q[2]?'ok':k===a?'no':''):''}" data-sq="${i}-${k}" ${a!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div></div>`}).join('')}
+  ${n===st.q.length?`<p class="res" style="text-align:center;margin-top:14px">الفهم: ${sc} / ${st.q.length}${sc===st.q.length?' · ممتاز!':''}</p>`:''}
+  <div class="row" style="grid-template-columns:1fr 1fr"><button class="btn" id="sq0">أعد الأسئلة</button><button class="btn main" id="snx">${stOpen+1<STO.length?'القصة التالية':'كل القصص'}</button></div></div>`;
+  stBtn();if(stSel){const e=document.querySelector(`.w[data-si="${stSel.si}"][data-w="${CSS.escape(stSel.w)}"]`);if(e)e.classList.add('sel')}
+  $('#sb').onclick=()=>{stOpen=null;story();window.scrollTo(0,0)};
+  $('#sra').onclick=readAll;
+  $('#srt').onclick=()=>{stRate=stRate<.8?.9:.65;$('#srt').setAttribute('aria-pressed',stRate<.8)};
+  $('#stx').onclick=e=>{const b=e.target.closest('.w');if(b)stTap(b)};
+  document.querySelectorAll('[data-sq]').forEach(b=>b.onclick=()=>{const[i,k]=b.dataset.sq.split('-').map(Number);if(stAns[i]!=null)return;stAns[i]=k;if(k===st.q[i][2])bump();
+    if(Object.keys(stAns).length===st.q.length){const s2=st.q.filter((q,j)=>stAns[j]===q[2]).length;S.rd[st.id]=Math.max(S.rd[st.id]||0,s2);save()}
+    const y=window.scrollY;story();window.scrollTo(0,y)});
+  $('#sq0').onclick=()=>{stAns={};story()};
+  $('#snx').onclick=()=>{stStop();stOpen=stOpen+1<STO.length?stOpen+1:null;stAns={};story();window.scrollTo(0,0)};
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stSel)stClose()});
+
+/* ---------- learning path ---------- */
+const GEN=['the verb be (am / is / are)','the present simple','the articles a / an / the','the present continuous','the past simple','question forms','the future with will and going to','comparatives and superlatives','prepositions of time in / on / at','the present perfect','the modals can / should / must','the first conditional','the second and third conditionals','the passive voice','wish and if only','negative inversion','cleft sentences','the subjunctive and formal structures'];
+const UO=[["Hi! Tell me about yourself. Who are you, and where are you from?","مرحبًا! حدّثني عن نفسك. من أنت، ومن أين أنت؟"],
+["What do you usually do on a normal weekday?","ماذا تفعل عادةً في يوم عادي من أيام الأسبوع؟"],
+["Can you describe your home? What is in your living room?","هل يمكنك أن تصف بيتك؟ ماذا يوجد في غرفة الجلوس؟"],
+["What are you doing right now, and what are the people around you doing?","ماذا تفعل الآن، وماذا يفعل الناس من حولك؟"],
+["What did you do last weekend?","ماذا فعلت في عطلة نهاية الأسبوع الماضية؟"],
+["Let's switch roles: you are the interviewer! Ask me some questions about my life.","لنتبادل الأدوار: أنت من يُجري المقابلة! اسألني أسئلة عن حياتي."],
+["What are your plans for next week? And what do you think life will be like in ten years?","ما خططك للأسبوع القادم؟ وكيف تتوقّع أن تكون الحياة بعد عشر سنوات؟"],
+["Compare two cities you know. Which one is better to live in, and why?","قارن بين مدينتين تعرفهما. أيّهما أفضل للعيش، ولماذا؟"],
+["Tell me about your week. When do you work, rest and see your family?","حدّثني عن أسبوعك. متى تعمل وترتاح وترى عائلتك؟"],
+["What interesting things have you done in your life? Have you ever travelled abroad?","ما الأشياء الممتعة التي فعلتها في حياتك؟ هل سافرت إلى الخارج من قبل؟"],
+["A friend wants to learn English quickly. What should they do, and what mustn't they do?","صديق يريد أن يتعلّم الإنجليزية بسرعة. ماذا ينبغي أن يفعل، وماذا يجب ألّا يفعل؟"],
+["What will you do if you have a free day this week?","ماذا ستفعل إذا كان عندك يوم فراغ هذا الأسبوع؟"],
+["If you could live anywhere in the world, where would you live? And is there anything you would have done differently in the past?","لو استطعت أن تعيش في أي مكان في العالم، أين ستعيش؟ وهل هناك شيء كنت ستفعله بشكل مختلف في الماضي؟"],
+["Tell me about a famous building or product from your country. When was it made, and how is it used today?","حدّثني عن مبنى أو منتج مشهور من بلدك. متى صُنع، وكيف يُستخدم اليوم؟"],
+["Is there anything you wish were different in your life right now? Do you have any regrets?","هل هناك شيء تتمنّى لو كان مختلفًا في حياتك الآن؟ هل تندم على شيء؟"],
+["Describe the most surprising experience you have ever had. Make it as dramatic as you can!","صف أكثر تجربة أدهشتك في حياتك. اجعلها مشوّقة قدر الإمكان!"],
+["What is it that you love most about your work or studies, and what really annoys you?","ما الذي تحبّه أكثر في عملك أو دراستك، وما الذي يزعجك حقًا؟"],
+["Imagine you are advising a minister of education. What do you recommend that the ministry do first?","تخيّل أنك تنصح وزير التعليم. بماذا توصي أن تبدأ الوزارة؟"]];
+const LVN={A1:'مبتدئ',A2:'أساسي',B1:'متوسط',B2:'فوق المتوسط',C1:'متقدّم',C2:'إتقان'};
+const CPN=8,CPP=6,UTK=4;
+const UN=GR.map((g,i)=>({i,lv:g.lv,w:[],st:null}));
+for(const L of LV){const us=UN.filter(u=>u.lv===L),ws=W.filter(w=>w.lv===L),ss=STO.map((s,j)=>j).filter(j=>STO[j].lv===L),n=us.length;
+  us.forEach((u,k)=>{u.w=ws.slice(Math.floor(k*ws.length/n),Math.floor((k+1)*ws.length/n)).slice(0,15);
+    const a=Math.floor(k*ss.length/n),b=k?Math.floor((k-1)*ss.length/n):-1;u.st=a!==b&&ss[a]!=null?ss[a]:null})}
+let pOpen=null,pCP=null,fromPath=false,tUnit=null;
+function pu(u){S.pu=S.pu||{};return S.pu[u]=S.pu[u]||{}}
+const uDone=u=>((S.pu||{})[u]||{}).cp>=CPP;
+function uOpen(u){if(u===0||uDone(u)||uDone(u-1))return true;const t=S.lt&&S.lt.level?LV.indexOf(S.lt.level):-1;return t>=0&&LV.indexOf(UN[u].lv)<=t}
+function uSteps(u){const U=UN[u],p=(S.pu||{})[u]||{},seen=U.w.filter(w=>S.w[w.e]).length,g=(S.gd||{})[u];
+  const s=[{k:'w',t:`كلمات الوحدة (${U.w.length})`,d:`تعرّفت على ${seen} من ${U.w.length}`,ok:seen===U.w.length},
+    {k:'g',t:'القاعدة: '+GR[u].t,d:g!=null?`أفضل نتيجة ${g} / 4 (المطلوب 3)`:'لم تبدأ بعد',ok:g>=3}];
+  if(U.st!=null){const st=STO[U.st],r=(S.rd||{})[st.id];s.push({k:'s',t:`قصة: <span class="en">${esc(st.t)}</span>`,d:r!=null?`الفهم ${r} / ${st.q.length}`:st.ta,ok:r!=null})}
+  s.push({k:'t',t:'محادثة تطبيقية مع المحاور',d:`${Math.min(p.tk||0,UTK)} / ${UTK} رسائل`,ok:(p.tk||0)>=UTK});
+  s.push({k:'l',t:'استماع: إملاء 5 جمل من الوحدة',d:p.ls!=null?`أفضل نتيجة ${p.ls}% (المطلوب 60%)`:'لم تبدأ بعد',ok:(p.ls||0)>=60});
+  s.push({k:'r',t:'كتابة قصيرة مع تصحيح',d:p.wr!=null?`أفضل تقييم ${p.wr} / 100`:'4 إلى 6 جمل مع تصحيح آلي',ok:p.wr!=null});
+  s.push({k:'c',t:'اختبار الوحدة',d:p.cp!=null?`أفضل نتيجة ${p.cp} / ${CPN} (النجاح من ${CPP})`:`${CPN} أسئلة، والنجاح من ${CPP}. يفتح الوحدة التالية.`,ok:(p.cp||0)>=CPP});return s}
+function pill(){let b=$('#topath');const on=fromPath&&view!=='path'&&pOpen!=null;if(!on){if(b)b.remove();return}
+  if(!b){b=document.createElement('button');b.id='topath';b.className='topath';b.onclick=()=>go('path');document.body.append(b)}b.textContent='→ العودة إلى الوحدة '+(pOpen+1)}
+function goP(name){go(name);fromPath=true;pill()}
+function path(){if(pOpen!=null&&pCP&&pCP.u===pOpen)return drawCP();if(pOpen!=null)return drawUnit();drawPath()}
+function drawPath(){const v=$('#view'),done=UN.filter((u,i)=>uDone(i)).length,nx=UN.findIndex((u,i)=>uOpen(i)&&!uDone(i));
+  v.innerHTML=`<div class="card pcard flip"><p class="hint cnt" style="margin:0">مسار التعلّم من A1 إلى C2</p><p class="ar">${done} من ${UN.length} وحدة مكتملة</p><div class="bar"><i style="width:${done/UN.length*100}%"></i></div>
+  <p class="ex">في كل وحدة كلمات جديدة وقاعدة ومحادثة مع المحاور، وفي بعضها قصة، ثم اختبار يفتح الوحدة التالية. ${S.lt&&S.lt.level?`فُتحت الوحدات حتى مستوى <span class="en">${esc(S.lt.level)}</span> حسب اختبار مستواك.`:'إن لم تكن مبتدئًا، اختبر مستواك في «محادثة» فتُفتح الوحدات المناسبة لك.'}</p>
+  ${nx>=0?`<button class="btn main" id="pnx">${done?'تابع':'ابدأ'}: الوحدة ${nx+1}</button>`:'<p class="ar g2">أكملت المسار كله!</p>'}</div>
+  ${LV.map(L=>`<h2><span class="en">${L}</span> · ${LVN[L]}</h2><div class="gl">${UN.filter(u=>u.lv===L).map(u=>{const i=u.i,op=uOpen(i),dn=uDone(i),st=uSteps(i),k=st.filter(s=>s.ok).length;
+    return`<button class="gi${op?'':' lock'}" data-u="${i}"><span class="gn en">${i+1}</span><span class="gt"><b>${GR[i].t}</b><small>${dn?'مكتملة':op?`${k} من ${st.length} خطوات`:'مقفلة'}</small></span><span class="gs ${dn?'full':k?'part':''}"></span></button>`}).join('')}</div>`).join('')}`;
+  const b=$('#pnx');if(b)b.onclick=()=>{pOpen=nx;path();window.scrollTo(0,0)};
+  document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const i=+b.dataset.u;if(!uOpen(i)){toast('أكمل الوحدة السابقة أولًا، أو اختبر مستواك في «محادثة»');return}pOpen=i;path();window.scrollTo(0,0)})}
+function drawUnit(){const u=pOpen,U=UN[u],st=uSteps(u),v=$('#view');
+  v.innerHTML=`<button class="btn back" id="pb">→ المسار</button><h2 class="gh">الوحدة ${u+1}: ${GR[u].t}</h2><p class="hint cnt"><span class="en">${U.lv}</span> · ${uDone(u)?'مكتملة':'أكمل الخطوات بالترتيب، ثم اختبار الوحدة'}</p>
+  <div class="gl">${st.map((s,j)=>`<button class="gi" data-ps="${s.k}"><span class="gn">${j+1}</span><span class="gt"><b>${s.t}</b><small>${s.d}</small></span><span class="gs ${s.ok?'full':''}"></span></button>`).join('')}</div>
+  <h3>كلمات الوحدة</h3><div class="pw">${U.w.map((w,j)=>`<button class="chip en" data-pw="${j}">${esc(w.e)}</button>`).join('')}</div><p class="hint cnt" style="margin-top:8px">اضغط كلمة لتسمعها وترى معناها.</p>
+  ${uDone(u)&&u+1<UN.length?`<div class="row" style="grid-template-columns:1fr"><button class="btn main" id="pnu">الوحدة التالية</button></div>`:''}`;
+  $('#pb').onclick=()=>{pOpen=null;pCP=null;path();window.scrollTo(0,0)};
+  document.querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>{const w=U.w[+b.dataset.pw];say(w.e);toast(w.e+' = '+w.a)});
+  const nb=$('#pnu');if(nb)nb.onclick=()=>{pOpen=u+1;path();window.scrollTo(0,0)};
+  document.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>{const k=b.dataset.ps;
+    if(k==='w'){Q=shuf(U.w);cur=null;flipped=false;goP('cards')}
+    else if(k==='g'){gOpen=u;gAns={};goP('gram')}
+    else if(k==='s'){stOpen=U.st;stAns={};goP('story')}
+    else if(k==='t'){if(tCtl)tCtl.abort();tCtl=null;tBusy=false;tMode='chat';tUnit=u;tDraft='';tReset();goP('talk')}
+    else if(k==='l'){lsU=u;lsMode='d';lsQ=shuf(U.w).slice(0,5);lsI=0;lsRes=[];lsAns=null;lsTyped='';lsNew=true;goP('lis')}
+    else if(k==='r'){wU=u;wRep=null;goP('wri')}
+    else{newCP(u);path();window.scrollTo(0,0)}})}
+function newCP(u){const U=UN[u],lvW=W.filter(w=>w.lv===U.lv);
+  const vq=shuf(U.w).slice(0,4).map(w=>{const o=shuf([w].concat(shuf(lvW.filter(x=>x!==w&&x.a!==w.a)).slice(0,3)));return{t:'v',w,o:o.map(x=>x.a),a:o.indexOf(w)}});
+  const own=shuf(GR[u].q).map(q=>({t:'g',p:q[0],o:q[1],a:q[2],y:q[3]})),prev=shuf(GR.slice(0,u).flatMap(g=>g.q)).map(q=>({t:'g',p:q[0],o:q[1],a:q[2],y:q[3],rev:true}));
+  const gq=u?own.slice(0,2).concat(prev.slice(0,2)):own.slice(0,4);
+  pCP={u,items:shuf(vq.concat(gq)),i:0,ok:0,ans:null}}
+function drawCP(){const v=$('#view'),C=pCP,n=C.items.length;
+  if(C.i>=n){const pass=C.ok>=CPP;
+    v.innerHTML=`<div class="card done flip"><p class="hint" style="margin:0">اختبار الوحدة ${C.u+1}</p><p class="word"><span>${C.ok} / ${n}</span></p><p class="ar">${pass?'نجحت!':'تحتاج '+CPP+' إجابات صحيحة على الأقل'}</p><p class="ex">${pass?(C.u+1<UN.length?'فُتحت الوحدة التالية.':'أكملت المسار كله!'):'الكلمات التي أخطأت فيها أُضيفت إلى المراجعة. راجع الكلمات والقاعدة ثم أعد المحاولة.'}</p>
+    <button class="btn main" id="cpn">${pass&&C.u+1<UN.length?'الوحدة التالية':'العودة إلى الوحدة'}</button>${pass?'':'<button class="btn" id="cpr">أعد الاختبار</button>'}</div>`;
+    $('#cpn').onclick=()=>{const u=C.u;pCP=null;if(pass&&u+1<UN.length)pOpen=u+1;path();window.scrollTo(0,0)};
+    const r=$('#cpr');if(r)r.onclick=()=>{newCP(C.u);path()};return}
+  const it=C.items[C.i];
+  v.innerHTML=`<button class="btn back" id="cpx">→ الوحدة ${C.u+1}</button><div class="bar" style="margin-top:12px"><i style="width:${C.i/n*100}%"></i></div><p class="hint" style="margin:6px 0 12px">اختبار الوحدة · السؤال ${C.i+1} من ${n} · الصحيح ${C.ok}</p>
+  <div class="card flip" style="min-height:0">${it.t==='v'?`<p class="ex">ما معنى هذه الكلمة؟</p><p class="word"><span>${esc(it.w.e)}</span></p>`:`<p class="ex">${it.rev?'مراجعة من وحدة سابقة: ':''}اختر الإجابة الصحيحة</p><p class="sent en">${esc(it.p).replace('___','<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>')}</p>`}</div>
+  <div class="opts">${it.o.map((o,k)=>`<button class="btn opt ${it.t==='g'?'en':''} ${C.ans!=null?(k===it.a?'ok':k===C.ans?'no':''):''}" data-k="${k}" ${C.ans!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+  ${C.ans!=null?`${it.y?`<p class="gf ${C.ans===it.a?'g2':'g0'}">${esc(it.y)}</p>`:''}<div class="row" style="grid-template-columns:1fr"><button class="btn main" id="cpq">${C.i+1<n?'التالي':'النتيجة'}</button></div>`:''}`;
+  $('#cpx').onclick=()=>{pCP=null;path();window.scrollTo(0,0)};
+  if(it.t==='v'&&C.ans==null)say(it.w.e);
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(C.ans!=null)return;const k=+b.dataset.k,good=k===it.a;C.ans=k;if(good){C.ok++;bump()}
+    if(it.t==='v'){if(good){if(S.w[it.w.e])setWord(it.w.e,2)}else setWord(it.w.e,0);save();stats()}drawCP()});
+  const q=$('#cpq');if(q){q.onclick=()=>{C.i++;C.ans=null;if(C.i>=n){const p=pu(C.u);p.cp=Math.max(p.cp||0,C.ok);save()}drawCP();window.scrollTo(0,0)};q.focus()}}
+
+/* ---------- listening ---------- */
+let lsMode='d',lsU=null,lsQ=[],lsI=0,lsRes=[],lsCur=null,lsAns=null,lsTyped='',lsNew=true,LC=null,lcLv=null,lcBusy=false,lcAns={},lcShow=false,lcPlaying=false,lcSlow=false,lsTok=0,lsCtl=null;
+const NOSMP=['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'];
+function lsPick(){const p=pool().filter(w=>w.x&&w.x!==w.e);lsCur=p.length?p[Math.floor(Math.random()*p.length)]:null;lsAns=null;lsTyped='';lsNew=true}
+function align(t,h){const n=t.length,m=h.length,d=Array.from({length:n+1},()=>new Array(m+1).fill(0)),eq=(a,b)=>a===b||(a.length>3&&sim(a,b)>=.8);
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=eq(t[i],h[j])?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+  const ok=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(eq(t[i],h[j])){ok[i]=true;i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}return ok}
+function sayLong(t){if(!('speechSynthesis' in window)){toast('النطق غير متاح على هذا المتصفح');return}const s=speechSynthesis;s.cancel();const v=enVoice();
+  t.split(/(?<=[.!?])\s+/).filter(Boolean).forEach(x=>{const u=new SpeechSynthesisUtterance(x);u.lang='en-US';u.rate=.9;if(v)u.voice=v;s.speak(u)})}
+function bindLm(){document.querySelectorAll('[data-lm]').forEach(b=>b.onclick=()=>{lsMode=b.dataset.lm;lcStop();lis()});bindEx()}
+function lis(){const v=$('#view');
+  const seg2=lsU!=null?'':`<div class="seg"><button class="chip" data-lm="d" aria-pressed="${lsMode==='d'}">إملاء جمل</button><button class="chip" data-lm="c" aria-pressed="${lsMode==='c'}">فهم المسموع</button></div>`;
+  if(lsMode==='c'&&lsU==null){lisC(seg2);return}
+  if(lsU!=null&&lsI>=lsQ.length){const avg=lsRes.length?Math.round(lsRes.reduce((a,b)=>a+b,0)/lsRes.length):0;
+    v.innerHTML=exSeg()+`<div class="card done flip"><p class="hint" style="margin:0">استماع الوحدة ${lsU+1}</p><p class="word"><span>${avg}%</span></p><p class="ar">${avg>=60?'أحسنت!':'تحتاج 60% على الأقل'}</p><button class="btn main" id="lback">العودة إلى الوحدة</button><button class="btn" id="lagain">أعد التمرين</button></div>`;
+    bindEx();$('#lback').onclick=()=>go('path');$('#lagain').onclick=()=>{lsQ=shuf(UN[lsU].w).slice(0,5);lsI=0;lsRes=[];lsAns=null;lsTyped='';lsNew=true;lis()};return}
+  if(lsU!=null)lsCur=lsQ[lsI];else if(!lsCur||!pool().includes(lsCur))lsPick();
+  const top=lsU!=null?exSeg()+`<p class="hint cnt">استماع الوحدة ${lsU+1} · الجملة ${lsI+1} من ${lsQ.length}</p>`:lvBar()+seg2;
+  if(!lsCur){v.innerHTML=top+'<div class="card"><p class="ex">لا توجد جمل بهذا الاختيار.</p></div>';bindLv(()=>{lsPick();lis()});bindLm();return}
+  const t=lsCur.x;
+  v.innerHTML=top+`<div class="card flip" style="min-height:0"><p class="ex">استمع واكتب الجملة كما تسمعها</p><div class="pbtns"><button class="btn say main" id="l1">${SPK}استمع</button><button class="btn say" id="l2">${SPK}ببطء</button></div>
+  <textarea id="lt" rows="3" placeholder="Type what you hear" aria-label="اكتب ما تسمعه"${lsAns?' disabled':''}></textarea>
+  ${lsAns?`<p class="res en" style="text-align:left">${lsAns.html}</p><p style="margin:0">${lsAns.pct}% · ${lsAns.msg}</p><p class="ex">الكلمة المفتاحية: <span class="en">${esc(lsCur.e)}</span> = ${esc(lsCur.a)}</p>`:''}</div>
+  <div class="row" style="grid-template-columns:1fr 1fr">${lsAns?`<button class="btn main" id="ln" style="grid-column:1/-1">${lsU!=null&&lsI+1>=lsQ.length?'النتيجة':'الجملة التالية'}</button>`:`<button class="btn" id="lsh">لا أعرف، أظهرها</button><button class="btn main" id="lc">تحقّق</button>`}</div>`;
+  if(lsU==null)bindLv(()=>{lsPick();lis()});bindLm();
+  const check=give=>{const typed=give?'':$('#lt').value,tw=norm(t),hw=norm(typed);if(!give&&!hw.length)return;
+    const ok=align(tw,hw),pct=Math.round(ok.filter(Boolean).length/tw.length*100);
+    lsAns={pct,html:tw.map((w,i)=>`<b class="${ok[i]?'g2':'g0'}">${esc(w)}</b>`).join(' ')+`<br><span class="pr-part">${esc(t)}</span>`,msg:pct===100?'ممتاز!':pct>=70?'جيد جدًا، انتبه للكلمات الحمراء.':'استمع مرة أخرى ببطء وركّز على الكلمات الحمراء.'};lsTyped=typed;
+    if(pct>=70)bump();if(lsU!=null)lsRes.push(pct);lis()};
+  const ta=$('#lt');ta.value=lsTyped;ta.oninput=()=>{lsTyped=ta.value};ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(!lsAns)check(false)}};
+  $('#l1').onclick=()=>say(t);$('#l2').onclick=()=>say(t,.6);
+  if(lsAns)$('#ln').onclick=()=>{lsAns=null;lsTyped='';lsNew=true;if(lsU!=null){lsI++;if(lsI>=lsQ.length){const avg=Math.round(lsRes.reduce((a,b)=>a+b,0)/lsRes.length),p=pu(lsU);p.ls=Math.max(p.ls||0,avg);save()}}else lsPick();lis()};
+  else{$('#lc').onclick=()=>check(false);$('#lsh').onclick=()=>check(true);ta.focus({preventScroll:true})}
+  if(lsNew&&!lsAns){lsNew=false;say(t)}}
+function lisC(seg2){const v=$('#view');if(!lcLv)lcLv=lvl();const sc=LC?LC.q.filter((q,i)=>lcAns[i]===q.a).length:0;
+  v.innerHTML=exSeg()+seg2+`<div class="lv">المستوى:${LV.map(l=>`<button class="chip" data-cl="${l}" aria-pressed="${lcLv===l}">${l}</button>`).join('')}</div>`+
+  (!SMP?`<div class="card pcard"><p class="ex">تمارين فهم المسموع تحتاج ميزات الذكاء الاصطناعي، وهي غير مفعّلة في هذه النسخة بعد. جرّب «إملاء جمل» الآن.</p></div>`:
+   lcBusy?`<div class="card pcard"><p class="ex">أُعدّ حوارًا جديدًا بمستوى <span class="en">${lcLv}</span>…</p></div>`:
+   !LC?`<div class="card pcard"><p>استمع إلى حوار قصير بين شخصين بمستوى <span class="en">${lcLv}</span>، ثم أجب عن ثلاثة أسئلة. النص مخفي حتى تطلبه، كما في امتحانات الاستماع.</p><button class="btn main" id="cgen">حوار جديد</button></div>`:
+   `<div class="card pcard"><p class="hint cnt" style="margin:0"><span class="en">${LC.lv}</span> · ${esc(LC.topic)}</p><div class="pbtns" style="justify-content:flex-start"><button class="btn say main" id="cplay">${SPK}${lcPlaying?'إيقاف':'استمع للحوار'}</button><button class="chip" id="cslow" aria-pressed="${lcSlow}">ببطء</button></div><p class="hint cnt" style="margin:0">اقرأ الأسئلة أولًا ثم استمع. يمكنك الاستماع أكثر من مرة.</p></div>
+   ${LC.q.map((q,i)=>{const a=lcAns[i];return`<div class="gq"><p class="en gqs">${i+1}. ${esc(q.q)}</p><div class="opts">${q.o.map((o,k)=>`<button class="btn opt en ${a!=null?(k===q.a?'ok':k===a?'no':''):''}" data-cq="${i}-${k}" ${a!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>${a!=null&&q.y?`<p class="gf ${a===q.a?'g2':'g0'}">${esc(q.y)}</p>`:''}</div>`}).join('')}
+   ${Object.keys(lcAns).length===LC.q.length?`<p class="res" style="text-align:center;margin-top:12px">النتيجة: ${sc} / ${LC.q.length}</p>`:''}
+   <div class="row" style="grid-template-columns:1fr 1fr"><button class="btn" id="ctr">${lcShow?'أخفِ النص':'أظهر النص'}</button><button class="btn main" id="cgen">حوار جديد</button></div>
+   ${lcShow?`<div class="card story" style="font-size:16px;margin-top:12px">${LC.lines.map(l=>`<p><b>${esc(l.s)}:</b> ${esc(l.t)}${l.ar?`<span class="tra">${esc(l.ar)}</span>`:''}</p>`).join('')}</div>`:''}`);
+  bindLm();
+  document.querySelectorAll('[data-cl]').forEach(b=>b.onclick=()=>{lcLv=b.dataset.cl;lis()});
+  const g=$('#cgen');if(g)g.onclick=lcGen;
+  const pl=$('#cplay');if(pl)pl.onclick=lcPlay;
+  const sl=$('#cslow');if(sl)sl.onclick=()=>{lcSlow=!lcSlow;sl.setAttribute('aria-pressed',lcSlow)};
+  const tr=$('#ctr');if(tr)tr.onclick=()=>{lcShow=!lcShow;lis()};
+  document.querySelectorAll('[data-cq]').forEach(b=>b.onclick=()=>{const[i,k]=b.dataset.cq.split('-').map(Number);if(lcAns[i]!=null)return;lcAns[i]=k;if(k===LC.q[i].a)bump();const y=window.scrollY;lis();window.scrollTo(0,y)})}
+async function lcGen(){if(!SMP||lcBusy)return;lcStop();lcBusy=true;LC=null;lcAns={};lcShow=false;lis();const ctl=new AbortController(),L=lcLv;lsCtl=ctl;
+  const p=`Write a short, natural English listening exercise for an Arabic-speaking adult learner at CEFR level ${L}. Create a conversation between a man and a woman with different names in a realistic situation that suits ${L}: at A1 and A2 everyday life such as shopping, travel, work and family; at B1 and B2 work, plans, problems and opinions; at C1 and C2 abstract, professional or academic discussion with idiomatic language. Use 6 to 10 lines with vocabulary and grammar appropriate to ${L}, and vary the topic each time. Then write 3 multiple-choice comprehension questions in English that need careful listening (details and reasons; at B2 and above also attitudes and implied meaning), each with 3 options. Reply with only a JSON object: topic (short Arabic title), lines (array of objects with s = speaker name, g = "m" or "f", t = the English line, ar = Arabic translation), questions (array of objects with q = question, o = array of 3 options, a = index of the correct option, why = one short Arabic explanation).`;
+  try{const r=await SMP.json([{role:'user',content:p}],{cache:false,signal:ctl.signal});
+    const lines=(Array.isArray(r&&r.lines)?r.lines:[]).map(l=>({s:String(l&&l.s||''),g:l&&l.g==='f'?'f':'m',t:String(l&&l.t||'').trim(),ar:String(l&&l.ar||'')})).filter(l=>l.t);
+    const q=(Array.isArray(r&&r.questions)?r.questions:[]).map(x=>({q:String(x&&x.q||''),o:Array.isArray(x&&x.o)?x.o.map(String).slice(0,4):[],a:+(x&&x.a),y:String(x&&x.why||'')})).filter(x=>x.q&&x.o.length>=2&&x.a>=0&&x.a<x.o.length);
+    if(lines.length<2||!q.length)throw{code:'invalid_json'};LC={lv:L,topic:String(r.topic||''),lines,q}}
+  catch(e){const c=e&&e.code;if(NOSMP.includes(c))SMP=null;else if(c==='rate_limited')toast('طلبات كثيرة، انتظر قليلًا ثم حاول مرة أخرى.');else if(c!=='cancelled')toast('تعذّر إنشاء الحوار. حاول مرة أخرى.')}
+  if(lsCtl===ctl){lcBusy=false;lsCtl=null}if(view==='lis')lis()}
+function lcVoices(){let vs=[];try{vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}catch(e){}
+  const f=vs.find(v=>/female|samantha|zira|susan|karen|victoria|aria|jenny|serena|moira|tessa/i.test(v.name)),m=vs.find(v=>v!==f&&!/female/i.test(v.name)&&/male|daniel|david|alex|guy|mark|fred|arthur|oliver|rishi/i.test(v.name));
+  return{f:f||vs[0]||null,m:m||vs.find(v=>v!==f)||vs[0]||null}}
+function lcPlay(){if(!('speechSynthesis' in window)){toast('النطق غير متاح على هذا المتصفح');return}
+  if(lcPlaying){lcStop();lis();return}const s=speechSynthesis;s.cancel();lcPlaying=true;const tok=++lsTok,V=lcVoices(),same=V.f===V.m,n=LC.lines.length;
+  LC.lines.forEach((l,i)=>{const u=new SpeechSynthesisUtterance(l.t);u.lang='en-US';const vo=l.g==='f'?V.f:V.m;if(vo)u.voice=vo;if(same||!vo)u.pitch=l.g==='f'?1.25:.8;u.rate=lcSlow?.7:.92;
+    u.onend=u.onerror=()=>{if(tok===lsTok&&i===n-1){lcPlaying=false;const b=$('#cplay');if(b)b.innerHTML=SPK+'استمع مرة أخرى'}};s.speak(u)});
+  const b=$('#cplay');if(b)b.innerHTML=SPK+'إيقاف'}
+function lcStop(){if(lcPlaying){lcPlaying=false;lsTok++;try{speechSynthesis.cancel()}catch(e){}}}
+
+/* ---------- writing ---------- */
+const WP={A1:[["Describe your family. How many people are in it, and what do they do?","صف عائلتك: كم عدد أفرادها، وماذا يعملون؟",40],["Write about your daily routine from morning to night.","اكتب عن روتينك اليومي من الصباح حتى الليل.",40],["Write a short message to a friend inviting them to your home for dinner.","اكتب رسالة قصيرة لصديق تدعوه فيها إلى العشاء في بيتك.",35]],
+A2:[["Write about your last holiday or a special day. Where did you go and what did you do?","اكتب عن آخر عطلة أو يوم مميّز: أين ذهبت وماذا فعلت؟",70],["Write an email to a hotel asking about prices, rooms and breakfast.","اكتب بريدًا إلكترونيًا إلى فندق تسأل فيه عن الأسعار والغرف والفطور.",70],["Describe your town. What do you like about it, and what would you change?","صف مدينتك: ماذا يعجبك فيها، وماذا تريد أن تغيّر؟",70]],
+B1:[["Write an email to your manager asking for a day off and explaining why.","اكتب بريدًا إلكترونيًا إلى مديرك تطلب فيه يوم إجازة وتشرح السبب.",100],["Is it better to live in a city or in the countryside? Give your opinion with reasons.","هل العيش في المدينة أفضل أم في الريف؟ اكتب رأيك مع الأسباب.",120],["Write about a difficult experience and what you learned from it.","اكتب عن تجربة صعبة مررت بها وماذا تعلّمت منها.",120]],
+B2:[["Some people say social media does more harm than good. Discuss both sides and give your opinion.","يقول البعض إن وسائل التواصل تضرّ أكثر مما تنفع. ناقش الجانبين واكتب رأيك.",180],["Write a formal complaint to a company about a product that stopped working.","اكتب شكوى رسمية إلى شركة عن منتج توقّف عن العمل.",160],["Write a review of a film, book or restaurant you know well.","اكتب مراجعة لفيلم أو كتاب أو مطعم تعرفه جيدًا.",160]],
+C1:[["To what extent should governments control what people eat? Write an essay.","إلى أي حدّ يجب أن تتدخّل الحكومات فيما يأكله الناس؟ اكتب مقالًا.",250],["Write a proposal to your organisation for improving staff training, with clear recommendations.","اكتب مقترحًا لمؤسستك لتحسين تدريب الموظفين مع توصيات واضحة.",250],["Artificial intelligence will change education more than any technology before it. Discuss.","سيغيّر الذكاء الاصطناعي التعليم أكثر من أي تقنية سابقة. ناقش ذلك.",250]],
+C2:[["'Progress is impossible without change.' Write an essay reflecting on this idea, using examples.","«لا تقدّم من دون تغيير». اكتب مقالًا تتأمّل فيه هذه الفكرة مع أمثلة.",300],["Write a persuasive article for or against a four-day working week.","اكتب مقالًا إقناعيًا مع أسبوع عمل من أربعة أيام أو ضدّه.",300],["Write a short story that begins: 'Nobody noticed when the lights went out.'","اكتب قصة قصيرة تبدأ بـ: «لم يلاحظ أحد حين انطفأت الأنوار».",300]]};
+let wLv=null,wI=0,wU=null,wRep=null,wBusy=false,wCtl=null,wSaveT=null,wTxt={};
+try{wTxt=JSON.parse(localStorage.getItem(K+'-wd'))||{}}catch(e){}
+const wCount=s=>(s.match(/[A-Za-z']+/g)||[]).length;
+function wPrompt(){if(wU!=null)return{k:'u'+wU,en:'Write 4 to 6 sentences in reply to this: "'+UO[wU][0]+'" Use '+GEN[wU]+' where you can.',ar:'اكتب من 4 إلى 6 جمل تردّ فيها على: '+UO[wU][1]+' واستخدم «'+GR[wU].t+'» قدر الإمكان.',n:50,lv:UN[wU].lv};
+  const L=wLv||lvl(),p=WP[L][wI%3];return{k:L+(wI%3),en:p[0],ar:p[1],n:p[2],lv:L}}
+function wRepHTML(r){const lab={task:'إنجاز المهمة',grammar:'القواعد',vocabulary:'المفردات',organisation:'التنظيم'};
+  return `<div class="card rep flip">${r.level?`<p class="hint" style="margin:0;text-align:center">مستوى كتابتك التقديري</p><p class="word" style="text-align:center"><span>${esc(r.level)}</span></p>`:''}${r.summary?`<p>${esc(r.summary)}</p>`:''}
+  <div class="sc">${Object.keys(lab).map(k=>{const n=Math.max(0,Math.min(100,Math.round(+r.scores[k]||0)));return `<div class="scr"><span>${lab[k]}</span><div class="bar"><i style="width:${n}%"></i></div><b class="en">${n}</b></div>`}).join('')}</div>
+  ${r.mistakes.length?`<h3>تصحيح أخطائك</h3>${r.mistakes.map(m=>`<div class="mist"><p class="en g0"><s>${esc(m.w)}</s></p><p class="en g2"><b>${esc(m.r)}</b></p><p class="t">${esc(m.y)}</p></div>`).join('')}`:'<p class="g2">لم أجد أخطاء تُذكر. ممتاز!</p>'}
+  ${r.corrected?`<h3>نصّك بعد التصحيح</h3><p class="wbox">${esc(r.corrected)}</p><button class="btn say" data-ws="c">${SPK}استمع</button>`:''}
+  ${r.better?`<h3>نموذج إجابة</h3><p class="wbox">${esc(r.better)}</p><button class="btn say" data-ws="b">${SPK}استمع</button>`:''}
+  ${r.next.length?`<h3>نصائح للمرة القادمة</h3><ul class="rl">${r.next.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}</div>`}
+function wri(){const v=$('#view'),P=wPrompt(),txt=wTxt[P.k]||'';
+  v.innerHTML=exSeg()+(wU!=null?`<p class="hint cnt">كتابة الوحدة ${wU+1}</p>`:`<div class="lv">المستوى:${LV.map(l=>`<button class="chip" data-wl="${l}" aria-pressed="${P.lv===l}">${l}</button>`).join('')}</div>`)+
+  `<div class="card pcard"><p class="en" style="font-weight:600;text-align:left">${esc(P.en)}</p><p style="color:var(--mute)">${esc(P.ar)}</p><p class="hint cnt" style="margin:0">الطول المقترح: حوالي ${P.n} كلمة</p>${wU==null?'<button class="btn back" id="wnx" style="justify-self:start">موضوع آخر</button>':''}</div>
+  <textarea id="wt" rows="8" style="min-height:180px;margin-top:12px" placeholder="Write in English here…" aria-label="كتابتك"${wBusy?' disabled':''}></textarea>
+  <p class="hint cnt" id="wc">${wCount(txt)} كلمة</p>
+  ${SMP?`<button class="btn main" id="wgo" style="width:100%" ${wBusy?'disabled':''}>${wBusy?'أصحّح كتابتك…':'صحّح كتابتي'}</button>`:`<p class="ex">التصحيح الآلي غير مفعّل في هذه النسخة بعد. راجع بنفسك: هل في كل جملة فاعل وفعل؟ هل الأزمنة صحيحة؟ هل استخدمت روابط مثل because و however؟</p>`}
+  ${wRep&&wRep.k===P.k?wRepHTML(wRep):''}`;
+  bindEx();const ta=$('#wt');ta.value=txt;
+  ta.oninput=()=>{wTxt[P.k]=ta.value;$('#wc').textContent=wCount(ta.value)+' كلمة';clearTimeout(wSaveT);wSaveT=setTimeout(()=>{try{localStorage.setItem(K+'-wd',JSON.stringify(wTxt))}catch(e){}},600)};
+  document.querySelectorAll('[data-wl]').forEach(b=>b.onclick=()=>{wLv=b.dataset.wl;wI=0;wRep=null;wri()});
+  const nx=$('#wnx');if(nx)nx.onclick=()=>{wI++;wRep=null;wri()};
+  const gb=$('#wgo');if(gb)gb.onclick=()=>wCheck(P);
+  document.querySelectorAll('[data-ws]').forEach(b=>b.onclick=()=>sayLong(b.dataset.ws==='c'?wRep.corrected:wRep.better))}
+async function wCheck(P){const txt=(wTxt[P.k]||'').trim();if(wCount(txt)<5){toast('اكتب 5 كلمات على الأقل');return}if(!SMP||wBusy)return;
+  wBusy=true;wri();const ctl=new AbortController();wCtl=ctl;
+  const p=`You are an experienced, encouraging English writing teacher and CEFR examiner. An Arabic-speaking adult learner aiming at level ${P.lv} wrote the text below for this task: "${P.en}"\n\nLEARNER'S TEXT\n${txt}\n\nAssess it. Reply with only a JSON object with these fields: level (the CEFR level the text shows: A1, A2, B1, B2, C1 or C2), scores (object with task, grammar, vocabulary and organisation, each a number from 0 to 100), summary (two sentences in Arabic), mistakes (array of up to 8 objects with wrong = the exact words from the text, right = the correction, why = a short Arabic explanation), corrected (the learner's whole text with only the necessary corrections), better (a model answer to the same task at level ${P.lv}, about the same length), next (array of up to 3 short tips in Arabic).`;
+  try{const r=await SMP.json([{role:'user',content:p}],{cache:false,signal:ctl.signal});const arr=x=>Array.isArray(x)?x:[],sc=r&&r.scores&&typeof r.scores==='object'?r.scores:{};
+    wRep={k:P.k,level:LV.includes(r&&r.level)?r.level:'',scores:sc,summary:String(r&&r.summary||''),mistakes:arr(r&&r.mistakes).slice(0,8).map(x=>({w:String(x&&x.wrong||''),r:String(x&&x.right||''),y:String(x&&x.why||'')})),corrected:String(r&&r.corrected||''),better:String(r&&r.better||''),next:arr(r&&r.next).slice(0,3).map(String)};
+    if(!wRep.corrected&&!wRep.mistakes.length&&!wRep.summary){wRep=null;throw{code:'invalid_json'}}
+    bump();if(wU!=null&&P.k==='u'+wU){const ks=['task','grammar','vocabulary','organisation'],avg=Math.round(ks.reduce((a,k)=>a+Math.max(0,Math.min(100,+sc[k]||0)),0)/4),q=pu(wU);q.wr=Math.max(q.wr||0,avg,1);save()}}
+  catch(e){const c=e&&e.code;if(NOSMP.includes(c))SMP=null;else if(c==='rate_limited')toast('طلبات كثيرة، انتظر قليلًا ثم حاول مرة أخرى.');else if(c!=='cancelled')toast('تعذّر التصحيح. حاول مرة أخرى.')}
+  if(wCtl===ctl){wBusy=false;wCtl=null}if(view==='wri'){wri();const rp=document.querySelector('.rep');if(rp&&wRep)rp.scrollIntoView({behavior:'smooth',block:'start'})}}
+
+/* ---------- sync ---------- */
+let dref=null,pushT=null,pushing=false,pushAgain=false;
+const LOCAL='التقدّم محفوظ على هذا الجهاز فقط',SYNCED='متزامن عبر أجهزتك',SYNCING='جارٍ المزامنة…';
+const canon=o=>Array.isArray(o)?'['+o.map(canon).join(',')+']':o&&typeof o==='object'?'{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+canon(o[k])).join(',')+'}':JSON.stringify(o===undefined?null:o);
+function syncMsg(t){const e=$('#sync');if(e)e.textContent=t}
+function mergeS(a,b){b=JSON.parse(JSON.stringify(b));const m=JSON.parse(JSON.stringify(a));m.w=m.w||{};
+  const bw=b.w||{};for(const k in bw){const x=m.w[k],y=bw[k];if(y&&(!x||(y.t||0)>(x.t||0)))m.w[k]=y}
+  const ah=a.hist||{},bh=b.hist||{};m.hist=Object.assign({},bh,ah);for(const d in bh)m.hist[d]=Math.max(+ah[d]||0,+bh[d]||0);
+  if((b.last||0)>(a.last||0)||(b.last===a.last&&(b.streak||0)>(a.streak||0))){m.last=b.last;m.streak=b.streak}
+  const ag=a.gd||{},bg=b.gd||{};m.gd=Object.assign({},bg,ag);for(const i in bg)m.gd[i]=Math.max(+ag[i]||0,+bg[i]||0);
+  if((b.nd||0)>(a.nd||0)){m.nd=b.nd;m.nc=b.nc}else if(b.nd===a.nd)m.nc=Math.max(a.nc||0,b.nc||0);
+  if((b.at||0)>(a.at||0)){if(Array.isArray(b.lv)&&b.lv.length)m.lv=b.lv;if(b.tp)m.tp=b.tp;if(b.goal)m.goal=b.goal;if(b.tl)m.tl=b.tl;m.at=b.at}
+  if(b.lt&&(!a.lt||(b.lt.at||0)>(a.lt.at||0)))m.lt=b.lt;
+  const am=a.my||{},bm=b.my||{};m.my=Object.assign({},am);for(const k in bm){const x=am[k],y=bm[k];if(y&&(!x||(y.t||0)>(x.t||0)))m.my[k]=y}
+  const ar=a.rd||{},br=b.rd||{};m.rd=Object.assign({},br,ar);for(const i in br)m.rd[i]=Math.max(+ar[i]||0,+br[i]||0);
+  const ap=a.pu||{},bp=b.pu||{};m.pu=JSON.parse(JSON.stringify(ap));for(const i in bp){const x=m.pu[i]||{},y=bp[i]||{},z={};for(const f of ['tk','cp','ls','wr']){const c=Math.max(x[f]!=null?+x[f]:-1,y[f]!=null?+y[f]:-1);if(c>=0)z[f]=c}m.pu[i]=z}
+  return m}
+function schedPush(){if(!dref)return;clearTimeout(pushT);pushT=setTimeout(push,1500)}
+async function push(){if(!dref)return;if(pushing){pushAgain=true;return}pushing=true;syncMsg(SYNCING);
+  try{await dref.set({v:1,S:JSON.parse(JSON.stringify(S))});syncMsg(SYNCED)}
+  catch(e){const c=e&&e.code;if(c==='quota_exceeded')syncMsg('تعذّرت المزامنة: المساحة ممتلئة');else if(['invalid_argument','revoked','not_granted','capability_disabled','capability_removed'].includes(c)){dref=null;syncMsg(LOCAL)}else syncMsg('لم تتم المزامنة بعد، سأحاول مع التغيير التالي')}
+  pushing=false;if(pushAgain){pushAgain=false;schedPush()}}
+async function initSync(){try{const [db,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);if(!db||!u){syncMsg(LOCAL);return}
+  const uid=await u.id();if(!uid){syncMsg(LOCAL);return}
+  dref=db.doc('data/users/'+uid+'/progress');syncMsg(SYNCING);
+  let waiting=true;const tmr=setTimeout(()=>{if(waiting)syncMsg('تعذّر الوصول إلى المزامنة الآن، التقدّم محفوظ على الجهاز')},10000);
+  dref.onSnapshot(snap=>{if(!snap.metadata.fromCache){waiting=false;clearTimeout(tmr)}
+    if(snap.metadata.hasPendingWrites)return;
+    const d=snap.exists?snap.data():null,r=d&&d.S;
+    if(r&&typeof r==='object'){const m=mergeS(S,r),changed=canon(m)!==canon(S),differs=canon(m)!==canon(r);S=m;
+      try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
+      if(changed){stats();if(view==='cards'&&!flipped&&!fromPath)cards(true);if(view==='path'&&!pCP)path()}
+      if(differs)schedPush();else syncMsg(SYNCED)}
+    else if(!snap.metadata.fromCache)schedPush();
+  },e=>{waiting=false;clearTimeout(tmr);dref=null;syncMsg(LOCAL)})}catch(e){dref=null;syncMsg(LOCAL)}}
+
+const VIEWS={path,cards,story,gram,talk,quiz,pron,spell,lis,wri,phr};let view='path';
+function go(name){if(DIC&&DIC.active())DIC.stop().catch(()=>{});stStop();lcStop();view=name;if(name==='path')fromPath=false;const nv=['spell','lis','wri'].includes(name)?'quiz':name;
+  document.querySelectorAll('.nav button').forEach(b=>b.dataset.v===nv?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  pill();VIEWS[name]();window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{fromPath=false;lsU=null;wU=null;if(tUnit!=null){if(tCtl)tCtl.abort();tCtl=null;tBusy=false;tUnit=null;TK=null}go(b.dataset.v)});
+document.addEventListener('keydown',e=>{if(view!=='cards'||e.target.tagName==='INPUT'||!cur)return;
+  if(e.key===' '&&!flipped){e.preventDefault();flip()}else if(flipped&&['1','2','3'].includes(e.key))grade(+e.key-1)});
+if('speechSynthesis' in window)try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+stats();go('path');
+try{const p=window.claude&&window.claude.use&&window.claude.use('dictation');if(p&&p.then)p.then(d=>{initDic(d);if(view==='pron')pron();if(view==='talk')drawTalk()}).catch(()=>{})}catch(e){}
+try{if(window.claude&&window.claude.use)initSync();else syncMsg(LOCAL)}catch(e){}
+try{const p2=window.claude&&window.claude.use&&window.claude.use('sample');if(p2&&p2.then)p2.then(s=>{SMP=s||null;if(view==='talk')drawTalk()}).catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
