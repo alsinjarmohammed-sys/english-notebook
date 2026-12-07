@@ -47,7 +47,27 @@ The bell button in the header ("مواعيد الدرس") lets the learner pick 
 ## Not in this version yet
 Progress does not sync between devices yet.
 
-## Install on Android
+## Android app (APK)
+`app-android/` builds a stand-alone Android app with Capacitor. All the app's files are inside the APK, so lessons, cards, stories and grammar work with no internet. The AI features still need the internet and the server in `worker/`.
+
+Inside the app, Android's web view has no speech or microphone support and no web push, so `app-android/native.js` replaces them with native plugins:
+- word and story audio: `@capacitor-community/text-to-speech` (the phone's own English voice)
+- pronunciation and spoken chat: `@capacitor-community/speech-recognition` (the phone's speech recognition)
+- lesson reminders: `@capacitor/local-notifications`, scheduled weekly on the phone itself, with no server
+
+The app's origin is `https://localhost`, which is listed in `ALLOWED_ORIGINS` in `worker/wrangler.toml`.
+
+### Build the APK
+You need JDK 21 and the Android SDK (platform 37). Then, from `app-android`:
+1. `npm install`
+2. `npm run sync` (copies `index.html`, the manifest and icons into `www/`, adds `native.js`, and updates the Android project)
+3. In `android`, run `gradlew assembleRelease` with the environment variable `EN_KEYSTORE_PROPS` pointing at your `keystore.properties` (keys `storeFile`, `storePassword`, `keyAlias`, `keyPassword`).
+
+The APK is written to `android/app/build/outputs/apk/release/`. Before each new release, raise `versionCode` and `versionName` in `android/app/build.gradle`.
+
+Keep the signing key (`.jks`) and its passwords safe and out of this repository. Android only installs an update over the old app if it is signed with the same key. If the key is lost, users must uninstall the app first, which deletes their progress.
+
+## Install the web version on Android
 1. Open the site in Chrome.
 2. Tap the ⋮ menu, then "Add to Home screen" or "Install app".
 

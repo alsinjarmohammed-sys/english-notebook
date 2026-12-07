@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">دفتر الإنجليزية</string>
+    <string name="title_activity_main">دفتر الإنجليزية</string>
+    <string name="package_name">com.alsinjar.englishnotebook</string>
+    <string name="custom_url_scheme">com.alsinjar.englishnotebook</string>
+</resources>

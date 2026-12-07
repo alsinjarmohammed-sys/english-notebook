@@ -5,7 +5,8 @@ compatibility_flags = ["nodejs_compat"]
 
 [vars]
 # Only these pages may call the Worker (comma-separated, no trailing slash).
-ALLOWED_ORIGINS = "https://alsinjarmohammed-sys.github.io,http://localhost:8080"
+# https://localhost is the Android app (Capacitor serves the bundled files from that origin).
+ALLOWED_ORIGINS = "https://alsinjarmohammed-sys.github.io,http://localhost:8080,https://localhost"
 MODEL = "claude-opus-5-5"
 # Public half of the web push (VAPID) key; the app uses the same value in index.html.
 VAPID_PUBLIC_KEY = "BM8ZBVBshFR4h88w5n3ee5SSDOuRInghSqkWGMIvnnAJWpJScIdjzTfIFtdN-zYOMKBP_eAdHwnO3G9GOAuBSrM"

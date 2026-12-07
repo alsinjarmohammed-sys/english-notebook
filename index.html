@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#2340d8">
 <meta name="description" content="تطبيق لتعلّم الإنجليزية بواجهة عربية من A1 إلى C2">
 <link rel="manifest" href="manifest.webmanifest">
+<script>try{var t=localStorage.getItem("en-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -43,7 +44,7 @@ h1{font-size:clamp(28px,7vw,38px);line-height:1.05;margin:0 0 6px;font-weight:70
 .strip i.on{background:var(--hi)}
 .striplab{display:flex;justify-content:space-between;font-size:13px;color:#dfe5ff;margin-top:4px}
 body.compact .cover{padding-bottom:12px;padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
-body.compact .cover .sub,body.compact .stats,body.compact .strip,body.compact .striplab,body.compact .remb{display:none}
+body.compact .cover .sub,body.compact .stats,body.compact .strip,body.compact .striplab{display:none}
 body.compact h1{font-size:24px;margin:0}
 body.compact .ring{width:52px;height:52px}body.compact .ring b{font-size:16px}body.compact .ring small{display:none}
 main{padding-top:18px}
@@ -84,8 +85,8 @@ h2{font-size:22px;margin:22px 0 8px}
 .ph .t{color:var(--mute);font-size:15px}
 .ph .say{padding:6px 12px}
 .nav{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
-.nav .wrap{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding-left:max(6px,env(safe-area-inset-left,0px));padding-right:max(6px,env(safe-area-inset-right,0px))}
-.nav button{background:none;border:0;color:var(--mute);font:600 12px "IBM Plex Sans Arabic",sans-serif;padding:10px 1px 12px;display:grid;justify-items:center;gap:2px;cursor:pointer;min-height:64px}
+.nav .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-left:max(6px,env(safe-area-inset-left,0px));padding-right:max(6px,env(safe-area-inset-right,0px))}
+.nav button{background:none;border:0;color:var(--mute);font:600 13px "IBM Plex Sans Arabic",sans-serif;padding:10px 1px 12px;display:grid;justify-items:center;gap:2px;cursor:pointer;min-height:64px}
 .nav button svg{width:24px;height:24px}
 .nav button[aria-current=page]{color:var(--blue)}
 :root[data-theme=dark] .nav button[aria-current=page]{color:var(--hi)}
@@ -194,10 +195,6 @@ textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 @media(prefers-reduced-motion:no-preference){.flip{animation:f .25s ease-out}@keyframes f{from{opacity:0;transform:translateY(6px)}}}
 
 /* lesson reminders */
-.remb{margin-top:10px;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:99px;padding:6px 14px;min-height:40px;font:600 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
-.remb svg{width:18px;height:18px;flex:none}
-.remb.on{background:var(--hi);color:#141a2e;border-color:var(--hi)}
-.remb:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .remd{border:0;padding:0;background:transparent;color:var(--ink);width:calc(100% - 24px);max-width:536px;margin:auto auto max(12px,env(safe-area-inset-bottom,0px))}
 .remd::backdrop{background:rgba(10,14,30,.55)}
 .rin{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:14px 18px 18px;display:grid;gap:14px;max-height:88vh;overflow:auto}
@@ -213,12 +210,29 @@ textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .rbar .btn{flex:1 1 40%}.rbar .main{flex-basis:100%}
 .rst{margin:0;font-size:14px;min-height:1.5em;color:var(--mute)}
 .rst.ok{color:var(--good)}.rst.err{color:var(--bad)}
+
+/* section bar inside تعلّم and تدرّب */
+.segw{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.segw[hidden]{display:none}
+.seg{display:flex;gap:6px;padding:10px 0;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1 0 auto;min-height:42px;border-radius:99px;border:1.5px solid var(--edge);background:var(--card);color:var(--ink);font:600 15px "IBM Plex Sans Arabic",sans-serif;padding:6px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.seg button svg{width:18px;height:18px;flex:none}
+.seg button[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+/* settings */
+.sbox{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:10px;margin-bottom:12px}
+.sbox h3{margin:0;font-size:18px}
+.sbox .chips{display:flex;flex-wrap:wrap;gap:8px}
+.sbox .chip{min-height:44px;padding:6px 18px;font-size:15px}
+.sbox .btn{justify-self:stretch}
+.sver{color:var(--mute);font-size:13px;text-align:center;margin:8px 0 0}
 </style>
 </head>
 <body>
 <header class="cover"><div class="wrap">
   <div class="top">
-    <div><h1>دفتر الإنجليزية</h1><p class="sub">كلمات وعبارات يومية مع النطق والمراجعة المتباعدة</p><p class="sub" id="sync" style="font-size:13px;margin-top:4px">التقدّم محفوظ على هذا الجهاز</p><button class="remb" id="remb" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span id="reml">مواعيد الدرس</span></button></div>
+    <div><h1>دفتر الإنجليزية</h1><p class="sub">كلمات وعبارات يومية مع النطق والمراجعة المتباعدة</p><p class="sub" id="sync" style="font-size:13px;margin-top:4px">التقدّم محفوظ على هذا الجهاز</p></div>
     <div class="ring" aria-label="هدف اليوم"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/><circle id="arc" cx="50" cy="50" r="42" fill="none" stroke="#ffe14d" stroke-width="10" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264"/></svg><b><span id="tc">0</span><small id="tg">من 20 اليوم</small></b></div>
   </div>
   <div class="stats">
@@ -230,18 +244,14 @@ textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
   <div class="striplab"><span>قبل 14 يومًا</span><span>اليوم</span></div>
 </div></header>
 
+<div class="segw" id="segw" hidden><nav class="wrap seg" id="seg" aria-label="أقسام فرعية"></nav></div>
 <main class="wrap" id="view" aria-live="polite"></main>
 
 <nav class="nav" aria-label="الأقسام"><div class="wrap">
-  <button data-v="path"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>المسار</button>
-  <button data-v="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>بطاقات</button>
-  <button data-v="story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h4"/></svg>قصص</button>
-  <button data-v="gram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>قواعد</button>
-  <button data-v="talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>محادثة</button>
-  <button data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>تمارين</button>
-  <button data-v="pron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>نطق</button>
-  
-  <button data-v="phr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>عبارات</button>
+  <button data-g="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>الرئيسية</button>
+  <button data-g="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>تعلّم</button>
+  <button data-g="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>تدرّب</button>
+  <button data-g="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>الإعدادات</button>
 </div></nav>
 <dialog class="remd" id="remd" aria-labelledby="remh">
   <div class="rin">
@@ -304,7 +314,7 @@ if(!window.claude){
   };
   window.claude={use:async name=>name==='dictation'?makeDictation():name==='sample'?makeSample():null};
 }
-if('serviceWorker' in navigator&&location.protocol!=='file:'){
+if('serviceWorker' in navigator&&location.protocol!=='file:'&&!window.NATIVE){
   window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
@@ -1246,11 +1256,34 @@ async function initSync(){try{const [db,u]=await Promise.all([window.claude.use(
     else if(!snap.metadata.fromCache)schedPush();
   },e=>{waiting=false;clearTimeout(tmr);dref=null;syncMsg(LOCAL)})}catch(e){dref=null;syncMsg(LOCAL)}}
 
-const VIEWS={path,cards,story,gram,talk,quiz,pron,spell,lis,wri,phr};let view='path';
+const APPV='1.0';
+const VIEWS={path,cards,story,gram,talk,quiz,pron,spell,lis,wri,phr,set:settings};let view='path';
+const SEGS={learn:[['cards','بطاقات'],['story','قصص'],['gram','قواعد'],['phr','عبارات']],practice:[['quiz','تمارين'],['pron','نطق'],['talk','محادثة']]};
+const grpOf=n=>n==='path'?'home':n==='set'?'set':['quiz','pron','talk','spell','lis','wri'].includes(n)?'practice':'learn';
+const lastIn={learn:'cards',practice:'quiz'};
+function drawSeg(g,nv){const w=$('#segw'),s=$('#seg');if(!SEGS[g]){w.hidden=true;return}w.hidden=false;
+  s.innerHTML=SEGS[g].map(([v,t])=>'<button type="button" data-v="'+v+'"'+(v===nv?' aria-current="page"':'')+'>'+t+'</button>').join('');
+  s.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.v===view)return;navReset();go(b.dataset.v)})}
+const THEMES=[['auto','تلقائي (حسب الجهاز)'],['light','فاتح'],['dark','داكن']];
+function settings(){const v=$('#view');let th='auto';try{th=localStorage.getItem('en-theme')||'auto'}catch(e){}
+  const remT=window.REM?REM.text():'';
+  v.innerHTML='<h2>الإعدادات</h2>'+
+  '<section class="sbox"><h3>مواعيد الدرس</h3><p class="ex" id="sRemT">'+esc(remT)+'</p><button type="button" class="btn main" id="sRem">تحديد الأوقات وتشغيل الإشعارات</button></section>'+
+  '<section class="sbox"><h3>المظهر</h3><div class="chips" id="sTheme">'+THEMES.map(([k,t])=>'<button type="button" class="chip" data-k="'+k+'" aria-pressed="'+(k===th)+'">'+t+'</button>').join('')+'</div></section>'+
+  '<section class="sbox"><h3>هدف اليوم</h3><p class="ex">عدد البطاقات والتمارين التي تريد إنجازها كل يوم.</p><div class="chips" id="sGoal">'+[10,20,30,50].map(n=>'<button type="button" class="chip" data-n="'+n+'" aria-pressed="'+(S.goal===n)+'">'+n+'</button>').join('')+'</div></section>'+
+  '<section class="sbox"><h3>عن التطبيق</h3><p class="ex">تقدّمك محفوظ على هذا الجهاز فقط، ولا يُرسل إلى أي مكان. المحادثة وتصحيح الكتابة واختبار المستوى تحتاج اتصالًا بالإنترنت.</p></section>'+
+  '<p class="sver">دفتر الإنجليزية · الإصدار '+APPV+'</p>';
+  $('#sRem').onclick=()=>{if(window.REM)REM.open()};
+  v.querySelectorAll('#sTheme .chip').forEach(b=>b.onclick=()=>{const k=b.dataset.k;try{k==='auto'?localStorage.removeItem('en-theme'):localStorage.setItem('en-theme',k)}catch(e){}
+    if(k==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=k;
+    v.querySelectorAll('#sTheme .chip').forEach(c=>c.setAttribute('aria-pressed',c===b))});
+  v.querySelectorAll('#sGoal .chip').forEach(b=>b.onclick=()=>{S.goal=+b.dataset.n;save();stats();
+    v.querySelectorAll('#sGoal .chip').forEach(c=>c.setAttribute('aria-pressed',c===b))})}
 function go(name){if(DIC&&DIC.active())DIC.stop().catch(()=>{});stStop();lcStop();view=name;document.body.classList.toggle('compact',name!=='path');if(name==='path')fromPath=false;const nv=['spell','lis','wri'].includes(name)?'quiz':name;
-  document.querySelectorAll('.nav button').forEach(b=>b.dataset.v===nv?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  const g=grpOf(name);if(SEGS[g])lastIn[g]=nv;document.querySelectorAll('.nav button').forEach(b=>b.dataset.g===g?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));drawSeg(g,nv);
   pill();VIEWS[name]();window.scrollTo(0,0)}
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{fromPath=false;lsU=null;wU=null;if(tUnit!=null){if(tCtl)tCtl.abort();tCtl=null;tBusy=false;tUnit=null;TK=null}go(b.dataset.v)});
+function navReset(){fromPath=false;lsU=null;wU=null;if(tUnit!=null){if(tCtl)tCtl.abort();tCtl=null;tBusy=false;tUnit=null;TK=null}}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{navReset();const g=b.dataset.g;go(g==='home'?'path':g==='set'?'set':lastIn[g])});
 document.addEventListener('keydown',e=>{if(view!=='cards'||e.target.tagName==='INPUT'||!cur)return;
   if(e.key===' '&&!flipped){e.preventDefault();flip()}else if(flipped&&['1','2','3'].includes(e.key))grade(+e.key-1)});
 if('speechSynthesis' in window)try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
@@ -1265,12 +1298,14 @@ const VAPID='BM8ZBVBshFR4h88w5n3ee5SSDOuRInghSqkWGMIvnnAJWpJScIdjzTfIFtdN-zYOMKB
 const PUSH_URL=AI_URL?AI_URL.replace(/\/$/,'')+'/push/save':'';
 const DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],ORDER=[6,0,1,2,3,4,5],MAXT=3;
 const el=id=>document.getElementById(id);
-const dlg=el('remd'),btn=el('remb'),st=el('rst');
-const canPush=()=>window.isSecureContext&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!!PUSH_URL;
+const dlg=el('remd'),st=el('rst');
+const NR=window.NATIVE_REM||null;
+const canPush=()=>!!NR||window.isSecureContext&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!!PUSH_URL;
 const cur=()=>S.rem||{on:false,days:[6,0,1,2,3],times:['19:00']};
 function fmt(t){const p=t.split(':');const d=new Date();d.setHours(+p[0],+p[1],0,0);return d.toLocaleTimeString('ar',{hour:'numeric',minute:'2-digit'})}
-function label(){const r=S.rem;const on=!!(r&&r.on&&r.times.length);btn.classList.toggle('on',on);
-  el('reml').textContent=on?'التذكير: '+fmt([...r.times].sort()[0])+(r.times.length>1?' +'+(r.times.length-1):''):'مواعيد الدرس'}
+function label(){const r=S.rem;const on=!!(r&&r.on&&r.times.length);
+  const t=on?'التذكير يعمل: '+[...r.times].sort().map(fmt).join(' و')+'، أيام '+ORDER.filter(d=>r.days.includes(d)).map(d=>DN[d]).join('، ')+'.':'التذكير متوقف. اختر أيام الدرس وأوقاته ليصلك إشعار في كل موعد.';
+  const s=el('sRemT');if(s)s.textContent=t;return t}
 function msg(t,k){st.textContent=t;st.className='rst'+(k?' '+k:'')}
 function timeRow(v){const d=document.createElement('div');d.className='rt';
   d.innerHTML='<input type="time" step="300" required aria-label="وقت الدرس"><button type="button" class="x" aria-label="حذف هذا الوقت">×</button>';
@@ -1282,7 +1317,7 @@ function draw(){const r=cur();
   const tb=el('rtimes');tb.innerHTML='';(r.times.length?r.times:['19:00']).forEach(t=>tb.append(timeRow(t)));addState();
   el('roff').hidden=!(S.rem&&S.rem.on);
   if(!canPush())msg(PUSH_URL?'الإشعارات غير مدعومة في هذا المتصفح. على أندرويد استخدم Chrome، وعلى iPhone ثبّت التطبيق على الشاشة الرئيسية أولًا.':'الإشعارات تحتاج خادم التطبيق، وهو غير مضبوط في هذه النسخة.','err');
-  else if(Notification.permission==='denied')msg('الإشعارات محظورة لهذا الموقع. فعّلها من إعدادات الموقع في المتصفح (رمز القفل بجانب العنوان) ثم أعد المحاولة.','err');
+  else if(!NR&&Notification.permission==='denied')msg('الإشعارات محظورة لهذا الموقع. فعّلها من إعدادات الموقع في المتصفح (رمز القفل بجانب العنوان) ثم أعد المحاولة.','err');
   else msg(S.rem&&S.rem.on?'التذكير يعمل على هذا الجهاز.':'','ok')}
 function read(){const days=[...el('rdays').querySelectorAll('[aria-pressed=true]')].map(b=>+b.dataset.d);
   const times=[...new Set([...el('rtimes').querySelectorAll('input')].map(i=>i.value).filter(v=>/^\d\d:\d\d$/.test(v)))].sort();return{days,times}}
@@ -1292,34 +1327,34 @@ async function subscription(){const reg=await ready();return await reg.pushManag
 async function post(sub,r,on){const res=await fetch(PUSH_URL,{method:'POST',headers:{'content-type':'application/json'},
   body:JSON.stringify({sub:sub.toJSON(),days:r.days,times:r.times,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',on})});
   if(!res.ok)throw new Error('server '+res.status)}
-async function permit(){if(Notification.permission==='granted')return true;return (await Notification.requestPermission())==='granted'}
+async function permit(){if(NR)return NR.permit();if(Notification.permission==='granted')return true;return (await Notification.requestPermission())==='granted'}
 async function saveRem(){const r=read();
   if(!r.days.length){msg('اختر يومًا واحدًا على الأقل.','err');return}
   if(!r.times.length){msg('اختر وقتًا واحدًا على الأقل.','err');return}
   if(!canPush()){draw();return}
   const b=el('rsave');b.disabled=true;msg('أفعّل التذكير…');
   try{if(!await permit()){msg('لم يُسمح بالإشعارات. اسمح بها عندما يسألك المتصفح، أو من إعدادات الموقع.','err');return}
-    await post(await subscription(),r,true);
+    if(NR)await NR.save(r);else await post(await subscription(),r,true);
     S.rem={on:true,days:r.days,times:r.times,sv:today()};save();label();
     msg('تم. سيصلك تذكير '+r.times.map(fmt).join(' و')+' في الأيام المختارة.','ok');el('roff').hidden=false}
   catch(e){msg('تعذّر تفعيل التذكير الآن. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.','err')}
   finally{b.disabled=false}}
 async function offRem(){const b=el('roff');b.disabled=true;
-  try{if(canPush()){const reg=await ready();const sub=await reg.pushManager.getSubscription();if(sub){await post(sub,cur(),false).catch(()=>{});await sub.unsubscribe().catch(()=>{})}}}catch(e){}
+  try{if(NR)await NR.off();else if(canPush()){const reg=await ready();const sub=await reg.pushManager.getSubscription();if(sub){await post(sub,cur(),false).catch(()=>{});await sub.unsubscribe().catch(()=>{})}}}catch(e){}
   if(S.rem){S.rem.on=false;save()}label();b.disabled=false;b.hidden=true;msg('أُوقف التذكير على هذا الجهاز.')}
 async function testRem(){if(!canPush()){draw();return}
   try{if(!await permit()){msg('لم يُسمح بالإشعارات بعد.','err');return}
-    const reg=await ready();await reg.showNotification('دفتر الإنجليزية',{body:'هكذا يبدو تذكير الدرس.',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'lesson-test',lang:'ar',dir:'rtl'});
+    if(NR)await NR.test();else{const reg=await ready();await reg.showNotification('دفتر الإنجليزية',{body:'هكذا يبدو تذكير الدرس.',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'lesson-test',lang:'ar',dir:'rtl'})}
     msg('أُرسل إشعار تجريبي. إن لم يظهر، تحقّق من إعدادات الإشعارات في الجهاز.','ok')}
   catch(e){msg('تعذّر إظهار الإشعار على هذا الجهاز.','err')}}
-btn.onclick=()=>{draw();dlg.showModal()};
+window.REM={open(){draw();dlg.showModal()},text:label};
 el('rclose').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 el('radd').onclick=()=>{const tb=el('rtimes');if(tb.children.length<MAXT){tb.append(timeRow('08:00'));addState();tb.lastChild.querySelector('input').focus()}};
 el('rsave').onclick=saveRem;el('roff').onclick=offRem;el('rtest').onclick=testRem;
 label();
 /* Re-send the subscription once a day so the server copy stays fresh. */
-if(S.rem&&S.rem.on&&S.rem.sv!==today()&&canPush()&&Notification.permission==='granted')
+if(!NR&&S.rem&&S.rem.on&&S.rem.sv!==today()&&canPush()&&Notification.permission==='granted')
   subscription().then(sub=>post(sub,S.rem,true)).then(()=>{S.rem.sv=today();save()}).catch(()=>{});
 })();
 }

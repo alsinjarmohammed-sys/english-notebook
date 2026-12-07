@@ -1,6 +1,6 @@
 // Offline support: the app shell is cached on install; Google Fonts are cached the first time they load.
 // Bump VERSION whenever index.html changes so installed copies pick up the new version.
-const VERSION = 'v5';
+const VERSION = 'v6';
 const SHELL = `shell-${VERSION}`;
 const FONTS = 'fonts';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'];

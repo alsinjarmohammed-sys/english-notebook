@@ -1,0 +1,9 @@
+{
+  "appId": "com.alsinjar.englishnotebook",
+  "appName": "دفتر الإنجليزية",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "LocalNotifications": { "smallIcon": "ic_stat_notify", "iconColor": "#2340d8" }
+  }
+}
